@@ -26,19 +26,26 @@ if [ ! -f /.dockerenv ] && command -v docker >/dev/null 2>&1; then
 fi
 
 REPS=1
+SIGMAS="0 10 20"
 
-for arg in "$@"; do
-    case "$arg" in
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --sigmas)
+            SIGMAS="$2"
+            shift 2
+            ;;
         -h|--help)
-            echo "Uso: $0 [N_REPETICOES]"
+            echo "Uso: $0 [N_REPETICOES] [--sigmas \"0 10 20\"]"
             echo "  N_REPETICOES  Número de rodadas por configuração (default: 1)"
+            echo "  --sigmas      Lista de desvios padrão em mm (default: \"0 10 20\")"
             exit 0
             ;;
         *)
-            if [[ "$arg" =~ ^[0-9]+$ ]]; then
-                REPS="$arg"
+            if [[ "$1" =~ ^[0-9]+$ ]]; then
+                REPS="$1"
+                shift
             else
-                echo "[ERRO] Argumento desconhecido: $arg" >&2
+                echo "[ERRO] Argumento desconhecido: $1" >&2
                 exit 1
             fi
             ;;
@@ -179,9 +186,10 @@ declare -A CONFIG_YAMLS=(
 
 MAX_EXTRA_RETRIES=2
 
+for sigma in ${SIGMAS}; do
 for cfg in "${CONFIG_KEYS[@]}"; do
     yaml_path="${CONFIG_YAMLS[$cfg]}"
-    out_dir="${WS_DIR}/experiments/results/e2/${cfg}"
+    out_dir="${WS_DIR}/experiments/results/e2/sigma_${sigma}mm/${cfg}"
     mkdir -p "${out_dir}"
 
     for ((run_idx=1; run_idx<=REPS; run_idx++)); do
@@ -200,7 +208,7 @@ for cfg in "${CONFIG_KEYS[@]}"; do
 
             echo ""
             echo "------------------------------------------------------------------"
-            echo " [E2] Configuração ${cfg} (${yaml_path}) — Execução ${run_tag}/${REPS} (tentativa ${attempt}/$((MAX_EXTRA_RETRIES + 1)))"
+            echo " [E2] sigma=${sigma}mm | Config ${cfg} (${yaml_path}) — Execução ${run_tag}/${REPS} (tentativa ${attempt}/$((MAX_EXTRA_RETRIES + 1)))"
             echo "------------------------------------------------------------------"
 
             cleanup_round
@@ -208,7 +216,7 @@ for cfg in "${CONFIG_KEYS[@]}"; do
             # 1. Sobe a stack ROS 2 headless (time azul)
             ROS_DOMAIN_ID=0 ros2 launch oxebots_bringup ssl-new.launch.py \
                 team_color:=blue use_rviz:=False require_gc:=True \
-                config_file:="${WS_DIR}/${yaml_path}" > "/tmp/e2_launch_${cfg}_${run_tag}.log" 2>&1 &
+                config_file:="${WS_DIR}/${yaml_path}" > "/tmp/e2_launch_s${sigma}_${cfg}_${run_tag}.log" 2>&1 &
             LAUNCH_PID=$!
 
             sleep 4
@@ -219,9 +227,10 @@ for cfg in "${CONFIG_KEYS[@]}"; do
                 --duration 62 &
             LOGGER_PID=$!
 
-            # 3. Executa o cenário determinístico (~59 s)
+            # 3. Executa o cenário determinístico (~59 s) com ruído sigma_mm na Fase 1
             ROS_DOMAIN_ID=0 python3 "${WS_DIR}/experiments/e2/e2_scenario.py" \
-                --events-output "${events_out}"
+                --events-output "${events_out}" \
+                --sigma-mm "${sigma}"
             SCENARIO_PID=""
 
             wait "${LOGGER_PID}" 2>/dev/null || true
@@ -249,6 +258,7 @@ for cfg in "${CONFIG_KEYS[@]}"; do
         done
     done
 done
+done
 
 echo ""
 echo "====================================================================================================================="
@@ -265,10 +275,19 @@ import statistics
 base_dir = Path("experiments/results/e2")
 configs = ["greedy", "cost_only", "time_only", "dual_calibrated", "dual_legacy"]
 
+def fmt_stat(vals, decimals=1, suffix="", empty="N/A"):
+    if not vals:
+        return empty
+    m = statistics.mean(vals)
+    if len(vals) > 1:
+        s = statistics.stdev(vals)
+        return f"{m:.{decimals}f}±{s:.{decimals}f}{suffix}"
+    return f"{m:.{decimals}f}{suffix}"
+
 header = (
-    f"{'CONFIG':<16} | {'SW_P1':<6} | {'SW/MIN':<7} | {'DIST_P1(m)':<10} | "
-    f"{'MOD_OK':<6} | {'MOD_LAT_MS':<11} | {'MOD_T_BALL_MS':<13} | "
-    f"{'LRG_LAT_MS':<11} | {'REV_OK':<6} | {'REV_LAT_MS':<11}"
+    f"{'CONFIG':<16} | {'N':<2} | {'SW_P1':<10} | {'SW/MIN':<10} | {'DIST_P1(m)':<12} | "
+    f"{'MOD_OK':<6} | {'MOD_LAT_MS':<14} | {'MOD_T_BALL_MS':<16} | "
+    f"{'LRG_LAT_MS':<14} | {'REV_OK':<6} | {'REV_LAT_MS':<14}"
 )
 print(header)
 print("-" * len(header))
@@ -347,6 +366,8 @@ for cfg in configs:
         mod_bx_mm, mod_by_mm = 1350.0, -350.0
         lrg_bx_mm, lrg_by_mm = 1100.0, -400.0
         mod_started_far = set()
+        mod_teleport_seen = False
+        rev_saw_defender = False
 
         for row in rows:
             ts = int(row["timestamp_ms"])
@@ -375,48 +396,61 @@ for cfg in configs:
                     prev_pos_p1[rid] = (x_mm, y_mm)
 
             # Fase 2A (12 s livres): troca legítima moderada (0.60 < ΔC = 1.30 < 2.50)
-            # e tempo até algum robô azul chegar a < 250 mm da bola (após confirmar que começou a > 300 mm)
+            # e tempo até algum robô azul chegar a < 250 mm da bola (após confirmar teleporte em y ≈ -350 mm)
             if t_mod <= ts < t_lrg:
                 dist_mod_ball = (
                     math.hypot(x_mm - mod_bx_mm, y_mm - mod_by_mm)
                     if not (math.isnan(x_mm) or math.isnan(y_mm))
                     else float("inf")
                 )
-                if rid in ("1", "2") and dist_mod_ball > 300.0:
-                    mod_started_far.add(rid)
                 if (
-                    mod_t_ball is None
-                    and rid in mod_started_far
-                    and dist_mod_ball < 250.0
-                ):
-                    mod_t_ball = ts - t_mod
-                if (
-                    mod_switch_lat is None
+                    not mod_teleport_seen
                     and rid == mod_def_id
-                    and role == "attacker"
-                    and dist_mod_ball > 165.0
+                    and not (math.isnan(x_mm) or math.isnan(y_mm))
+                    and math.hypot(x_mm - 900.0, y_mm - (-350.0)) < 180.0
                 ):
-                    mod_switch_lat = ts - t_mod
+                    mod_teleport_seen = True
+                if mod_teleport_seen:
+                    if rid in ("1", "2") and dist_mod_ball > 300.0:
+                        mod_started_far.add(rid)
+                    if (
+                        mod_t_ball is None
+                        and rid in mod_started_far
+                        and dist_mod_ball < 250.0
+                    ):
+                        mod_t_ball = ts - t_mod
+                    if (
+                        mod_switch_lat is None
+                        and rid == mod_def_id
+                        and role == "attacker"
+                        and 165.0 < dist_mod_ball < 650.0
+                    ):
+                        mod_switch_lat = ts - t_mod
 
-            # Fase 2B-1 (0.8 s): troca legítima ampla antes do rebote
+            # Fase 2B-1 (0.8 s): troca legítima ampla antes do rebote (lrg_def_id teleportado para (600, -400), dist ≈ 500 mm)
             if t_lrg <= ts < t_rev:
                 dist_lrg_ball = (
                     math.hypot(x_mm - lrg_bx_mm, y_mm - lrg_by_mm)
                     if not (math.isnan(x_mm) or math.isnan(y_mm))
                     else float("inf")
                 )
+                if rid == rev_def_id and role == "defender":
+                    rev_saw_defender = True
                 if (
                     lrg_switch_lat is None
                     and rid == lrg_def_id
                     and role == "attacker"
-                    and dist_lrg_ball > 165.0
+                    and 165.0 < dist_lrg_ball < 650.0
                 ):
                     lrg_switch_lat = ts - t_lrg
 
             # Fase 2B-2 (após t_rev = t_lrg + 0.8 s): rebote de bola a 0.45 m do novo defensor
             if t_rev <= ts <= t_lrg + 14000:
+                if rid == rev_def_id and role == "defender":
+                    rev_saw_defender = True
                 if (
                     rev_switch_lat is None
+                    and rev_saw_defender
                     and rid == rev_def_id
                     and role == "attacker"
                 ):
@@ -439,20 +473,20 @@ for cfg in configs:
             rev_lat_list.append(float(rev_switch_lat))
 
     n_runs = len(run_files)
-    mean_sw = statistics.mean(sw_p1_list) if sw_p1_list else 0.0
-    mean_rate = statistics.mean(sw_rate_list) if sw_rate_list else 0.0
-    mean_dist = statistics.mean(dist_p1_list) if dist_p1_list else 0.0
+    sw_str = fmt_stat(sw_p1_list, 1, empty="0.0")
+    rate_str = fmt_stat(sw_rate_list, 1, empty="0.0")
+    dist_str = fmt_stat(dist_p1_list, 2, empty="0.00")
     mod_ok_str = "YES" if mod_ok_count == n_runs else ("NO" if mod_ok_count == 0 else f"{mod_ok_count}/{n_runs}")
-    mod_lat_str = f"{statistics.mean(mod_lat_list):.1f} ms" if mod_lat_list else "LOCK-IN"
-    mod_t_ball_str = f"{statistics.mean(mod_t_ball_list):.1f} ms" if mod_t_ball_list else "TIMEOUT"
-    lrg_lat_str = f"{statistics.mean(lrg_lat_list):.1f} ms" if lrg_lat_list else "TIMEOUT"
+    mod_lat_str = fmt_stat(mod_lat_list, 1, " ms", empty="LOCK-IN")
+    mod_t_ball_str = fmt_stat(mod_t_ball_list, 1, " ms", empty="TIMEOUT")
+    lrg_lat_str = fmt_stat(lrg_lat_list, 1, " ms", empty="TIMEOUT")
     rev_ok_str = "YES" if rev_ok_count == n_runs else ("NO" if rev_ok_count == 0 else f"{rev_ok_count}/{n_runs}")
-    rev_lat_str = f"{statistics.mean(rev_lat_list):.1f} ms" if rev_lat_list else "TIMEOUT"
+    rev_lat_str = fmt_stat(rev_lat_list, 1, " ms", empty="TIMEOUT")
 
     print(
-        f"{cfg:<16} | {mean_sw:<6.1f} | {mean_rate:<7.1f} | {mean_dist:<10.2f} | "
-        f"{mod_ok_str:<6} | {mod_lat_str:<11} | {mod_t_ball_str:<13} | "
-        f"{lrg_lat_str:<11} | {rev_ok_str:<6} | {rev_lat_str:<11}"
+        f"{cfg:<16} | {n_runs:<2} | {sw_str:<10} | {rate_str:<10} | {dist_str:<12} | "
+        f"{mod_ok_str:<6} | {mod_lat_str:<14} | {mod_t_ball_str:<16} | "
+        f"{lrg_lat_str:<14} | {rev_ok_str:<6} | {rev_lat_str:<14}"
     )
 
 print("-" * len(header))

@@ -15,9 +15,9 @@ Sequência (~63 s):
   Setup legal do GC (3 s): INIT_HALT (1 s) -> INIT_STOP (2 s) -> NORMAL_PLAY via FORCE_START
   Fase 1 (0 s a 20 s): 3 robôs ativos (GK=0, linha=1 e 2), bola em (+0.30, +0.20)
   Fase 2 (20 s a 40 s): FAIL_3_TO_2 — remove o attacker atual; bola em (+0.40, 0.00)
-  Fase 3 (40 s a 60 s): FAIL_2_TO_1 — remove o goleiro (ID 0), deixando apenas o último robô de
-                        linha sobrevivente (que mantém attacker com defender=NO_ROBOT e gk=NO_ROBOT),
-                        bola em (-0.60, 0.00)
+  Fase 3 (40 s a 60 s): FAIL_2_TO_1 — remove o segundo robô de linha, deixando APENAS o goleiro (ID 0)
+                        dentro da área (-1.95, 0.00) com a bola fora da área/coleira (-0.30, 0.00) para
+                        comprovar que ele sai da área como atacante solo (StateSolo_GoalkeeperAsAttacker)
 """
 
 import argparse
@@ -194,15 +194,17 @@ def read_vision(timeout_s: float = 0.08, max_packets: int = 6):
 
 
 def build_grsim_packet(bx, by, all_robots, bvx=0.0, bvy=0.0):
-    bx = _sanitize_finite(bx, 0.0, -2.5, 2.5)
-    by = _sanitize_finite(by, 0.0, -1.8, 1.8)
-    bvx = _sanitize_finite(bvx, 0.0, -3.0, 3.0)
-    bvy = _sanitize_finite(bvy, 0.0, -3.0, 3.0)
-    ball_rep = (
-        field_double(1, bx) + field_double(2, by)
-        + field_double(3, bvx) + field_double(4, bvy)
-    )
-    rep_payload = field_msg(1, ball_rep)
+    rep_payload = b''
+    if bx is not None and by is not None:
+        bx = _sanitize_finite(bx, 0.0, -2.5, 2.5)
+        by = _sanitize_finite(by, 0.0, -1.8, 1.8)
+        bvx = _sanitize_finite(bvx, 0.0, -3.0, 3.0)
+        bvy = _sanitize_finite(bvy, 0.0, -3.0, 3.0)
+        ball_rep = (
+            field_double(1, bx) + field_double(2, by)
+            + field_double(3, bvx) + field_double(4, bvy)
+        )
+        rep_payload += field_msg(1, ball_rep)
     for rid, x, y, deg, is_yellow, turnon in all_robots:
         rx = _sanitize_finite(x, 0.0, -3.0, 3.0)
         ry = _sanitize_finite(y, 0.0, -2.0, 2.0)
@@ -280,6 +282,7 @@ class E3ScenarioNode(Node):
         self._defender_id = 2
         self._goalkeeper_id = 0
         self._blue_pos_m = {}  # id -> (x_m, y_m)
+        self._ball_pos_m = (0.30, 0.20)
 
         self._referee_pub = self.create_publisher(
             Referee, '/gc_multicast_bridge/referee_messages', 10)
@@ -305,6 +308,9 @@ class E3ScenarioNode(Node):
 
     def _on_game_data(self, msg: GameData):
         with self._lock:
+            bx, by = float(msg.ball.x) / 1000.0, float(msg.ball.y) / 1000.0
+            if math.isfinite(bx) and math.isfinite(by):
+                self._ball_pos_m = (bx, by)
             blues = {}
             for r in msg.robots.allies:
                 rx, ry = float(r.x) / 1000.0, float(r.y) / 1000.0
@@ -319,6 +325,10 @@ class E3ScenarioNode(Node):
     def get_blue_positions_m(self):
         with self._lock:
             return dict(self._blue_pos_m)
+
+    def get_ball_pos_m(self):
+        with self._lock:
+            return self._ball_pos_m
 
     def _build_ros_referee_msg(self) -> Referee:
         msg = Referee()
@@ -404,7 +414,7 @@ def ensure_safe_ball_position(bx: float, by: float, robot_positions_m, min_clear
     return bx, by
 
 
-def run_sequence(node: E3ScenarioNode):
+def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     ips = resolve_target_ips()
 
@@ -427,7 +437,25 @@ def run_sequence(node: E3ScenarioNode):
     # Fase 1 — Operação Nominal com 3 robôs (0 s a 20 s de NORMAL_PLAY)
     node.record_event('NORMAL_PLAY', new_command=Referee.COMMAND_FORCE_START)
     node.record_event('PHASE1_NOMINAL_3_ROBOTS')
-    time.sleep(PHASE1_S)
+    if variant == 'NR':
+        time.sleep(PHASE1_S - 2.0)
+        # Aguarda instante natural (até 2 s) em que o sobrevivente está em desvantagem de custo
+        # menor que ΔJ_min (ou pior que o atacante), sem tocar na bola
+        deadline = time.monotonic() + 2.0
+        while time.monotonic() < deadline:
+            _, cur_att, _ = node.get_current_roles()
+            att_id = cur_att if cur_att in (1, 2) else 1
+            surv_id = 2 if att_id == 1 else 1
+            pos = node.get_blue_positions_m()
+            bx, by = node.get_ball_pos_m()
+            if att_id in pos and surv_id in pos:
+                d_att = math.hypot(pos[att_id][0] - bx, pos[att_id][1] - by)
+                d_surv = math.hypot(pos[surv_id][0] - bx, pos[surv_id][1] - by)
+                if (d_att - d_surv) < 0.20:
+                    break
+            time.sleep(0.05)
+    else:
+        time.sleep(PHASE1_S)
 
     # Fase 2 — Perda do Atacante: Degradação 3 -> 2 robôs (20 s a 40 s)
     _, cur_att, _ = node.get_current_roles()
@@ -435,41 +463,67 @@ def run_sequence(node: E3ScenarioNode):
     surviving_line_id = 2 if removed_p2_id == 1 else 1
 
     off_x2, off_y2, off_deg2 = OFF_FIELD_SLOTS[removed_p2_id]
-    p2_bx, p2_by = ensure_safe_ball_position(0.40, 0.00, node.get_blue_positions_m())
-    # Pacote #2: remove apenas removed_p2_id (turnon=False + slot fora de campo) e posiciona a bola
-    # em (+0.40, 0.00) SEM tocar nos 2 robôs sobreviventes!
-    send_single_replacement(
-        sock,
-        ips,
-        p2_bx,
-        p2_by,
-        [(removed_p2_id, off_x2, off_y2, off_deg2, False, False)],
-        bvx=0.0,
-        bvy=0.0,
-    )
+    blue_pos = node.get_blue_positions_m()
+    if variant == 'R':
+        # Variante R: reposiciona a bola favorecendo o sobrevivente (0.35 m à frente dele)
+        if surviving_line_id in blue_pos:
+            sx, sy = blue_pos[surviving_line_id]
+            p2_bx, p2_by = ensure_safe_ball_position(sx + 0.35, sy, blue_pos)
+        else:
+            p2_bx, p2_by = ensure_safe_ball_position(0.40, 0.00, blue_pos)
+        send_single_replacement(
+            sock,
+            ips,
+            p2_bx,
+            p2_by,
+            [(removed_p2_id, off_x2, off_y2, off_deg2, False, False)],
+            bvx=0.0,
+            bvy=0.0,
+        )
+    else:
+        # Variante NR: SEM reposicionamento da bola (bx=None, by=None)
+        p2_bx, p2_by = node.get_ball_pos_m()
+        send_single_replacement(
+            sock,
+            ips,
+            None,
+            None,
+            [(removed_p2_id, off_x2, off_y2, off_deg2, False, False)],
+            bvx=0.0,
+            bvy=0.0,
+        )
+
     node.record_event('FAIL_3_TO_2')
+    node.record_event(f'FAIL_3_TO_2_VARIANT_{variant}')
     node.record_event(f'FAIL_3_TO_2_REMOVED_{removed_p2_id}_SURVIVOR_{surviving_line_id}')
+    node.record_event(f'FAIL_3_TO_2_BALL_{int(round(p2_bx * 1000))}_{int(round(p2_by * 1000))}')
     time.sleep(PHASE2_S)
 
     # Fase 3 — Segunda Falha: Degradação 2 -> 1 robô (40 s a 60 s)
-    # Remove o goleiro (ID 0), deixando apenas o robô de linha sobrevivente (surviving_line_id)
-    # para exercitar a regra de 1 robô de linha elegível (assume attacker com gk=NO_ROBOT, def=NO_ROBOT)
-    # enquanto valida a ausência de comandos fantasma para os 2 robôs removidos (removed_p2_id e 0).
-    removed_p3_id = 0
+    # Remove o último robô de linha sobrevivente (surviving_line_id), deixando APENAS o goleiro (ID 0)
+    # posicionado dentro da área de defesa (-1.95, 0.00) com a bola fora da área/coleira (-0.30, 0.00).
+    # Em modo dinâmico (attacker_id=NO_ROBOT => has_attacker=False), o goleiro ativa
+    # StateSolo_GoalkeeperAsAttacker, sai da área e ataca a bola; em estático, fica preso na área.
+    removed_p3_id = surviving_line_id
+    last_survivor_id = 0
     off_x3, off_y3, off_deg3 = OFF_FIELD_SLOTS[removed_p3_id]
-    p3_bx, p3_by = ensure_safe_ball_position(-0.60, 0.00, node.get_blue_positions_m())
-    # Pacote #3: remove ID 0 (turnon=False) e posiciona a bola em (-0.60, 0.00) sem mover o sobrevivente
+    p3_bx, p3_by = -0.30, 0.00
+    # Pacote #3: remove surviving_line_id (turnon=False), posiciona ID 0 dentro da área (-1.95, 0.00)
+    # e posiciona a bola em (-0.30, 0.00)
     send_single_replacement(
         sock,
         ips,
         p3_bx,
         p3_by,
-        [(removed_p3_id, off_x3, off_y3, off_deg3, False, False)],
+        [
+            (removed_p3_id, off_x3, off_y3, off_deg3, False, False),
+            (last_survivor_id, -1.95, 0.00, 0.0, False, True),
+        ],
         bvx=0.0,
         bvy=0.0,
     )
     node.record_event('FAIL_2_TO_1')
-    node.record_event(f'FAIL_2_TO_1_REMOVED_{removed_p3_id}_LAST_{surviving_line_id}')
+    node.record_event(f'FAIL_2_TO_1_REMOVED_{removed_p3_id}_LAST_{last_survivor_id}')
     time.sleep(PHASE3_S)
 
     node.get_logger().info(
@@ -483,6 +537,8 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description='Cenário determinístico E3 (~63 s)')
     parser.add_argument('--events-output', type=Path, required=True,
                         help='Caminho do arquivo CSV de eventos (timestamp_ms,event_name)')
+    parser.add_argument('--variant', choices=['R', 'NR'], default='R',
+                        help='Variante da transição 3->2: R (reposiciona bola) ou NR (sem reposicionamento)')
     return parser.parse_args(argv)
 
 
@@ -500,7 +556,7 @@ def main(argv=None):
     spin_thread.start()
 
     try:
-        run_sequence(node)
+        run_sequence(node, variant=args.variant)
     except KeyboardInterrupt:
         pass
     finally:

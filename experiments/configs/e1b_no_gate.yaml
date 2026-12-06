@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+    # --- Experimento E1b: Sem Safety Gate (Preempção Reativa Ativa) ---
+    enable_safety_gate: false
+    use_reactive_preemption: true
+    publish_tick_metrics: true
+    max_linear_speed: 1.5
+    role_allocation_mode: "dynamic"
+    hysteresis: 0.6
+    time_hysteresis: 0.5
+
+role_assigner_node:
+  ros__parameters:
+    role_allocation_mode: "dynamic"
+    hysteresis: 0.6
+    time_hysteresis: 0.5

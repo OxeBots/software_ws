@@ -80,6 +80,7 @@ class BenchmarkLoggerNode(Node):
             'viol_defense_area',
             'viol_ball_radius',
             'ghost_cmd',
+            'kick_cmd',
         ])
         self.csv_file.flush()
 
@@ -178,6 +179,7 @@ class BenchmarkLoggerNode(Node):
 
     def _on_game_data(self, msg: GameData):
         now_m = time.monotonic()
+        frame_ts_ms = int(time.time() * 1000)
         self.last_game_data = msg
         allies = list(msg.robots.allies)
         active_count = len(allies)
@@ -247,10 +249,12 @@ class BenchmarkLoggerNode(Node):
             self.robot_v_meas[rid] = v_meas
 
             v_cmd = 0.0
+            kick_cmd = 0.0
             if rid in self.last_cmd_by_id:
-                cmd_v, _, _, cmd_t = self.last_cmd_by_id[rid]
+                cmd_v, _, cmd_k, cmd_t = self.last_cmd_by_id[rid]
                 if (now_m - cmd_t) <= 0.25:
                     v_cmd = cmd_v
+                    kick_cmd = cmd_k
 
             self._write_row(
                 robot_id=rid,
@@ -261,6 +265,8 @@ class BenchmarkLoggerNode(Node):
                 active_count=active_count,
                 is_active=True,
                 ghost_cmd=0,
+                timestamp_ms=frame_ts_ms,
+                kick_cmd=kick_cmd,
             )
 
         # Verifica robôs que têm papel ativo atribuído mas sumiram da visão e continuam recebendo comando
@@ -276,12 +282,18 @@ class BenchmarkLoggerNode(Node):
                         active_count=active_count,
                         is_active=False,
                         ghost_cmd=1,
+                        timestamp_ms=frame_ts_ms,
                     )
 
     def _resolve_role(self, robot_id: int) -> str:
         if self.last_roles is None:
             return 'idle'
         if robot_id == int(self.last_roles.goalkeeper_id):
+            if (
+                int(self.last_roles.attacker_id) == int(RoleAssignment.NO_ROBOT)
+                and int(self.last_roles.defender_id) == int(RoleAssignment.NO_ROBOT)
+            ):
+                return 'attacker'
             return 'goalkeeper'
         if robot_id == int(self.last_roles.attacker_id):
             return 'attacker'
@@ -352,8 +364,11 @@ class BenchmarkLoggerNode(Node):
         active_count: int,
         is_active: bool,
         ghost_cmd: int,
+        timestamp_ms: int | None = None,
+        kick_cmd: float = 0.0,
     ):
-        timestamp_ms = int(time.time() * 1000)
+        if timestamp_ms is None:
+            timestamp_ms = int(time.time() * 1000)
         gc_state = self._resolve_gc_state()
         role = self._resolve_role(robot_id)
 
@@ -385,6 +400,7 @@ class BenchmarkLoggerNode(Node):
             viol_defense_area,
             viol_ball_radius,
             ghost_cmd,
+            f'{kick_cmd:.4f}',
         ])
 
     def _check_duration(self):

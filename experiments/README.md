@@ -93,13 +93,12 @@ Com apenas o **`grSim` aberto** (e o Game Controller **fechado**), execute a par
   ./experiments/e2/run_e2.sh 3
   ```
 
-### O que o Experimento E2 avalia em cada rodada (~65 s, `--duration 68` no logger)
+### O que o Experimento E2 avalia em cada rodada (~59 s, `--duration 62` no logger)
 1. **Setup Legal do SSL GC (`3 s`)**: `INIT_HALT` (`1 s`) $\rightarrow$ `INIT_STOP` (`2 s`).
-2. **Fase 1 — Estresse de Fronteira / Chattering (`0 s` a `32 s` de `NORMAL_PLAY`)**:
-   * Robôs de linha ID 1 e ID 2 posicionados simetricamente em `(0.0, +0.90)` e `(0.0, -0.90)`.
-   * A bola oscila a cada `0.4 s` em torno da mediatriz ($\pm 0.14\text{ m} \implies \Delta r \approx 0.28\text{ m}$) com rajadas curtas ($\pm 0.38\text{ m}$ por `0.18 s`), medindo o número de trocas espúrias (`SW_P1`), a taxa por minuto (`SW/MIN`) e a distância percorrida (`DIST_P1`).
-3. **Fase 2A — Troca Legítima Moderada (`t = 32 s` a `47 s`, evento `LEGIT_SWITCH_MODERATE`)**:
-   * Atacante atual posicionado a $r_{\text{att}} = 1.25\text{ m}$ da bola e defensor a $r_{\text{def}} = 0.35\text{ m}$ ($\Delta r = 0.90\text{ m}$: acima do limiar calibrado de `0.30 m`, porém abaixo do limiar legado de `1.25 m`), comprovando o **Lock-In** de `e2_4_dual_legacy`.
+2. **Fase 1 — Estresse de Fronteira / Chattering (`0 s` a `30 s` de `NORMAL_PLAY`, 5 episódios de `6 s`)**:
+   * Robôs de linha ID 1 e ID 2 posicionados simetricamente em `(-0.65, +0.70)` e `(-0.65, -0.70)`, bola na bissetriz `(+0.45, 0.00)` com impulsos controlados (`0.65 m/s`), medindo o número de trocas espúrias (`SW_P1`), a taxa por minuto (`SW/MIN`) e a distância percorrida (`DIST_P1`).
+3. **Fase 2A — Troca Legítima Moderada (`t = 30 s` a `42 s`, evento `LEGIT_SWITCH_MODERATE`)**:
+   * Atacante atual posicionado a $r_{\text{att}} = 1.10\text{ m}$ da bola e defensor a $r_{\text{def}} = 0.45\text{ m}$ ($\Delta r = 0.65\text{ m} \implies \Delta C = 1.30$: acima do limiar calibrado de `0.60`, porém abaixo do limiar legado de `2.50`), comprovando o **Lock-In** de `e2_4_dual_legacy`.
 4. **Fase 2B — Troca Legítima Ampla + Rebote em 0.8 s (`t = 42 s` a `56 s`, eventos `LEGIT_SWITCH_LARGE` e `LEGIT_REVERSAL_08S`)**:
    * Atacante atual posicionado a $r_{\text{att}} \approx 2.53\text{ m}$ e defensor a $r_{\text{def}} = 0.50\text{ m}$ ($\Delta C \approx 4.1 > 2.5$), seguido de um rebote de bola aos `0.8 s` a `0.45 m` do novo defensor para medir a retenção imposta pelo período refratário (`time_hysteresis`: `0.5 s` vs. `2.0 s`).
 
@@ -125,7 +124,7 @@ Com apenas o **`grSim` aberto** (e o Game Controller **fechado**), execute a par
 3. **Fase 2 — Perda do Atacante: Degradação 3 $\rightarrow$ 2 Robôs (`20 s` a `40 s`, evento `FAIL_3_TO_2`)**:
    * Remove o `attacker` atual (`turnon=False` + slot fora do campo) e posiciona a bola em `(+0.40, 0.00)` sem mover os 2 sobreviventes. Avalia a latência de promoção do defensor sobrevivente a `attacker` (`REALLOC_3_2_MS`), a cobertura de ataque (`ATT_COV_P2(%)`) e o tempo até alcançar a bola (`T_BALL_P2_MS`).
 4. **Fase 3 — Segunda Falha: Degradação 2 $\rightarrow$ 1 Robô (`40 s` a `60 s`, evento `FAIL_2_TO_1`)**:
-   * Remove o goleiro (ID 0), restando apenas 1 robô de linha sobrevivente com a bola em `(-0.60, 0.00)`, validando a estabilidade com time unitário (`REALLOC_2_1_OK`, `FINAL_ROLE`) e a ausência de comandos fantasma para os robôs removidos (`GHOST_CMD = 0`).
+   * Remove o segundo robô de linha sobrevivente, restando **apenas o goleiro (ID 0)** posicionado dentro da área de defesa (`-1.95, 0.00`) com a bola fora da área e da coleira (`-0.30, 0.00`). Em modo dinâmico (`attacker_id = NO_ROBOT` $\implies$ `has_attacker = false`), comprova que o goleiro ativa `StateSolo_GoalkeeperAsAttacker`, **sai da área de defesa** e ataca a bola (`REALLOC_2_1_OK = YES`, `FINAL_ROLE = attacker`), enquanto em modo estático ele permanece preso dentro da área (`REALLOC_2_1_OK = NO`, `FINAL_ROLE = goalkeeper`), validando também a ausência de comandos fantasma para os robôs removidos (`GHOST_CMD = 0`).
 
 ---
 

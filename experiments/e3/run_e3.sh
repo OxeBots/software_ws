@@ -26,19 +26,26 @@ if [ ! -f /.dockerenv ] && command -v docker >/dev/null 2>&1; then
 fi
 
 REPS=1
+VARIANTS="R NR"
 
-for arg in "$@"; do
-    case "$arg" in
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --variants)
+            VARIANTS="$2"
+            shift 2
+            ;;
         -h|--help)
-            echo "Uso: $0 [N_REPETICOES]"
+            echo "Uso: $0 [N_REPETICOES] [--variants \"R NR\"]"
             echo "  N_REPETICOES  Número de rodadas por configuração (default: 1)"
+            echo "  --variants    Variantes 3->2 a executar (default: \"R NR\")"
             exit 0
             ;;
         *)
-            if [[ "$arg" =~ ^[0-9]+$ ]]; then
-                REPS="$arg"
+            if [[ "$1" =~ ^[0-9]+$ ]]; then
+                REPS="$1"
+                shift
             else
-                echo "[ERRO] Argumento desconhecido: $arg" >&2
+                echo "[ERRO] Argumento desconhecido: $1" >&2
                 exit 1
             fi
             ;;
@@ -168,17 +175,19 @@ if ! check_grsim_alive; then
 fi
 echo "[OK] Fluxo multicast do SSL-Vision/grSim confirmado (224.5.23.2:10020)."
 
-CONFIG_KEYS=("static" "dynamic")
+CONFIG_KEYS=("static" "dyn_nb" "dynamic")
 declare -A CONFIG_YAMLS=(
     ["static"]="experiments/configs/e3_static.yaml"
+    ["dyn_nb"]="experiments/configs/e3_dyn_nb.yaml"
     ["dynamic"]="experiments/configs/e3_dynamic.yaml"
 )
 
 MAX_EXTRA_RETRIES=2
 
+for variant in ${VARIANTS}; do
 for cfg in "${CONFIG_KEYS[@]}"; do
     yaml_path="${CONFIG_YAMLS[$cfg]}"
-    out_dir="${WS_DIR}/experiments/results/e3/${cfg}"
+    out_dir="${WS_DIR}/experiments/results/e3/${variant}/${cfg}"
     mkdir -p "${out_dir}"
 
     for ((run_idx=1; run_idx<=REPS; run_idx++)); do
@@ -197,7 +206,7 @@ for cfg in "${CONFIG_KEYS[@]}"; do
 
             echo ""
             echo "------------------------------------------------------------------"
-            echo " [E3] Configuração ${cfg} (${yaml_path}) — Execução ${run_tag}/${REPS} (tentativa ${attempt}/$((MAX_EXTRA_RETRIES + 1)))"
+            echo " [E3] Variante ${variant} | Config ${cfg} (${yaml_path}) — Execução ${run_tag}/${REPS} (tentativa ${attempt}/$((MAX_EXTRA_RETRIES + 1)))"
             echo "------------------------------------------------------------------"
 
             cleanup_round
@@ -205,7 +214,7 @@ for cfg in "${CONFIG_KEYS[@]}"; do
             # 1. Sobe a stack ROS 2 headless (time azul)
             ROS_DOMAIN_ID=0 ros2 launch oxebots_bringup ssl-new.launch.py \
                 team_color:=blue use_rviz:=False require_gc:=True \
-                config_file:="${WS_DIR}/${yaml_path}" > "/tmp/e3_launch_${cfg}_${run_tag}.log" 2>&1 &
+                config_file:="${WS_DIR}/${yaml_path}" > "/tmp/e3_launch_${variant}_${cfg}_${run_tag}.log" 2>&1 &
             LAUNCH_PID=$!
 
             sleep 4
@@ -218,7 +227,8 @@ for cfg in "${CONFIG_KEYS[@]}"; do
 
             # 3. Executa o cenário determinístico (~63 s)
             ROS_DOMAIN_ID=0 python3 "${WS_DIR}/experiments/e3/e3_scenario.py" \
-                --events-output "${events_out}"
+                --events-output "${events_out}" \
+                --variant "${variant}"
             SCENARIO_PID=""
 
             wait "${LOGGER_PID}" 2>/dev/null || true
@@ -246,6 +256,7 @@ for cfg in "${CONFIG_KEYS[@]}"; do
         done
     done
 done
+done
 
 echo ""
 echo "=============================================================================================================="
@@ -262,10 +273,19 @@ import statistics
 base_dir = Path("experiments/results/e3")
 configs = ["static", "dynamic"]
 
+def fmt_stat(vals, decimals=1, suffix="", empty="N/A"):
+    if not vals:
+        return empty
+    m = statistics.mean(vals)
+    if len(vals) > 1:
+        s = statistics.stdev(vals)
+        return f"{m:.{decimals}f}±{s:.{decimals}f}{suffix}"
+    return f"{m:.{decimals}f}{suffix}"
+
 header = (
-    f"{'CONFIG':<10} | {'REALLOC_3_2_MS':<14} | {'ATT_COV_P2(%)':<13} | "
-    f"{'T_BALL_P2_MS':<12} | {'REALLOC_2_1_OK':<14} | {'FINAL_ROLE':<10} | "
-    f"{'GHOST_CMD':<9} | {'TICK_P99_US':<11}"
+    f"{'CONFIG':<10} | {'N':<2} | {'REALLOC_3_2_MS':<15} | {'ATT_COV_P2(%)':<14} | "
+    f"{'T_BALL_P2_MS':<15} | {'REALLOC_2_1_OK':<14} | {'FINAL_ROLE':<10} | "
+    f"{'GHOST_CMD':<10} | {'TICK_P99_US':<14}"
 )
 print(header)
 print("-" * len(header))
@@ -297,7 +317,8 @@ for cfg in configs:
         ev_map = {}
         removed_p2 = "1"
         survivor_line = "2"
-        removed_p3 = "0"
+        removed_p3 = "2"
+        last_survivor = "0"
         if ev_path.is_file():
             with open(ev_path, newline="", encoding="utf-8") as ef:
                 for row in csv.DictReader(ef):
@@ -308,7 +329,7 @@ for cfg in configs:
                         removed_p2, survivor_line = parts[0], parts[1]
                     elif ename.startswith("FAIL_2_TO_1_REMOVED_") and "_LAST_" in ename:
                         parts = ename.split("FAIL_2_TO_1_REMOVED_")[-1].split("_LAST_")
-                        removed_p3, survivor_line = parts[0], parts[1]
+                        removed_p3, last_survivor = parts[0], parts[1]
 
         rows = list(csv.DictReader(open(rf_path, newline="", encoding="utf-8")))
         if not rows:
@@ -326,6 +347,7 @@ for cfg in configs:
         p2_started_far = set()
 
         p3_role_counts = {}
+        p3_left_defense_area = False
         ghost_cmd_total = 0
         ticks_us = []
 
@@ -373,10 +395,13 @@ for cfg in configs:
                     if t_ball_p2 is None and rid in p2_started_far and dist_ball < 250.0:
                         t_ball_p2 = ts - t_f32
 
-            # Fase 3: ts >= t_f21 + 1000 ms (regime estabilizado com 1 robô restante)
+            # Fase 3: ts >= t_f21 + 1000 ms (regime estabilizado com apenas o goleiro ID 0 em campo)
             if ts >= t_f21 + 1000:
-                if rid == survivor_line and is_visible:
+                if rid == last_survivor and is_visible:
                     p3_role_counts[role] = p3_role_counts.get(role, 0) + 1
+                    # Confirma que o goleiro saiu fisicamente da área de defesa (x > -1600 mm, borda em -1750 mm)
+                    if x_mm > -1600.0:
+                        p3_left_defense_area = True
 
             # Contagem de comandos fantasma (> 600 ms após a remoção do respectivo robô)
             if rid == removed_p2 and ts > t_f32 + 600 and (v_cmd > 0.01 or g_flag == 1):
@@ -399,26 +424,27 @@ for cfg in configs:
             dominant_role = "NONE"
         final_roles.append(dominant_role)
 
-        # Em dynamic, 1 robô de linha sobrevivente assume attacker; em static, permanece defender
-        if dominant_role == "attacker":
+        # Em dynamic, o goleiro sobrevivente (ID 0) assume modo solo attacker (has_attacker=False) e sai da área;
+        # em static, permanece preso na área como goalkeeper (has_attacker=True)
+        if dominant_role == "attacker" and p3_left_defense_area:
             realloc_2_1_ok_count += 1
 
         ghost_cmd_list.append(ghost_cmd_total)
         tick_p99_list.append(percentile(sorted(ticks_us), 99.0))
 
     n_runs = len(run_files)
-    realloc_32_str = f"{statistics.mean(realloc_3_2_list):.1f} ms" if realloc_3_2_list else "NONE"
-    att_cov_str = f"{statistics.mean(att_cov_p2_list):.1f}%" if att_cov_p2_list else "0.0%"
-    t_ball_str = f"{statistics.mean(t_ball_p2_list):.1f} ms" if t_ball_p2_list else "TIMEOUT"
+    realloc_32_str = fmt_stat(realloc_3_2_list, 1, " ms", empty="NONE")
+    att_cov_str = fmt_stat(att_cov_p2_list, 1, "%", empty="0.0%")
+    t_ball_str = fmt_stat(t_ball_p2_list, 1, " ms", empty="TIMEOUT")
     realloc_21_str = "YES" if realloc_2_1_ok_count == n_runs else ("NO" if realloc_2_1_ok_count == 0 else f"{realloc_2_1_ok_count}/{n_runs}")
     final_role_str = final_roles[-1] if final_roles else "NONE"
-    ghost_str = f"{statistics.mean(ghost_cmd_list):.1f}" if ghost_cmd_list else "0.0"
-    tick_p99_str = f"{statistics.mean(tick_p99_list):.1f}" if tick_p99_list else "0.0"
+    ghost_str = fmt_stat(ghost_cmd_list, 1, empty="0.0")
+    tick_p99_str = fmt_stat(tick_p99_list, 1, empty="0.0")
 
     print(
-        f"{cfg:<10} | {realloc_32_str:<14} | {att_cov_str:<13} | "
-        f"{t_ball_str:<12} | {realloc_21_str:<14} | {final_role_str:<10} | "
-        f"{ghost_str:<9} | {tick_p99_str:<11}"
+        f"{cfg:<10} | {n_runs:<2} | {realloc_32_str:<15} | {att_cov_str:<14} | "
+        f"{t_ball_str:<15} | {realloc_21_str:<14} | {final_role_str:<10} | "
+        f"{ghost_str:<10} | {tick_p99_str:<14}"
     )
 
 print("-" * len(header))

@@ -1,0 +1,17 @@
+/**:
+  ros__parameters:
+    # --- Experimento E3 (Ablação dyn-nb): Histerese calibrada SEM bypass de perda ---
+    enable_safety_gate: true
+    use_reactive_preemption: true
+    publish_tick_metrics: true
+    role_allocation_mode: "dynamic"
+    bypass_hysteresis_on_loss: false
+    hysteresis: 0.6
+    time_hysteresis: 0.5
+
+role_assigner_node:
+  ros__parameters:
+    role_allocation_mode: "dynamic"
+    bypass_hysteresis_on_loss: false
+    hysteresis: 0.6
+    time_hysteresis: 0.5

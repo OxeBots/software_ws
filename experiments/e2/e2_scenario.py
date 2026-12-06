@@ -30,6 +30,7 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
 from ssl_league_msgs.msg import Referee
+from std_msgs.msg import Float64
 
 EPISODE_S = 6.0
 PHASE2A_S = 12.0
@@ -263,9 +264,10 @@ def teleport_sim(sock, target_ips, bx_m, by_m, blue_robots=None, yellow_robots=N
 class E2ScenarioNode(Node):
     """Injeta o árbitro, observa /game_data e /role_assignment e grava os eventos do E2."""
 
-    def __init__(self, events_output: Path):
+    def __init__(self, events_output: Path, sigma_mm: float = 0.0):
         super().__init__('e2_scenario_node')
         self.events_output = events_output
+        self.sigma_mm = float(sigma_mm)
         self.events_output.parent.mkdir(parents=True, exist_ok=True)
         self.events_file = open(self.events_output, 'w', newline='', encoding='utf-8')
         self.events_writer = csv.writer(self.events_file)
@@ -284,6 +286,8 @@ class E2ScenarioNode(Node):
 
         self._referee_pub = self.create_publisher(
             Referee, '/gc_multicast_bridge/referee_messages', 10)
+        self._noise_pub = self.create_publisher(
+            Float64, '/benchmark/perception_noise_sigma_mm', 10)
         latched_qos = QoSProfile(
             history=HistoryPolicy.KEEP_LAST, depth=1,
             reliability=ReliabilityPolicy.RELIABLE,
@@ -365,7 +369,7 @@ class E2ScenarioNode(Node):
 
     def wait_for_teleport_confirmation(self, sock, ips, target_ball_m, target_robots_m=None,
                                        blue_robots=None, yellow_robots=None,
-                                       tol_m=0.12, timeout_s=0.35):
+                                       tol_m=0.12, timeout_s=0.35, retry_events=None):
         """Aguarda /game_data confirmar o teleporte (sem loop de reenvio; no máximo 1 retry após 250 ms)."""
         t0 = time.monotonic()
         deadline = t0 + timeout_s
@@ -389,6 +393,9 @@ class E2ScenarioNode(Node):
             if not retried and (time.monotonic() - t0) >= 0.25:
                 retried = True
                 teleport_sim(sock, ips, tbx, tby, blue_robots, yellow_robots, bvx=0.0, bvy=0.0)
+                if retry_events:
+                    for ev_name in retry_events:
+                        self.record_event(ev_name)
             time.sleep(0.015)
         return False
 
@@ -438,6 +445,13 @@ class E2ScenarioNode(Node):
         self.events_writer.writerow([ts_ms, event_name])
         self.events_file.flush()
         self.get_logger().info(f'[E2] Evento {event_name} registrado em {ts_ms} ms')
+
+    def set_perception_noise(self, sigma_mm: float):
+        msg = Float64()
+        msg.data = max(0.0, float(sigma_mm))
+        for _ in range(3):
+            self._noise_pub.publish(msg)
+            time.sleep(0.01)
 
     def stop_timers_and_sockets(self):
         self._stop_event.set()
@@ -545,12 +559,14 @@ def run_phase2a_moderate(node, sock, ips, yellow):
         (def_id, def_pos[0], def_pos[1], 0.0),
         (att_id, att_pos[0], att_pos[1], 0.0),
     ]
+    ev_names = ('LEGIT_SWITCH_MODERATE', f'LEGIT_SWITCH_MODERATE_ATT_{att_id}_DEF_{def_id}')
     teleport_sim(sock, ips, bx, by, robots, yellow, bvx=0.0, bvy=0.0)
+    for ev_name in ev_names:
+        node.record_event(ev_name)
     node.wait_for_teleport_confirmation(
         sock, ips, (bx, by), {def_id: def_pos, att_id: att_pos},
-        blue_robots=robots, yellow_robots=yellow, tol_m=0.12, timeout_s=0.35)
-    node.record_event('LEGIT_SWITCH_MODERATE')
-    node.record_event(f'LEGIT_SWITCH_MODERATE_ATT_{att_id}_DEF_{def_id}')
+        blue_robots=robots, yellow_robots=yellow, tol_m=0.12, timeout_s=0.35,
+        retry_events=ev_names)
     time.sleep(PHASE2A_S)
 
 
@@ -566,12 +582,14 @@ def run_phase2b_large_and_reversal(node, sock, ips, yellow):
         (def_id, def_pos[0], def_pos[1], 0.0),
         (att_id, att_pos[0], att_pos[1], 0.0),
     ]
+    lrg_ev_names = ('LEGIT_SWITCH_LARGE', f'LEGIT_SWITCH_LARGE_ATT_{att_id}_DEF_{def_id}')
     teleport_sim(sock, ips, bx, by, robots, yellow, bvx=0.0, bvy=0.0)
+    for ev_name in lrg_ev_names:
+        node.record_event(ev_name)
     node.wait_for_teleport_confirmation(
         sock, ips, (bx, by), {def_id: def_pos, att_id: att_pos},
-        blue_robots=robots, yellow_robots=yellow, tol_m=0.12, timeout_s=0.35)
-    node.record_event('LEGIT_SWITCH_LARGE')
-    node.record_event(f'LEGIT_SWITCH_LARGE_ATT_{att_id}_DEF_{def_id}')
+        blue_robots=robots, yellow_robots=yellow, tol_m=0.12, timeout_s=0.35,
+        retry_events=lrg_ev_names)
 
     # Aguarda exatamente 0.8 s com os robôs livres
     time.sleep(PHASE2B_REVERSAL_DELAY_S)
@@ -585,11 +603,13 @@ def run_phase2b_large_and_reversal(node, sock, ips, yellow):
     rev_bx, rev_by = ensure_safe_ball_position(
         raw_bx, raw_by, node.get_all_robot_positions_m(),
         min_clearance_m=MIN_BALL_ROBOT_CLEARANCE_M)
+    rev_ev_names = ('LEGIT_REVERSAL_08S', f'LEGIT_REVERSAL_08S_ATT_{rev_att_id}_DEF_{target_def_id}')
     teleport_sim(sock, ips, rev_bx, rev_by, bvx=0.0, bvy=0.0)
+    for ev_name in rev_ev_names:
+        node.record_event(ev_name)
     node.wait_for_teleport_confirmation(
-        sock, ips, (rev_bx, rev_by), tol_m=0.12, timeout_s=0.25)
-    node.record_event('LEGIT_REVERSAL_08S')
-    node.record_event(f'LEGIT_REVERSAL_08S_ATT_{rev_att_id}_DEF_{target_def_id}')
+        sock, ips, (rev_bx, rev_by), tol_m=0.12, timeout_s=0.25,
+        retry_events=rev_ev_names)
 
     time.sleep(PHASE2B_TOTAL_S - PHASE2B_REVERSAL_DELAY_S)
 
@@ -611,9 +631,14 @@ def run_sequence(node: E2ScenarioNode):
     time.sleep(2.0)
     node.record_event('NORMAL_PLAY', new_command=Referee.COMMAND_FORCE_START)
 
-    # Fase 1: 5 episódios livres de 6 s = 30 s
+    # Fase 1: 5 episódios livres de 6 s = 30 s (com ruído gaussiano N(0, sigma^2) na percepção)
+    node.set_perception_noise(node.sigma_mm)
+    node.record_event(f'NOISE_SIGMA_{int(round(node.sigma_mm))}MM')
     for idx in range(1, 6):
         run_phase1_episode(node, sock, ips, idx, PARKED_YELLOW)
+
+    # Desliga ruído de percepção após a Fase 1 para avaliar Fase 2A/2B de forma limpa
+    node.set_perception_noise(0.0)
 
     # Fase 2A (12 s): troca moderada (0.60 < ΔC = 1.30 < 2.50)
     run_phase2a_moderate(node, sock, ips, PARKED_YELLOW)
@@ -632,13 +657,15 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description='Cenário determinístico E2 (~59 s)')
     parser.add_argument('--events-output', type=Path, required=True,
                         help='Caminho do arquivo CSV de eventos (timestamp_ms,event_name)')
+    parser.add_argument('--sigma-mm', type=float, default=0.0,
+                        help='Desvio padrão do ruído gaussiano de percepção na Fase 1 (mm)')
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     args = parse_args(argv)
     rclpy.init(args=argv)
-    node = E2ScenarioNode(events_output=args.events_output)
+    node = E2ScenarioNode(events_output=args.events_output, sigma_mm=args.sigma_mm)
     stop_event = threading.Event()
 
     def spin_worker():

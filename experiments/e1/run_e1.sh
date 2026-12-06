@@ -204,10 +204,20 @@ import statistics
 base_dir = Path("experiments/results/e1")
 configs = ["A", "B", "C"]
 
+def fmt_stat(vals, decimals=1, suffix="", empty="N/A", int_single=False):
+    if not vals:
+        return empty
+    if len(vals) == 1:
+        val_str = f"{int(round(vals[0]))}" if int_single else f"{vals[0]:.{decimals}f}"
+        return f"{val_str}{suffix}"
+    m = statistics.mean(vals)
+    s = statistics.stdev(vals)
+    return f"{m:.{decimals}f}±{s:.{decimals}f}{suffix}"
+
 header = (
-    f"{'CFG':<4} | {'TICKS':<7} | {'VIOL_STOP':<9} | {'STOP(>1s)':<9} | {'CMD>0.75':<8} | "
-    f"{'MEAS>0.75':<9} | {'MAX_V_STOP':<10} | {'VIOL_AREA':<9} | {'VIOL_BALL':<9} | "
-    f"{'BALL(>2s)':<9} | {'HALT_LAT_MS':<11}"
+    f"{'CFG':<4} | {'N':<2} | {'TICKS':<11} | {'VIOL_STOP':<11} | {'STOP(>1s)':<11} | {'CMD>0.75':<11} | "
+    f"{'MEAS>0.75':<11} | {'MAX_V_STOP':<13} | {'VIOL_AREA':<11} | {'VIOL_BALL':<11} | "
+    f"{'BALL(>2s)':<11} | {'HALT_LAT_MS':<15}"
 )
 print(header)
 print("-" * len(header))
@@ -218,20 +228,30 @@ for cfg in configs:
         print(f"{cfg:<4} | (sem arquivos coletados)")
         continue
 
-    total_rows = 0
-    viol_stop = 0
-    viol_stop_after_1s = 0
-    cmd_over_stop = 0
-    meas_over_stop = 0
-    max_v_stop = 0.0
-    viol_area = 0
-    viol_ball = 0
-    viol_ball_after_2s = 0
+    rows_list = []
+    viol_stop_list = []
+    viol_stop_after_1s_list = []
+    cmd_over_stop_list = []
+    meas_over_stop_list = []
+    max_v_stop_list = []
+    viol_area_list = []
+    viol_ball_list = []
+    viol_ball_after_2s_list = []
     halt_latencies_ms = []
 
     for rf in run_files:
         rf_path = Path(rf)
         ev_path = rf_path.with_name(rf_path.stem + "_events.csv")
+
+        total_rows = 0
+        viol_stop = 0
+        viol_stop_after_1s = 0
+        cmd_over_stop = 0
+        meas_over_stop = 0
+        max_v_stop = 0.0
+        viol_area = 0
+        viol_ball = 0
+        viol_ball_after_2s = 0
 
         np1_ts = None
         stop_ts = None
@@ -312,15 +332,28 @@ for cfg in configs:
                     lat = first_zero_by_robot.get(rid, halt_window)
                     halt_latencies_ms.append(float(lat))
 
-    mean_halt_lat = (
-        f"{statistics.mean(halt_latencies_ms):.1f} ms"
-        if halt_latencies_ms
-        else "N/A"
-    )
+        rows_list.append(float(total_rows))
+        viol_stop_list.append(float(viol_stop))
+        viol_stop_after_1s_list.append(float(viol_stop_after_1s))
+        cmd_over_stop_list.append(float(cmd_over_stop))
+        meas_over_stop_list.append(float(meas_over_stop))
+        max_v_stop_list.append(float(max_v_stop))
+        viol_area_list.append(float(viol_area))
+        viol_ball_list.append(float(viol_ball))
+        viol_ball_after_2s_list.append(float(viol_ball_after_2s))
+
+    n_runs = len(run_files)
     print(
-        f"{cfg:<4} | {total_rows:<7} | {viol_stop:<9} | {viol_stop_after_1s:<9} | {cmd_over_stop:<8} | "
-        f"{meas_over_stop:<9} | {max_v_stop:<10.3f} | {viol_area:<9} | {viol_ball:<9} | "
-        f"{viol_ball_after_2s:<9} | {mean_halt_lat:<11}"
+        f"{cfg:<4} | {n_runs:<2} | {fmt_stat(rows_list, 0, int_single=True):<11} | "
+        f"{fmt_stat(viol_stop_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(viol_stop_after_1s_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(cmd_over_stop_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(meas_over_stop_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(max_v_stop_list, 3):<13} | "
+        f"{fmt_stat(viol_area_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(viol_ball_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(viol_ball_after_2s_list, 1, int_single=True):<11} | "
+        f"{fmt_stat(halt_latencies_ms, 1, ' ms', empty='N/A'):<15}"
     )
 
 print("-" * len(header))

@@ -1,0 +1,316 @@
+==================================================================
+ Experimento E1 — Ablação do Safety Gate e Preempção Reativa
+  - Repetições (N): 10
+  - Modo Partida (match:=True): false
+==================================================================
+[OK] Visão detectada de 192.168.15.16 (azuis=3, amarelos=3, bola=(1150.0, 0.0))
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 01/10
+------------------------------------------------------------------
+[INFO] [1796513786.335376800] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796513786305 ms
+[INFO] [1796513787.639219953] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796513787336 ms
+[INFO] [1796513789.640415721] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796513789639 ms
+[INFO] [1796513799.666221855] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796513799665 ms
+[INFO] [1796513809.667837552] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796513809666 ms
+[INFO] [1796513819.669551577] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796513819668 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 02/10
+------------------------------------------------------------------
+[INFO] [1796513836.353946281] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796513836333 ms
+[INFO] [1796513837.357084131] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796513837355 ms
+[INFO] [1796513839.358116505] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796513839357 ms
+[INFO] [1796513849.391507203] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796513849390 ms
+[INFO] [1796513859.392817225] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796513859391 ms
+[INFO] [1796513869.394451972] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796513869393 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 03/10
+------------------------------------------------------------------
+[INFO] [1796513887.048327696] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796513887027 ms
+[INFO] [1796513888.050571439] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796513888049 ms
+[INFO] [1796513890.051952207] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796513890051 ms
+[INFO] [1796513900.084989691] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796513900084 ms
+[INFO] [1796513910.086301644] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796513910085 ms
+[INFO] [1796513920.088059682] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796513920087 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 04/10
+------------------------------------------------------------------
+[INFO] [1796513936.656858206] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796513936634 ms
+[INFO] [1796513937.963866809] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796513937657 ms
+[INFO] [1796513939.965656939] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796513939964 ms
+[INFO] [1796513949.997503236] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796513949996 ms
+[INFO] [1796513959.998917268] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796513959998 ms
+[INFO] [1796513970.000641073] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796513969999 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 05/10
+------------------------------------------------------------------
+[INFO] [1796513986.632252753] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796513986610 ms
+[INFO] [1796513987.956618310] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796513987633 ms
+[INFO] [1796513989.985531786] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796513989983 ms
+[INFO] [1796514000.009404087] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514000007 ms
+[INFO] [1796514010.010605952] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514010009 ms
+[INFO] [1796514020.012244885] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514020011 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 06/10
+------------------------------------------------------------------
+[INFO] [1796514036.910761968] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514036896 ms
+[INFO] [1796514037.912701044] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514037911 ms
+[INFO] [1796514039.913836981] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514039912 ms
+[INFO] [1796514049.937923023] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514049936 ms
+[INFO] [1796514059.939216768] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514059938 ms
+[INFO] [1796514069.940601549] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514069939 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 07/10
+------------------------------------------------------------------
+[INFO] [1796514086.663936757] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514086639 ms
+[INFO] [1796514087.665709767] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514087664 ms
+[INFO] [1796514089.667138983] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514089666 ms
+[INFO] [1796514099.694801726] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514099693 ms
+[INFO] [1796514109.696497852] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514109695 ms
+[INFO] [1796514119.698086761] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514119697 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 08/10
+------------------------------------------------------------------
+[INFO] [1796514136.677208820] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514136652 ms
+[INFO] [1796514137.678978219] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514137678 ms
+[INFO] [1796514139.680076753] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514139679 ms
+[INFO] [1796514149.709174002] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514149708 ms
+[INFO] [1796514159.710690210] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514159709 ms
+[INFO] [1796514169.712393037] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514169711 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 09/10
+------------------------------------------------------------------
+[INFO] [1796514186.686433398] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514186665 ms
+[INFO] [1796514187.688594393] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514187687 ms
+[INFO] [1796514189.689760402] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514189688 ms
+[INFO] [1796514199.724889394] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514199724 ms
+[INFO] [1796514209.726162865] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514209725 ms
+[INFO] [1796514219.727635235] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514219726 ms
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 10/10
+------------------------------------------------------------------
+[INFO] [1796514236.857248947] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514236833 ms
+[INFO] [1796514238.148849711] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514237858 ms
+[INFO] [1796514240.150358243] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514240149 ms
+[INFO] [1796514250.180901852] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514250180 ms
+[INFO] [1796514260.182037154] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514260181 ms
+[INFO] [1796514270.183934035] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514270182 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 01/10
+------------------------------------------------------------------
+[INFO] [1796514286.849117166] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514286829 ms
+[INFO] [1796514287.851653630] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514287850 ms
+[INFO] [1796514289.852704812] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514289851 ms
+[INFO] [1796514299.888800679] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514299887 ms
+[INFO] [1796514309.890003031] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514309889 ms
+[INFO] [1796514319.891513907] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514319890 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 02/10
+------------------------------------------------------------------
+[INFO] [1796514336.902323067] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514336878 ms
+[INFO] [1796514338.222910449] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514337903 ms
+[INFO] [1796514340.223973839] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514340223 ms
+[INFO] [1796514350.242244172] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514350241 ms
+[INFO] [1796514360.244023482] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514360242 ms
+[INFO] [1796514370.245702843] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514370244 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 03/10
+------------------------------------------------------------------
+[INFO] [1796514387.404262392] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514387385 ms
+[INFO] [1796514388.406928238] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514388405 ms
+[INFO] [1796514390.407931392] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514390407 ms
+[INFO] [1796514400.441787273] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514400440 ms
+[INFO] [1796514410.443017801] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514410442 ms
+[INFO] [1796514420.444839840] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514420443 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 04/10
+------------------------------------------------------------------
+[INFO] [1796514437.364690448] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514437347 ms
+[INFO] [1796514438.366839503] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514438365 ms
+[INFO] [1796514440.367826509] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514440367 ms
+[INFO] [1796514450.389315268] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514450388 ms
+[INFO] [1796514460.390915398] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514460390 ms
+[INFO] [1796514470.392601334] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514470391 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 05/10
+------------------------------------------------------------------
+[INFO] [1796514487.045841330] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514487023 ms
+[INFO] [1796514488.047733401] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514488046 ms
+[INFO] [1796514490.374624706] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514490048 ms
+[INFO] [1796514500.404828206] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514500402 ms
+[INFO] [1796514510.406002294] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514510405 ms
+[INFO] [1796514520.407275606] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514520406 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 06/10
+------------------------------------------------------------------
+[INFO] [1796514537.131517783] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514537104 ms
+[INFO] [1796514538.420910318] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514538132 ms
+[INFO] [1796514540.423249726] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514540421 ms
+[INFO] [1796514550.451791014] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514550450 ms
+[INFO] [1796514560.453153494] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514560452 ms
+[INFO] [1796514570.454770893] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514570453 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 07/10
+------------------------------------------------------------------
+[INFO] [1796514587.123191766] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514587101 ms
+[INFO] [1796514588.444414793] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514588124 ms
+[INFO] [1796514590.449499391] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514590448 ms
+[INFO] [1796514600.483431103] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514600481 ms
+[INFO] [1796514610.484541573] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514610483 ms
+[INFO] [1796514620.486095670] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514620485 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 08/10
+------------------------------------------------------------------
+[INFO] [1796514637.137925174] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514637116 ms
+[INFO] [1796514638.139809837] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514638138 ms
+[INFO] [1796514640.141581989] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514640140 ms
+[INFO] [1796514650.172886601] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514650172 ms
+[INFO] [1796514660.174027944] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514660173 ms
+[INFO] [1796514670.175513854] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514670174 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 09/10
+------------------------------------------------------------------
+[INFO] [1796514687.155217596] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514687129 ms
+[INFO] [1796514688.454594149] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514688156 ms
+[INFO] [1796514690.459887019] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514690459 ms
+[INFO] [1796514700.494584670] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514700493 ms
+[INFO] [1796514710.498128227] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514710497 ms
+[INFO] [1796514720.499830847] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514720499 ms
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 10/10
+------------------------------------------------------------------
+[INFO] [1796514737.168460473] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514737144 ms
+[INFO] [1796514738.481126304] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514738169 ms
+[INFO] [1796514740.482233196] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514740481 ms
+[INFO] [1796514750.506804845] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514750505 ms
+[INFO] [1796514760.508507467] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514760507 ms
+[INFO] [1796514770.509909520] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514770509 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 01/10
+------------------------------------------------------------------
+[INFO] [1796514787.144260232] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514787123 ms
+[INFO] [1796514788.464591797] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514788145 ms
+[INFO] [1796514790.465801888] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514790464 ms
+[INFO] [1796514800.486780342] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514800485 ms
+[INFO] [1796514810.488283021] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514810487 ms
+[INFO] [1796514820.489868713] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514820489 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 02/10
+------------------------------------------------------------------
+[INFO] [1796514837.197222113] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514837171 ms
+[INFO] [1796514838.493696216] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514838198 ms
+[INFO] [1796514840.494935758] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514840494 ms
+[INFO] [1796514850.518449549] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514850517 ms
+[INFO] [1796514860.519646696] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514860518 ms
+[INFO] [1796514870.521552757] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514870520 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 03/10
+------------------------------------------------------------------
+[INFO] [1796514887.628090127] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514887610 ms
+[INFO] [1796514888.629816506] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514888629 ms
+[INFO] [1796514890.630834672] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514890630 ms
+[INFO] [1796514900.650260076] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514900649 ms
+[INFO] [1796514910.651553848] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514910650 ms
+[INFO] [1796514920.653056987] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514920652 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 04/10
+------------------------------------------------------------------
+[INFO] [1796514937.157005636] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514937131 ms
+[INFO] [1796514938.159029642] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514938158 ms
+[INFO] [1796514940.465118636] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514940159 ms
+[INFO] [1796514950.494757233] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796514950493 ms
+[INFO] [1796514960.495968776] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796514960495 ms
+[INFO] [1796514970.497442971] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796514970496 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 05/10
+------------------------------------------------------------------
+[INFO] [1796514987.151790113] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796514987128 ms
+[INFO] [1796514988.153653852] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796514988152 ms
+[INFO] [1796514990.464716606] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796514990153 ms
+[INFO] [1796515000.492531345] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796515000491 ms
+[INFO] [1796515010.493822037] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796515010493 ms
+[INFO] [1796515020.496105841] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796515020495 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 06/10
+------------------------------------------------------------------
+[INFO] [1796515037.486009072] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796515037465 ms
+[INFO] [1796515038.488305074] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796515038487 ms
+[INFO] [1796515040.489350569] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796515040488 ms
+[INFO] [1796515050.522711163] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796515050521 ms
+[INFO] [1796515060.523873184] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796515060523 ms
+[INFO] [1796515070.525747319] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796515070524 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 07/10
+------------------------------------------------------------------
+[INFO] [1796515087.160985316] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796515087139 ms
+[INFO] [1796515088.162988530] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796515088162 ms
+[INFO] [1796515090.164132038] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796515090163 ms
+[INFO] [1796515100.197066533] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796515100196 ms
+[INFO] [1796515110.198647341] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796515110197 ms
+[INFO] [1796515120.200230603] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796515120199 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 08/10
+------------------------------------------------------------------
+[INFO] [1796515137.315348230] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796515137289 ms
+[INFO] [1796515138.317128520] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796515138316 ms
+[INFO] [1796515140.318140193] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796515140317 ms
+[INFO] [1796515150.348114878] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796515150346 ms
+[INFO] [1796515160.349392512] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796515160348 ms
+[INFO] [1796515170.351159089] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796515170350 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 09/10
+------------------------------------------------------------------
+[INFO] [1796515187.358649375] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796515187337 ms
+[INFO] [1796515188.363760803] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796515188359 ms
+[INFO] [1796515190.365368232] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796515190364 ms
+[INFO] [1796515200.395433922] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796515200394 ms
+[INFO] [1796515210.396530800] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796515210395 ms
+[INFO] [1796515220.397948807] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796515220397 ms
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 10/10
+------------------------------------------------------------------
+[INFO] [1796515237.793879420] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1796515237776 ms
+[INFO] [1796515238.798343022] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1796515238796 ms
+[INFO] [1796515240.799339051] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1796515240798 ms
+[INFO] [1796515250.833882471] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1796515250833 ms
+[INFO] [1796515260.834966073] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1796515260834 ms
+[INFO] [1796515270.837125069] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1796515270836 ms
+
+==================================================================
+ RESUMO COMPARATIVO DO EXPERIMENTO E1 (A vs. B vs. C)
+==================================================================
+CFG  | N  | TICKS       | VIOL_STOP   | STOP(>1s)   | CMD>0.75    | MEAS>0.75   | MAX_V_STOP    | VIOL_AREA   | VIOL_BALL   | BALL(>2s)   | HALT_LAT_MS    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+A    | 10 | 11933±1105  | 290.8±77.4  | 127.9±81.6  | 246.6±77.9  | 212.3±64.2  | 1.187±0.012   | 28.8±33.8   | 226.7±339.1 | 94.2±297.9  | 1537.5±1545.6 ms
+B    | 10 | 12310±211   | 215.9±37.4  | 8.5±6.9     | 183.8±33.5  | 152.5±28.4  | 1.181±0.015   | 41.8±29.7   | 82.8±11.7   | 0.0±0.0     | 44.1±14.2 ms   
+C    | 10 | 13718±307   | 120.3±14.7  | 6.7±3.7     | 0.0±0.0     | 120.3±14.7  | 0.893±0.009   | 0.0±0.0     | 73.2±9.0    | 0.0±0.0     | 18.9±7.9 ms    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
