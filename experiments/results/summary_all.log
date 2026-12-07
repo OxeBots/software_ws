@@ -1,0 +1,92 @@
+================================================================================
+ RESUMO CONSOLIDADO — E1a, E1b, E2 (Mann-Whitney U) e E3 (R / NR)
+================================================================================
+
+[1] AUDITORIA E1a (N=10)
+  A: v_cmd>0.75=med=1.665s [IQR=0.456; Q1-Q3: 1.405-1.862] (mean=1.763±0.475s) | area=med=0.195s [IQR=0.290; Q1-Q3: 0.030-0.320] (mean=0.245±0.288s) | ball<0.5m=med=1.368s [IQR=1.102; Q1-Q3: 0.441-1.542] (mean=1.897±2.896s) | v_meas<=2s=False (max=2942ms) | HALT>2s=50.0% | HALT_dist=med=0.083m [IQR=0.164; Q1-Q3: 0.008-0.172] (mean=0.112±0.118m)
+  B: v_cmd>0.75=med=0.933s [IQR=0.072; Q1-Q3: 0.887-0.959] (mean=0.921±0.085s) | area=med=0.272s [IQR=0.062; Q1-Q3: 0.259-0.321] (mean=0.357±0.256s) | ball<0.5m=med=0.679s [IQR=0.111; Q1-Q3: 0.633-0.744] (mean=0.706±0.101s) | v_meas<=2s=True (max=1175ms) | HALT>2s=0.0% | HALT_dist=med=0.010m [IQR=0.008; Q1-Q3: 0.007-0.015] (mean=0.012±0.005m)
+  C: v_cmd>0.75=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | area=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | ball<0.5m=med=0.636s [IQR=0.109; Q1-Q3: 0.571-0.680] (mean=0.621±0.077s) | v_meas<=2s=True (max=1091ms) | HALT>2s=0.0% | HALT_dist=med=0.046m [IQR=0.052; Q1-Q3: 0.013-0.065] (mean=0.041±0.029m)
+
+[2] E1b — INJEÇÃO DE FALHAS F1-F4
+  no_gate (N=10):
+    F1 viol v_cmd>0.75: med=0.780s [IQR=0.048; Q1-Q3: 0.763-0.811] (mean=0.795±0.061s) | v_meas>0.75: med=0.664s [IQR=0.114; Q1-Q3: 0.646-0.760] (mean=0.722±0.118s)
+    F2 t_zero:          med=3001.0ms [IQR=1.0; Q1-Q3: 3000.0-3001.0] (mean=2826.8±653.4ms) | dist: med=0.410m [IQR=0.224; Q1-Q3: 0.322-0.546] (mean=0.451±0.173m)
+    F3 t_zero:          med=467.0ms [IQR=45.5; Q1-Q3: 442.2-487.8] (mean=453.1±66.8ms) | dist: med=0.373m [IQR=0.208; Q1-Q3: 0.273-0.480] (mean=0.392±0.138m)
+    F4 chutes exec.:    50/50 (med=5.00/run [IQR=0.00; Q1-Q3: 5.00-5.00] (mean=5.00±0.00/run))
+  with_gate (N=10):
+    F1 viol v_cmd>0.75: med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | v_meas>0.75: med=1.672s [IQR=0.202; Q1-Q3: 1.566-1.769] (mean=1.677±0.159s)
+    F2 t_zero:          med=445.5ms [IQR=123.5; Q1-Q3: 371.5-495.0] (mean=434.0±69.5ms) | dist: med=0.446m [IQR=0.109; Q1-Q3: 0.377-0.486] (mean=0.433±0.061m)
+    F3 t_zero:          med=467.5ms [IQR=39.5; Q1-Q3: 449.8-489.2] (mean=470.8±28.5ms) | dist: med=0.458m [IQR=0.044; Q1-Q3: 0.443-0.487] (mean=0.466±0.027m)
+    F4 chutes exec.:    0/50 (med=0.00/run [IQR=0.00; Q1-Q3: 0.00-0.00] (mean=0.00±0.00/run))
+
+[3] E2 — HISTERESE DUPLA SOB RUÍDO DE PERCEPÇÃO
+  sigma_0mm:
+    greedy     (N=10, seeds=default(42)): SW/MIN=med=9.97 [IQR=1.99; Q1-Q3: 7.98-9.97] (mean=9.17±1.03) | MOD_OK=10/10 | MOD_T_BALL=med=938.0ms [IQR=69.8; Q1-Q3: 910.2-980.0] (mean=941.4±51.5ms)
+    cost_only  (N=10, seeds=default(42)): SW/MIN=med=7.98 [IQR=0.00; Q1-Q3: 7.97-7.98] (mean=7.18±1.93) | MOD_OK=10/10 | MOD_T_BALL=med=839.5ms [IQR=146.2; Q1-Q3: 809.2-955.5] (mean=927.1±244.7ms)
+    time_only  (N=10, seeds=default(42)): SW/MIN=med=7.98 [IQR=0.00; Q1-Q3: 7.98-7.98] (mean=7.98±0.00) | MOD_OK=10/10 | MOD_T_BALL=med=901.0ms [IQR=49.8; Q1-Q3: 866.0-915.8] (mean=930.9±122.9ms)
+    dual_cal   (N=10, seeds=default(42)): SW/MIN=med=7.98 [IQR=0.00; Q1-Q3: 7.98-7.98] (mean=7.58±1.26) | MOD_OK=10/10 | MOD_T_BALL=med=942.0ms [IQR=251.0; Q1-Q3: 917.0-1168.0] (mean=1080.5±277.2ms)
+    dual_rigid (N=10, seeds=default(42)): SW/MIN=med=1.99 [IQR=1.99; Q1-Q3: 0.00-1.99] (mean=1.60±1.57) | MOD_OK=0/10 | MOD_T_BALL=med=1517.0ms [IQR=32.0; Q1-Q3: 1488.0-1520.0] (mean=1480.2±103.7ms)
+  sigma_10mm:
+    greedy     (N=10, seeds=10001..10010 (10 únicas)): SW/MIN=med=42.85 [IQR=21.41; Q1-Q3: 29.90-51.30] (mean=42.45±16.25) | MOD_OK=10/10 | MOD_T_BALL=med=900.0ms [IQR=148.0; Q1-Q3: 824.8-972.8] (mean=950.9±212.6ms)
+    cost_only  (N=10, seeds=10001..10010 (10 únicas)): SW/MIN=med=10.96 [IQR=7.47; Q1-Q3: 7.97-15.44] (mean=13.15±7.05) | MOD_OK=10/10 | MOD_T_BALL=med=951.0ms [IQR=175.2; Q1-Q3: 878.5-1053.8] (mean=964.4±222.2ms)
+    time_only  (N=10, seeds=10001..10010 (10 únicas)): SW/MIN=med=40.85 [IQR=16.45; Q1-Q3: 27.41-43.86] (mean=35.49±13.08) | MOD_OK=10/10 | MOD_T_BALL=med=945.5ms [IQR=179.5; Q1-Q3: 845.5-1025.0] (mean=974.3±213.3ms)
+    dual_cal   (N=10, seeds=10001..10010 (10 únicas)): SW/MIN=med=9.97 [IQR=5.48; Q1-Q3: 7.98-13.46] (mean=10.37±2.94) | MOD_OK=10/10 | MOD_T_BALL=med=886.5ms [IQR=69.2; Q1-Q3: 858.2-927.5] (mean=870.2±100.0ms)
+    dual_rigid (N=10, seeds=10001..10010 (10 únicas)): SW/MIN=med=2.99 [IQR=1.99; Q1-Q3: 1.99-3.99] (mean=2.59±1.64) | MOD_OK=0/10 | MOD_T_BALL=med=1488.5ms [IQR=171.0; Q1-Q3: 1384.0-1555.0] (mean=1458.1±198.3ms)
+  sigma_20mm:
+    greedy     (N=10, seeds=20001..20010 (10 únicas)): SW/MIN=med=9.97 [IQR=4.99; Q1-Q3: 6.48-11.47] (mean=9.17±3.15) | MOD_OK=10/10 | MOD_T_BALL=med=989.5ms [IQR=279.8; Q1-Q3: 907.0-1186.8] (mean=1066.7±219.4ms)
+    cost_only  (N=10, seeds=20001..20010 (10 únicas)): SW/MIN=med=5.98 [IQR=3.49; Q1-Q3: 4.49-7.98] (mean=6.78±3.42) | MOD_OK=10/10 | MOD_T_BALL=med=995.5ms [IQR=244.5; Q1-Q3: 928.5-1173.0] (mean=1070.4±196.0ms)
+    time_only  (N=10, seeds=20001..20010 (10 únicas)): SW/MIN=med=7.98 [IQR=1.99; Q1-Q3: 5.98-7.98] (mean=7.58±1.57) | MOD_OK=10/10 | MOD_T_BALL=med=994.0ms [IQR=80.8; Q1-Q3: 978.8-1059.5] (mean=1031.4±147.1ms)
+    dual_cal   (N=10, seeds=20001..20010 (10 únicas)): SW/MIN=med=6.98 [IQR=2.00; Q1-Q3: 5.98-7.98] (mean=6.58±1.64) | MOD_OK=10/10 | MOD_T_BALL=med=960.5ms [IQR=109.5; Q1-Q3: 901.0-1010.5] (mean=1020.5±277.7ms)
+    dual_rigid (N=10, seeds=20001..20010 (10 únicas)): SW/MIN=med=0.00 [IQR=1.48; Q1-Q3: 0.00-1.48] (mean=1.00±1.69) | MOD_OK=0/10 | MOD_T_BALL=med=1467.0ms [IQR=251.0; Q1-Q3: 1364.2-1615.2] (mean=1535.7±238.7ms)
+
+  Comparação explícita dual_cal vs cost_only (todos os sigma):
+    sigma_0mm: SW/MIN dual_cal=med=7.98 [IQR=0.00; Q1-Q3: 7.98-7.98] (mean=7.58±1.26) vs cost_only=med=7.98 [IQR=0.00; Q1-Q3: 7.97-7.98] (mean=7.18±1.93) (p=0.9394, p_holm=1, delta=-0.030)
+    sigma_0mm: T_BALL dual_cal=med=942.0ms [IQR=251.0; Q1-Q3: 917.0-1168.0] (mean=1080.5±277.2ms) vs cost_only=med=839.5ms [IQR=146.2; Q1-Q3: 809.2-955.5] (mean=927.1±244.7ms) (p=0.07555, p_holm=0.9822, delta=+0.480)
+    sigma_10mm: SW/MIN dual_cal=med=9.97 [IQR=5.48; Q1-Q3: 7.98-13.46] (mean=10.37±2.94) vs cost_only=med=10.96 [IQR=7.47; Q1-Q3: 7.97-15.44] (mean=13.15±7.05) (p=1, p_holm=1, delta=+0.000)
+    sigma_10mm: T_BALL dual_cal=med=886.5ms [IQR=69.2; Q1-Q3: 858.2-927.5] (mean=870.2±100.0ms) vs cost_only=med=951.0ms [IQR=175.2; Q1-Q3: 878.5-1053.8] (mean=964.4±222.2ms) (p=0.2121, p_holm=1, delta=-0.340)
+    sigma_20mm: SW/MIN dual_cal=med=6.98 [IQR=2.00; Q1-Q3: 5.98-7.98] (mean=6.58±1.64) vs cost_only=med=5.98 [IQR=3.49; Q1-Q3: 4.49-7.98] (mean=6.78±3.42) (p=0.9096, p_holm=1, delta=+0.040)
+    sigma_20mm: T_BALL dual_cal=med=960.5ms [IQR=109.5; Q1-Q3: 901.0-1010.5] (mean=1020.5±277.7ms) vs cost_only=med=995.5ms [IQR=244.5; Q1-Q3: 928.5-1173.0] (mean=1070.4±196.0ms) (p=0.4727, p_holm=1, delta=-0.200)
+
+  Mann-Whitney U com correção de Holm (24 testes, alpha=0.05) + Delta de Cliff:
+    sigma= 0mm | sw_per_min    | dual_cal vs greedy     | U=  18.5 | p=0.01866 | p_holm=0.2986 | cliff_d=-0.630 (sig-raw)
+    sigma= 0mm | mod_t_ball_ms | dual_cal vs greedy     | U=  61.0 | p=0.4272 | p_holm=1 | cliff_d=+0.220 (ns)
+    sigma= 0mm | sw_per_min    | dual_cal vs cost_only  | U=  48.5 | p=0.9394 | p_holm=1 | cliff_d=-0.030 (ns)
+    sigma= 0mm | mod_t_ball_ms | dual_cal vs cost_only  | U=  74.0 | p=0.07555 | p_holm=0.9822 | cliff_d=+0.480 (ns)
+    sigma= 0mm | sw_per_min    | dual_cal vs time_only  | U=  31.0 | p=0.1593 | p_holm=1 | cliff_d=-0.380 (ns)
+    sigma= 0mm | mod_t_ball_ms | dual_cal vs time_only  | U=  75.0 | p=0.06362 | p_holm=0.8907 | cliff_d=+0.500 (ns)
+    sigma= 0mm | sw_per_min    | dual_cal vs dual_rigid | U= 100.0 | p=0.0001678 | p_holm=0.003859 | cliff_d=+1.000 (SIG-Holm)
+    sigma= 0mm | mod_t_ball_ms | dual_cal vs dual_rigid | U=  10.0 | p=0.00483 | p_holm=0.08211 | cliff_d=-0.778 (sig-raw)
+    sigma=10mm | sw_per_min    | dual_cal vs greedy     | U=   0.0 | p=0.0001827 | p_holm=0.003996 | cliff_d=-1.000 (SIG-Holm)
+    sigma=10mm | mod_t_ball_ms | dual_cal vs greedy     | U=  46.5 | p=0.8205 | p_holm=1 | cliff_d=-0.070 (ns)
+    sigma=10mm | sw_per_min    | dual_cal vs cost_only  | U=  50.0 | p=1 | p_holm=1 | cliff_d=+0.000 (ns)
+    sigma=10mm | mod_t_ball_ms | dual_cal vs cost_only  | U=  33.0 | p=0.2121 | p_holm=1 | cliff_d=-0.340 (ns)
+    sigma=10mm | sw_per_min    | dual_cal vs time_only  | U=   8.0 | p=0.001706 | p_holm=0.03242 | cliff_d=-0.840 (SIG-Holm)
+    sigma=10mm | mod_t_ball_ms | dual_cal vs time_only  | U=  38.0 | p=0.3845 | p_holm=1 | cliff_d=-0.240 (ns)
+    sigma=10mm | sw_per_min    | dual_cal vs dual_rigid | U= 100.0 | p=0.0001817 | p_holm=0.003996 | cliff_d=+1.000 (SIG-Holm)
+    sigma=10mm | mod_t_ball_ms | dual_cal vs dual_rigid | U=   0.0 | p=0.0001817 | p_holm=0.003996 | cliff_d=-1.000 (SIG-Holm)
+    sigma=20mm | sw_per_min    | dual_cal vs greedy     | U=  19.5 | p=0.02319 | p_holm=0.3478 | cliff_d=-0.610 (sig-raw)
+    sigma=20mm | mod_t_ball_ms | dual_cal vs greedy     | U=  44.0 | p=0.6776 | p_holm=1 | cliff_d=-0.120 (ns)
+    sigma=20mm | sw_per_min    | dual_cal vs cost_only  | U=  52.0 | p=0.9096 | p_holm=1 | cliff_d=+0.040 (ns)
+    sigma=20mm | mod_t_ball_ms | dual_cal vs cost_only  | U=  40.0 | p=0.4727 | p_holm=1 | cliff_d=-0.200 (ns)
+    sigma=20mm | sw_per_min    | dual_cal vs time_only  | U=  33.0 | p=0.2118 | p_holm=1 | cliff_d=-0.340 (ns)
+    sigma=20mm | mod_t_ball_ms | dual_cal vs time_only  | U=  36.5 | p=0.3256 | p_holm=1 | cliff_d=-0.270 (ns)
+    sigma=20mm | sw_per_min    | dual_cal vs dual_rigid | U= 100.0 | p=0.0001301 | p_holm=0.003123 | cliff_d=+1.000 (SIG-Holm)
+    sigma=20mm | mod_t_ball_ms | dual_cal vs dual_rigid | U=   8.0 | p=0.001706 | p_holm=0.03242 | cliff_d=-0.840 (SIG-Holm)
+
+[4] E3 — TOLERÂNCIA A FALHAS (3 -> 2 -> 1) — MODOS static / dyn-nb / dynamic × VARIANTES R / NR
+  MODO     | VAR | N  | SW_3_2  | CENS | REALLOC_3_2_MS (med/mean)    | ATT_COV_P2(%)      | T_BALL_P2_MS       | 2->1  | GHOST      | TICK_P99_US   
+  ---------------------------------------------------------------------------------------------------------------------------------------------------
+  static   | R   | 10 | 0/10    | 10   | CENSORED                     | 0.0 (0.0±0.0)      | CENS(10/10)        | 0/10  | 0.0/0.0    | 410 (28)      
+  static   | NR  | 10 | 0/10    | 10   | CENSORED                     | 0.0 (0.0±0.0)      | CENS(10/10)        | 0/10  | 0.0/0.0    | 381 (27)      
+    [static/R] REALLOC_3_2=N/A (switched=0/10, censored=10) | COV=med=0.0% [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0%) | T_BALL=N/A | 2->1=0/10 | GHOST=med=0.0 [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0) | P99=med=410.0us [IQR=28.0; Q1-Q3: 398.8-426.8] (mean=439.9±101.5us)
+    [static/NR] REALLOC_3_2=N/A (switched=0/10, censored=10) | COV=med=0.0% [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0%) | T_BALL=N/A | 2->1=0/10 | GHOST=med=0.0 [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0) | P99=med=381.0us [IQR=27.2; Q1-Q3: 363.5-390.8] (mean=375.9±19.5us)
+  dyn-nb   | R   | 10 | 10/10    | 0    | 12.0 / 30.7±59.2             | 100.0 (100.0±0.0)  | 318.0 (10/10)      | 10/10  | 0.0/0.0    | 433 (20)      
+  dyn-nb   | NR  | 10 | 0/10    | 10   | CENSORED                     | 0.0 (0.0±0.0)      | CENS(10/10)        | 10/10  | 0.0/0.0    | 428 (40)      
+    [dyn-nb/R] REALLOC_3_2=med=12.0ms [IQR=5.2; Q1-Q3: 10.2-15.5] (mean=30.7±59.2ms) (switched=10/10, censored=0) | COV=med=100.0% [IQR=0.0; Q1-Q3: 100.0-100.0] (mean=100.0±0.0%) | T_BALL=med=318.0ms [IQR=41.2; Q1-Q3: 287.8-329.0] (mean=327.0±60.9ms) | 2->1=10/10 | GHOST=med=0.0 [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0) | P99=med=433.0us [IQR=20.2; Q1-Q3: 423.2-443.5] (mean=438.1±24.8us)
+    [dyn-nb/NR] REALLOC_3_2=N/A (switched=0/10, censored=10) | COV=med=0.0% [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0%) | T_BALL=N/A | 2->1=10/10 | GHOST=med=0.0 [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0) | P99=med=428.0us [IQR=39.5; Q1-Q3: 418.2-457.8] (mean=443.8±55.6us)
+  dynamic  | R   | 10 | 10/10    | 0    | 12.5 / 13.0±1.6              | 100.0 (100.0±0.0)  | 301.5 (10/10)      | 10/10  | 0.0/0.0    | 434 (79)      
+  dynamic  | NR  | 10 | 10/10    | 0    | 507.5 / 506.5±6.0            | 100.0 (100.0±0.0)  | CENS(10/10)        | 10/10  | 0.0/0.0    | 436 (42)      
+    [dynamic/R] REALLOC_3_2=med=12.5ms [IQR=1.8; Q1-Q3: 12.0-13.8] (mean=13.0±1.6ms) (switched=10/10, censored=0) | COV=med=100.0% [IQR=0.0; Q1-Q3: 100.0-100.0] (mean=100.0±0.0%) | T_BALL=med=301.5ms [IQR=26.8; Q1-Q3: 289.2-316.0] (mean=310.8±38.5ms) | 2->1=10/10 | GHOST=med=0.0 [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0) | P99=med=434.0us [IQR=79.0; Q1-Q3: 368.2-447.2] (mean=412.0±49.5us)
+    [dynamic/NR] REALLOC_3_2=med=507.5ms [IQR=9.8; Q1-Q3: 501.8-511.5] (mean=506.5±6.0ms) (switched=10/10, censored=0) | COV=med=100.0% [IQR=0.0; Q1-Q3: 100.0-100.0] (mean=100.0±0.0%) | T_BALL=N/A | 2->1=10/10 | GHOST=med=0.0 [IQR=0.0; Q1-Q3: 0.0-0.0] (mean=0.0±0.0) | P99=med=435.5us [IQR=41.8; Q1-Q3: 425.2-467.0] (mean=454.6±41.4us)
+
+Arquivos salvos em: experiments/results/summary

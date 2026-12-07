@@ -1,0 +1,1160 @@
+==================================================================
+ Experimento E3 — Tolerância a Falhas (Degradação 3 -> 2 -> 1 Robôs)
+  - Repetições (N): 10
+  - Modos:          static dyn-nb dynamic
+  - Variantes 3->2: R NR
+==================================================================
+[OK] Fluxo multicast do SSL-Vision/grSim confirmado (224.5.23.2:10020).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796610838.970600385] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796610838948 ms
+[INFO] [1796610839.971929937] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796610839971 ms
+[INFO] [1796610841.972942036] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796610841972 ms
+[INFO] [1796610841.973397044] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796610841973 ms
+[INFO] [1796610861.974208230] [e3_scenario_node]: [E3][R] J_att(old)=2.7867, J_surv(new)=0.7011, ΔJ_esperado=2.0855
+[E3][R] J_att(old)=2.7867, J_surv(new)=0.7011, ΔJ_esperado=2.0855
+[INFO] [1796610861.974630102] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796610861974 ms
+[INFO] [1796610861.974873607] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796610861974 ms
+[INFO] [1796610861.975118914] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796610861974 ms
+[INFO] [1796610861.975368451] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_27 registrado em 1796610861975 ms
+[INFO] [1796610861.975616755] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.0855 registrado em 1796610861975 ms
+[INFO] [1796610881.976346490] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796610881975 ms
+[INFO] [1796610881.977971794] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796610881976 ms
+[INFO] [1796610901.978631347] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.35s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796610915.403060775] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796610915381 ms
+[INFO] [1796610916.404284629] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796610916403 ms
+[INFO] [1796610918.405268622] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796610918404 ms
+[INFO] [1796610918.405596418] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796610918405 ms
+[INFO] [1796610938.406206409] [e3_scenario_node]: [E3][R] J_att(old)=2.6167, J_surv(new)=0.7010, ΔJ_esperado=1.9156
+[E3][R] J_att(old)=2.6167, J_surv(new)=0.7010, ΔJ_esperado=1.9156
+[INFO] [1796610938.406611622] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796610938406 ms
+[INFO] [1796610938.406863855] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796610938406 ms
+[INFO] [1796610938.407100522] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796610938406 ms
+[INFO] [1796610938.407346683] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_163_26 registrado em 1796610938407 ms
+[INFO] [1796610938.407579595] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.9156 registrado em 1796610938407 ms
+[INFO] [1796610958.408241943] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796610958407 ms
+[INFO] [1796610958.411205234] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796610958408 ms
+[INFO] [1796610978.412197020] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.61s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796610991.598084265] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796610991557 ms
+[INFO] [1796610992.599392919] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796610992598 ms
+[INFO] [1796610994.600308675] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796610994599 ms
+[INFO] [1796610994.600607931] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796610994600 ms
+[INFO] [1796611014.601473685] [e3_scenario_node]: [E3][R] J_att(old)=2.6139, J_surv(new)=0.7011, ΔJ_esperado=1.9128
+[E3][R] J_att(old)=2.6139, J_surv(new)=0.7011, ΔJ_esperado=1.9128
+[INFO] [1796611014.601953724] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611014601 ms
+[INFO] [1796611014.602223849] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611014601 ms
+[INFO] [1796611014.602456337] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611014602 ms
+[INFO] [1796611014.602705514] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796611014602 ms
+[INFO] [1796611014.602936768] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.9128 registrado em 1796611014602 ms
+[INFO] [1796611034.604722355] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611034603 ms
+[INFO] [1796611034.605030391] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611034604 ms
+[INFO] [1796611054.605617664] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.63s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611067.937895948] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611067921 ms
+[INFO] [1796611068.938917837] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611068938 ms
+[INFO] [1796611070.939772459] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611070939 ms
+[INFO] [1796611070.940102008] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611070939 ms
+[INFO] [1796611090.940910189] [e3_scenario_node]: [E3][R] J_att(old)=2.7499, J_surv(new)=0.7011, ΔJ_esperado=2.0489
+[E3][R] J_att(old)=2.7499, J_surv(new)=0.7011, ΔJ_esperado=2.0489
+[INFO] [1796611090.943375095] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611090941 ms
+[INFO] [1796611090.943744702] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611090943 ms
+[INFO] [1796611090.944012018] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611090943 ms
+[INFO] [1796611090.944332446] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_26 registrado em 1796611090944 ms
+[INFO] [1796611090.944598545] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.0489 registrado em 1796611090944 ms
+[INFO] [1796611110.945122877] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611110944 ms
+[INFO] [1796611110.945545188] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611110945 ms
+[INFO] [1796611130.946307648] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.66s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611144.205750551] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611144184 ms
+[INFO] [1796611145.207769538] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611145206 ms
+[INFO] [1796611147.208690515] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611147207 ms
+[INFO] [1796611147.209001717] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611147208 ms
+[INFO] [1796611167.209830076] [e3_scenario_node]: [E3][R] J_att(old)=2.8455, J_surv(new)=0.7012, ΔJ_esperado=2.1444
+[E3][R] J_att(old)=2.8455, J_surv(new)=0.7012, ΔJ_esperado=2.1444
+[INFO] [1796611167.210807488] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611167210 ms
+[INFO] [1796611167.211099480] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611167210 ms
+[INFO] [1796611167.211342342] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611167211 ms
+[INFO] [1796611167.211588285] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796611167211 ms
+[INFO] [1796611167.211822800] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1444 registrado em 1796611167211 ms
+[INFO] [1796611187.214545335] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611187213 ms
+[INFO] [1796611187.215044066] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611187214 ms
+[INFO] [1796611207.215685626] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.66s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611220.569221480] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611220547 ms
+[INFO] [1796611221.571372667] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611221570 ms
+[INFO] [1796611223.572417132] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611223571 ms
+[INFO] [1796611223.572855097] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611223572 ms
+[INFO] [1796611243.573401146] [e3_scenario_node]: [E3][R] J_att(old)=2.9416, J_surv(new)=0.7010, ΔJ_esperado=2.2406
+[E3][R] J_att(old)=2.9416, J_surv(new)=0.7010, ΔJ_esperado=2.2406
+[INFO] [1796611243.573880933] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611243573 ms
+[INFO] [1796611243.574161235] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611243573 ms
+[INFO] [1796611243.574409679] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611243574 ms
+[INFO] [1796611243.574752716] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_27 registrado em 1796611243574 ms
+[INFO] [1796611243.575017690] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.2406 registrado em 1796611243574 ms
+[INFO] [1796611263.578642856] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611263577 ms
+[INFO] [1796611263.579023721] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611263578 ms
+[INFO] [1796611283.579698096] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611296.863750244] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611296843 ms
+[INFO] [1796611297.866197036] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611297864 ms
+[INFO] [1796611299.867184815] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611299866 ms
+[INFO] [1796611299.867487212] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611299867 ms
+[INFO] [1796611319.868079009] [e3_scenario_node]: [E3][R] J_att(old)=2.8704, J_surv(new)=0.7010, ΔJ_esperado=2.1694
+[E3][R] J_att(old)=2.8704, J_surv(new)=0.7010, ΔJ_esperado=2.1694
+[INFO] [1796611319.868486026] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611319868 ms
+[INFO] [1796611319.868738317] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611319868 ms
+[INFO] [1796611319.869012127] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611319868 ms
+[INFO] [1796611319.869380106] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_164_26 registrado em 1796611319869 ms
+[INFO] [1796611319.869665425] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1694 registrado em 1796611319869 ms
+[INFO] [1796611339.870368999] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611339869 ms
+[INFO] [1796611339.870855871] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611339870 ms
+[INFO] [1796611359.871472098] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.65s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611373.224996719] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611373207 ms
+[INFO] [1796611374.226722380] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611374225 ms
+[INFO] [1796611376.227583133] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611376226 ms
+[INFO] [1796611376.227901424] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611376227 ms
+[INFO] [1796611396.228564025] [e3_scenario_node]: [E3][R] J_att(old)=2.7839, J_surv(new)=0.7011, ΔJ_esperado=2.0828
+[E3][R] J_att(old)=2.7839, J_surv(new)=0.7011, ΔJ_esperado=2.0828
+[INFO] [1796611396.229112544] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611396228 ms
+[INFO] [1796611396.229410045] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611396229 ms
+[INFO] [1796611396.229659894] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611396229 ms
+[INFO] [1796611396.229908498] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_27 registrado em 1796611396229 ms
+[INFO] [1796611396.230137162] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.0828 registrado em 1796611396229 ms
+[INFO] [1796611416.230941118] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611416230 ms
+[INFO] [1796611416.231243418] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611416230 ms
+[INFO] [1796611436.232361721] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.63s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611449.495753988] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611449469 ms
+[INFO] [1796611450.496974579] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611450496 ms
+[INFO] [1796611452.499449024] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611452498 ms
+[INFO] [1796611452.499755443] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611452499 ms
+[INFO] [1796611472.500413211] [e3_scenario_node]: [E3][R] J_att(old)=2.8093, J_surv(new)=0.7012, ΔJ_esperado=2.1081
+[E3][R] J_att(old)=2.8093, J_surv(new)=0.7012, ΔJ_esperado=2.1081
+[INFO] [1796611472.500840497] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611472500 ms
+[INFO] [1796611472.501098377] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611472500 ms
+[INFO] [1796611472.501329767] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611472501 ms
+[INFO] [1796611472.501575460] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796611472501 ms
+[INFO] [1796611472.501811275] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1081 registrado em 1796611472501 ms
+[INFO] [1796611492.502420916] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611492501 ms
+[INFO] [1796611492.502727602] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611492502 ms
+[INFO] [1796611512.503441564] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante R (experiments/configs/e3_static.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611525.819553844] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611525799 ms
+[INFO] [1796611526.820990902] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611526819 ms
+[INFO] [1796611528.822174719] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611528821 ms
+[INFO] [1796611528.822625961] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611528822 ms
+[INFO] [1796611548.823220938] [e3_scenario_node]: [E3][R] J_att(old)=2.2958, J_surv(new)=0.7013, ΔJ_esperado=1.5945
+[E3][R] J_att(old)=2.2958, J_surv(new)=0.7013, ΔJ_esperado=1.5945
+[INFO] [1796611548.823647930] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611548823 ms
+[INFO] [1796611548.823915127] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796611548823 ms
+[INFO] [1796611548.824154405] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611548823 ms
+[INFO] [1796611548.824397829] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_27 registrado em 1796611548824 ms
+[INFO] [1796611548.824634924] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.5945 registrado em 1796611548824 ms
+[INFO] [1796611568.825172037] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611568824 ms
+[INFO] [1796611568.825470117] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611568825 ms
+[INFO] [1796611588.826198286] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.35s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611602.133652059] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611602112 ms
+[INFO] [1796611603.136518537] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611603134 ms
+[INFO] [1796611605.137529619] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611605136 ms
+[INFO] [1796611605.137890237] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611605137 ms
+[INFO] [1796611623.138508354] [e3_scenario_node]: [E3][NR] J_att=2.6294, J_surv=4.9889, ΔJ=-2.3595 (limite < 0.60)
+[E3][NR] J_att=2.6294, J_surv=4.9889, ΔJ=-2.3595 (limite < 0.60)
+[INFO] [1796611623.138921792] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611623138 ms
+[INFO] [1796611623.139177321] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796611623138 ms
+[INFO] [1796611623.139428482] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611623139 ms
+[INFO] [1796611623.139692212] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2305_55 registrado em 1796611623139 ms
+[INFO] [1796611623.139930857] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3595 registrado em 1796611623139 ms
+[INFO] [1796611643.140484966] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611643140 ms
+[INFO] [1796611643.140826292] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611643140 ms
+[INFO] [1796611663.141428865] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.53s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611678.465309276] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611678443 ms
+[INFO] [1796611679.466690891] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611679465 ms
+[INFO] [1796611681.467574441] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611681466 ms
+[INFO] [1796611681.467883083] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611681467 ms
+[INFO] [1796611699.468498649] [e3_scenario_node]: [E3][NR] J_att=2.7628, J_surv=4.9859, ΔJ=-2.2231 (limite < 0.60)
+[E3][NR] J_att=2.7628, J_surv=4.9859, ΔJ=-2.2231 (limite < 0.60)
+[INFO] [1796611699.468892775] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611699468 ms
+[INFO] [1796611699.469150275] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796611699468 ms
+[INFO] [1796611699.469408782] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611699469 ms
+[INFO] [1796611699.469656892] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2304_51 registrado em 1796611699469 ms
+[INFO] [1796611699.469888536] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2231 registrado em 1796611699469 ms
+[INFO] [1796611719.470623131] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611719470 ms
+[INFO] [1796611719.471095669] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611719470 ms
+[INFO] [1796611739.472125924] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.40s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611754.760062534] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611754738 ms
+[INFO] [1796611755.761194793] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611755760 ms
+[INFO] [1796611757.763183447] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611757761 ms
+[INFO] [1796611757.763492595] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611757763 ms
+[INFO] [1796611775.764248973] [e3_scenario_node]: [E3][NR] J_att=2.5927, J_surv=4.9584, ΔJ=-2.3657 (limite < 0.60)
+[E3][NR] J_att=2.5927, J_surv=4.9584, ΔJ=-2.3657 (limite < 0.60)
+[INFO] [1796611775.764890842] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611775764 ms
+[INFO] [1796611775.765313051] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796611775764 ms
+[INFO] [1796611775.765569714] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611775765 ms
+[INFO] [1796611775.765811632] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2290_50 registrado em 1796611775765 ms
+[INFO] [1796611775.766038489] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3657 registrado em 1796611775765 ms
+[INFO] [1796611795.766966663] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611795766 ms
+[INFO] [1796611795.767383612] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611795767 ms
+[INFO] [1796611815.768224569] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.66s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611831.074272885] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611831051 ms
+[INFO] [1796611832.075406275] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611832074 ms
+[INFO] [1796611834.076392432] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611834075 ms
+[INFO] [1796611834.076800556] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611834076 ms
+[INFO] [1796611852.077675549] [e3_scenario_node]: [E3][NR] J_att=2.7822, J_surv=4.9871, ΔJ=-2.2050 (limite < 0.60)
+[E3][NR] J_att=2.7822, J_surv=4.9871, ΔJ=-2.2050 (limite < 0.60)
+[INFO] [1796611852.078115406] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611852077 ms
+[INFO] [1796611852.078373421] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796611852078 ms
+[INFO] [1796611852.078634508] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611852078 ms
+[INFO] [1796611852.079038517] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2304_52 registrado em 1796611852078 ms
+[INFO] [1796611852.079424795] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2050 registrado em 1796611852079 ms
+[INFO] [1796611872.080170549] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611872079 ms
+[INFO] [1796611872.080485031] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611872080 ms
+[INFO] [1796611892.081157897] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611907.438636487] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611907415 ms
+[INFO] [1796611908.439652656] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611908439 ms
+[INFO] [1796611910.440591785] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611910439 ms
+[INFO] [1796611910.440946697] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611910440 ms
+[INFO] [1796611928.441593591] [e3_scenario_node]: [E3][NR] J_att=2.6799, J_surv=4.9854, ΔJ=-2.3055 (limite < 0.60)
+[E3][NR] J_att=2.6799, J_surv=4.9854, ΔJ=-2.3055 (limite < 0.60)
+[INFO] [1796611928.441984851] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796611928441 ms
+[INFO] [1796611928.442254152] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796611928442 ms
+[INFO] [1796611928.442500001] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796611928442 ms
+[INFO] [1796611928.442753649] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2303_50 registrado em 1796611928442 ms
+[INFO] [1796611928.443116445] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3055 registrado em 1796611928442 ms
+[INFO] [1796611948.443693610] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796611948443 ms
+[INFO] [1796611948.443996305] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796611948443 ms
+[INFO] [1796611968.444630509] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.33s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796611983.715513072] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796611983695 ms
+[INFO] [1796611984.717751292] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796611984716 ms
+[INFO] [1796611986.718846894] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796611986718 ms
+[INFO] [1796611986.719132426] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796611986718 ms
+[INFO] [1796612004.719720792] [e3_scenario_node]: [E3][NR] J_att=2.3162, J_surv=4.9129, ΔJ=-2.5967 (limite < 0.60)
+[E3][NR] J_att=2.3162, J_surv=4.9129, ΔJ=-2.5967 (limite < 0.60)
+[INFO] [1796612004.720097973] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612004719 ms
+[INFO] [1796612004.720343767] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796612004720 ms
+[INFO] [1796612004.720587939] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612004720 ms
+[INFO] [1796612004.720859244] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2269_43 registrado em 1796612004720 ms
+[INFO] [1796612004.721103137] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.5967 registrado em 1796612004720 ms
+[INFO] [1796612024.721670971] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612024721 ms
+[INFO] [1796612024.722008276] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612024721 ms
+[INFO] [1796612044.722621073] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.52s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612060.047561421] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612060024 ms
+[INFO] [1796612061.048597050] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612061047 ms
+[INFO] [1796612063.049602304] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612063048 ms
+[INFO] [1796612063.049996271] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612063049 ms
+[INFO] [1796612081.050610078] [e3_scenario_node]: [E3][NR] J_att=2.7206, J_surv=4.9451, ΔJ=-2.2245 (limite < 0.60)
+[E3][NR] J_att=2.7206, J_surv=4.9451, ΔJ=-2.2245 (limite < 0.60)
+[INFO] [1796612081.051031914] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612081050 ms
+[INFO] [1796612081.051280860] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796612081051 ms
+[INFO] [1796612081.051511341] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612081051 ms
+[INFO] [1796612081.051759044] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2288_38 registrado em 1796612081051 ms
+[INFO] [1796612081.052087375] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2245 registrado em 1796612081051 ms
+[INFO] [1796612101.052646966] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612101052 ms
+[INFO] [1796612101.052972798] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612101052 ms
+[INFO] [1796612121.053610243] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.98s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612136.360306550] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612136337 ms
+[INFO] [1796612137.361327709] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612137360 ms
+[INFO] [1796612139.362814943] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612139361 ms
+[INFO] [1796612139.363321166] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612139362 ms
+[INFO] [1796612157.363949141] [e3_scenario_node]: [E3][NR] J_att=2.6656, J_surv=4.9587, ΔJ=-2.2931 (limite < 0.60)
+[E3][NR] J_att=2.6656, J_surv=4.9587, ΔJ=-2.2931 (limite < 0.60)
+[INFO] [1796612157.364387726] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612157364 ms
+[INFO] [1796612157.364651364] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796612157364 ms
+[INFO] [1796612157.364892568] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612157364 ms
+[INFO] [1796612157.365160778] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2291_44 registrado em 1796612157364 ms
+[INFO] [1796612157.365394963] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2931 registrado em 1796612157365 ms
+[INFO] [1796612177.366003480] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612177365 ms
+[INFO] [1796612177.366331114] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612177366 ms
+[INFO] [1796612197.366950451] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.66s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612212.685159966] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612212668 ms
+[INFO] [1796612213.686997032] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612213686 ms
+[INFO] [1796612215.688130707] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612215687 ms
+[INFO] [1796612215.688755537] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612215688 ms
+[INFO] [1796612233.689438272] [e3_scenario_node]: [E3][NR] J_att=2.7789, J_surv=4.9850, ΔJ=-2.2062 (limite < 0.60)
+[E3][NR] J_att=2.7789, J_surv=4.9850, ΔJ=-2.2062 (limite < 0.60)
+[INFO] [1796612233.689852777] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612233689 ms
+[INFO] [1796612233.690123722] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796612233689 ms
+[INFO] [1796612233.690361972] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612233690 ms
+[INFO] [1796612233.690607478] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2303_50 registrado em 1796612233690 ms
+[INFO] [1796612233.690878921] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2062 registrado em 1796612233690 ms
+[INFO] [1796612253.691417963] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612253691 ms
+[INFO] [1796612253.691762152] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612253691 ms
+[INFO] [1796612273.692413999] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.66s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo static | Variante NR (experiments/configs/e3_static.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612289.368921575] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612289338 ms
+[INFO] [1796612290.370192776] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612290369 ms
+[INFO] [1796612292.371303836] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612292370 ms
+[INFO] [1796612292.371616571] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612292371 ms
+[INFO] [1796612310.372211650] [e3_scenario_node]: [E3][NR] J_att=2.8488, J_surv=4.9788, ΔJ=-2.1300 (limite < 0.60)
+[E3][NR] J_att=2.8488, J_surv=4.9788, ΔJ=-2.1300 (limite < 0.60)
+[INFO] [1796612310.372625807] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612310372 ms
+[INFO] [1796612310.372900712] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796612310372 ms
+[INFO] [1796612310.373144399] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612310372 ms
+[INFO] [1796612310.373396984] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2302_44 registrado em 1796612310373 ms
+[INFO] [1796612310.373640393] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.1300 registrado em 1796612310373 ms
+[INFO] [1796612330.374174104] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612330373 ms
+[INFO] [1796612330.374476768] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612330374 ms
+[INFO] [1796612350.375599796] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.39s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612365.385541827] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612365361 ms
+[INFO] [1796612366.386596337] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612366385 ms
+[INFO] [1796612368.387610243] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612368386 ms
+[INFO] [1796612368.387953296] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612368387 ms
+[INFO] [1796612388.388704069] [e3_scenario_node]: [E3][R] J_att(old)=2.6019, J_surv(new)=0.7012, ΔJ_esperado=1.9008
+[E3][R] J_att(old)=2.6019, J_surv(new)=0.7012, ΔJ_esperado=1.9008
+[INFO] [1796612388.389133338] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612388388 ms
+[INFO] [1796612388.389378605] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612388389 ms
+[INFO] [1796612388.389631868] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612388389 ms
+[INFO] [1796612388.389938446] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_27 registrado em 1796612388389 ms
+[INFO] [1796612388.390215526] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.9008 registrado em 1796612388389 ms
+[INFO] [1796612408.391579590] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612408390 ms
+[INFO] [1796612408.391907541] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612408391 ms
+[INFO] [1796612428.392726419] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.66s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612441.804242285] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612441777 ms
+[INFO] [1796612442.805577945] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612442804 ms
+[INFO] [1796612444.806544101] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612444805 ms
+[INFO] [1796612444.807050591] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612444806 ms
+[INFO] [1796612464.807596793] [e3_scenario_node]: [E3][R] J_att(old)=2.4593, J_surv(new)=0.7012, ΔJ_esperado=1.7581
+[E3][R] J_att(old)=2.4593, J_surv(new)=0.7012, ΔJ_esperado=1.7581
+[INFO] [1796612464.808210201] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612464807 ms
+[INFO] [1796612464.808639286] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612464808 ms
+[INFO] [1796612464.809035865] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612464808 ms
+[INFO] [1796612464.809326335] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_163_26 registrado em 1796612464809 ms
+[INFO] [1796612464.809575005] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.7581 registrado em 1796612464809 ms
+[INFO] [1796612484.810211014] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612484809 ms
+[INFO] [1796612484.810710511] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612484810 ms
+[INFO] [1796612504.811367405] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612517.989064721] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612517970 ms
+[INFO] [1796612518.990237013] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612518989 ms
+[INFO] [1796612520.991229059] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612520990 ms
+[INFO] [1796612520.991674876] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612520991 ms
+[INFO] [1796612540.992437418] [e3_scenario_node]: [E3][R] J_att(old)=2.6018, J_surv(new)=0.7013, ΔJ_esperado=1.9006
+[E3][R] J_att(old)=2.6018, J_surv(new)=0.7013, ΔJ_esperado=1.9006
+[INFO] [1796612540.992902467] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612540992 ms
+[INFO] [1796612540.993164994] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612540992 ms
+[INFO] [1796612540.993399163] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612540993 ms
+[INFO] [1796612540.993653460] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796612540993 ms
+[INFO] [1796612540.993901260] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.9006 registrado em 1796612540993 ms
+[INFO] [1796612560.994460625] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612560994 ms
+[INFO] [1796612560.994992469] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612560994 ms
+[INFO] [1796612580.995608812] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.50s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612594.337912317] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612594318 ms
+[INFO] [1796612595.340173694] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612595338 ms
+[INFO] [1796612597.341201556] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612597340 ms
+[INFO] [1796612597.341497484] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612597341 ms
+[INFO] [1796612617.342392387] [e3_scenario_node]: [E3][R] J_att(old)=2.8739, J_surv(new)=0.7011, ΔJ_esperado=2.1728
+[E3][R] J_att(old)=2.8739, J_surv(new)=0.7011, ΔJ_esperado=2.1728
+[INFO] [1796612617.343029505] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612617342 ms
+[INFO] [1796612617.343310575] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612617343 ms
+[INFO] [1796612617.343566706] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612617343 ms
+[INFO] [1796612617.343832175] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_164_26 registrado em 1796612617343 ms
+[INFO] [1796612617.344100406] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1728 registrado em 1796612617343 ms
+[INFO] [1796612637.344650989] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612637344 ms
+[INFO] [1796612637.345195319] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612637344 ms
+[INFO] [1796612657.345893324] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.66s, max_gap=0.93s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612670.721952170] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612670699 ms
+[INFO] [1796612671.724235692] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612671722 ms
+[INFO] [1796612673.725334548] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612673724 ms
+[INFO] [1796612673.725880984] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612673725 ms
+[INFO] [1796612693.726463732] [e3_scenario_node]: [E3][R] J_att(old)=2.7134, J_surv(new)=0.7012, ΔJ_esperado=2.0123
+[E3][R] J_att(old)=2.7134, J_surv(new)=0.7012, ΔJ_esperado=2.0123
+[INFO] [1796612693.726920907] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612693726 ms
+[INFO] [1796612693.727183713] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612693726 ms
+[INFO] [1796612693.727447301] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612693727 ms
+[INFO] [1796612693.727702472] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796612693727 ms
+[INFO] [1796612693.727998557] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.0123 registrado em 1796612693727 ms
+[INFO] [1796612713.729105554] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612713728 ms
+[INFO] [1796612713.729485413] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612713729 ms
+[INFO] [1796612733.730126909] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.52s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612747.068372406] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612747045 ms
+[INFO] [1796612748.070541525] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612748069 ms
+[INFO] [1796612750.071822924] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612750070 ms
+[INFO] [1796612750.072136027] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612750071 ms
+[INFO] [1796612770.072788262] [e3_scenario_node]: [E3][R] J_att(old)=2.9446, J_surv(new)=0.7011, ΔJ_esperado=2.2435
+[E3][R] J_att(old)=2.9446, J_surv(new)=0.7011, ΔJ_esperado=2.2435
+[INFO] [1796612770.073295674] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612770072 ms
+[INFO] [1796612770.073571986] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612770073 ms
+[INFO] [1796612770.073918077] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612770073 ms
+[INFO] [1796612770.074339926] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_26 registrado em 1796612770073 ms
+[INFO] [1796612770.074752396] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.2435 registrado em 1796612770074 ms
+[INFO] [1796612790.075386316] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612790075 ms
+[INFO] [1796612790.075690852] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612790075 ms
+[INFO] [1796612810.076413838] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612823.326811010] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612823307 ms
+[INFO] [1796612824.328078274] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612824327 ms
+[INFO] [1796612826.328927336] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612826328 ms
+[INFO] [1796612826.329227151] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612826328 ms
+[INFO] [1796612846.329778800] [e3_scenario_node]: [E3][R] J_att(old)=2.7880, J_surv(new)=0.7013, ΔJ_esperado=2.0867
+[E3][R] J_att(old)=2.7880, J_surv(new)=0.7013, ΔJ_esperado=2.0867
+[INFO] [1796612846.330194343] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612846329 ms
+[INFO] [1796612846.330448400] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612846330 ms
+[INFO] [1796612846.330684597] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612846330 ms
+[INFO] [1796612846.330960109] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_27 registrado em 1796612846330 ms
+[INFO] [1796612846.331191629] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.0867 registrado em 1796612846330 ms
+[INFO] [1796612866.331912163] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612866331 ms
+[INFO] [1796612866.332224736] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612866331 ms
+[INFO] [1796612886.332882817] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.33s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612899.675271553] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612899654 ms
+[INFO] [1796612900.678148273] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612900676 ms
+[INFO] [1796612902.679144293] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612902678 ms
+[INFO] [1796612902.679496693] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612902679 ms
+[INFO] [1796612922.680057046] [e3_scenario_node]: [E3][R] J_att(old)=2.7890, J_surv(new)=0.7013, ΔJ_esperado=2.0877
+[E3][R] J_att(old)=2.7890, J_surv(new)=0.7013, ΔJ_esperado=2.0877
+[INFO] [1796612922.680475451] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612922680 ms
+[INFO] [1796612922.680736944] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612922680 ms
+[INFO] [1796612922.680975317] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612922680 ms
+[INFO] [1796612922.681328597] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796612922680 ms
+[INFO] [1796612922.681731427] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.0877 registrado em 1796612922681 ms
+[INFO] [1796612942.682437799] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796612942681 ms
+[INFO] [1796612942.682942599] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796612942682 ms
+[INFO] [1796612962.683706241] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.35s, max_gap=0.03s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796612975.955884925] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796612975934 ms
+[INFO] [1796612976.957783907] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796612976956 ms
+[INFO] [1796612978.959009658] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796612978958 ms
+[INFO] [1796612978.959430409] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796612978959 ms
+[INFO] [1796612998.960232455] [e3_scenario_node]: [E3][R] J_att(old)=2.8288, J_surv(new)=0.7011, ΔJ_esperado=2.1277
+[E3][R] J_att(old)=2.8288, J_surv(new)=0.7011, ΔJ_esperado=2.1277
+[INFO] [1796612998.960847823] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796612998960 ms
+[INFO] [1796612998.961265820] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796612998960 ms
+[INFO] [1796612998.961524435] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796612998961 ms
+[INFO] [1796612998.961771919] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_163_26 registrado em 1796612998961 ms
+[INFO] [1796612998.962016762] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1277 registrado em 1796612998961 ms
+[INFO] [1796613018.963678242] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613018962 ms
+[INFO] [1796613018.963986272] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613018963 ms
+[INFO] [1796613038.964793879] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.37s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante R (experiments/configs/e3_dyn_nb.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613052.250717079] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613052229 ms
+[INFO] [1796613053.252946347] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613053251 ms
+[INFO] [1796613055.253869577] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613055253 ms
+[INFO] [1796613055.254185405] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613055253 ms
+[INFO] [1796613075.255051025] [e3_scenario_node]: [E3][R] J_att(old)=2.4427, J_surv(new)=0.7012, ΔJ_esperado=1.7415
+[E3][R] J_att(old)=2.4427, J_surv(new)=0.7012, ΔJ_esperado=1.7415
+[INFO] [1796613075.255714518] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613075255 ms
+[INFO] [1796613075.256007049] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796613075255 ms
+[INFO] [1796613075.256265718] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613075256 ms
+[INFO] [1796613075.256504830] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_26 registrado em 1796613075256 ms
+[INFO] [1796613075.256786699] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.7415 registrado em 1796613075256 ms
+[INFO] [1796613095.257532747] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613095256 ms
+[INFO] [1796613095.257873610] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613095257 ms
+[INFO] [1796613115.258498013] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.65s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613128.578234435] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613128560 ms
+[INFO] [1796613129.579442610] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613129578 ms
+[INFO] [1796613131.580316560] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613131579 ms
+[INFO] [1796613131.580660648] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613131580 ms
+[INFO] [1796613149.581245573] [e3_scenario_node]: [E3][NR] J_att=2.7870, J_surv=4.9849, ΔJ=-2.1979 (limite < 0.60)
+[E3][NR] J_att=2.7870, J_surv=4.9849, ΔJ=-2.1979 (limite < 0.60)
+[INFO] [1796613149.581753553] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613149581 ms
+[INFO] [1796613149.582011365] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613149581 ms
+[INFO] [1796613149.582244975] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613149582 ms
+[INFO] [1796613149.582511711] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2303_49 registrado em 1796613149582 ms
+[INFO] [1796613149.582769537] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.1979 registrado em 1796613149582 ms
+[INFO] [1796613169.583767644] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613169583 ms
+[INFO] [1796613169.584118412] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613169583 ms
+[INFO] [1796613189.584766727] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.65s, max_gap=0.90s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613204.916396605] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613204889 ms
+[INFO] [1796613205.918037166] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613205917 ms
+[INFO] [1796613207.920228320] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613207918 ms
+[INFO] [1796613207.920638805] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613207920 ms
+[INFO] [1796613225.922061123] [e3_scenario_node]: [E3][NR] J_att=2.8075, J_surv=4.9869, ΔJ=-2.1794 (limite < 0.60)
+[E3][NR] J_att=2.8075, J_surv=4.9869, ΔJ=-2.1794 (limite < 0.60)
+[INFO] [1796613225.922501084] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613225922 ms
+[INFO] [1796613225.922789031] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613225922 ms
+[INFO] [1796613225.923046667] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613225922 ms
+[INFO] [1796613225.923304934] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2304_52 registrado em 1796613225923 ms
+[INFO] [1796613225.923574862] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.1794 registrado em 1796613225923 ms
+[INFO] [1796613245.924375701] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613245923 ms
+[INFO] [1796613245.924762278] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613245924 ms
+[INFO] [1796613265.926349832] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.94s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613281.631397896] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613281610 ms
+[INFO] [1796613282.633416514] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613282632 ms
+[INFO] [1796613284.634285311] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613284633 ms
+[INFO] [1796613284.634601038] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613284634 ms
+[INFO] [1796613302.635331813] [e3_scenario_node]: [E3][NR] J_att=2.5735, J_surv=4.9229, ΔJ=-2.3494 (limite < 0.60)
+[E3][NR] J_att=2.5735, J_surv=4.9229, ΔJ=-2.3494 (limite < 0.60)
+[INFO] [1796613302.635852587] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613302635 ms
+[INFO] [1796613302.636148647] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613302635 ms
+[INFO] [1796613302.636416244] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613302636 ms
+[INFO] [1796613302.636668432] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2272_50 registrado em 1796613302636 ms
+[INFO] [1796613302.636905639] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3494 registrado em 1796613302636 ms
+[INFO] [1796613322.637531912] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613322637 ms
+[INFO] [1796613322.637975564] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613322637 ms
+[INFO] [1796613342.638840057] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613357.996757654] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613357974 ms
+[INFO] [1796613358.997911601] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613358997 ms
+[INFO] [1796613360.999253333] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613360998 ms
+[INFO] [1796613360.999858404] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613360999 ms
+[INFO] [1796613379.000439191] [e3_scenario_node]: [E3][NR] J_att=2.4161, J_surv=4.9325, ΔJ=-2.5164 (limite < 0.60)
+[E3][NR] J_att=2.4161, J_surv=4.9325, ΔJ=-2.5164 (limite < 0.60)
+[INFO] [1796613379.000833420] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613379000 ms
+[INFO] [1796613379.001102173] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613379000 ms
+[INFO] [1796613379.001355126] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613379001 ms
+[INFO] [1796613379.001613511] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2277_49 registrado em 1796613379001 ms
+[INFO] [1796613379.001861606] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.5164 registrado em 1796613379001 ms
+[INFO] [1796613399.002502486] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613399002 ms
+[INFO] [1796613399.002950238] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613399002 ms
+[INFO] [1796613419.003931242] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=62.64s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613434.295289696] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613434270 ms
+[INFO] [1796613435.296319509] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613435295 ms
+[INFO] [1796613437.297516094] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613437296 ms
+[INFO] [1796613437.297991153] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613437297 ms
+[INFO] [1796613455.298942480] [e3_scenario_node]: [E3][NR] J_att=2.7556, J_surv=4.9876, ΔJ=-2.2320 (limite < 0.60)
+[E3][NR] J_att=2.7556, J_surv=4.9876, ΔJ=-2.2320 (limite < 0.60)
+[INFO] [1796613455.299399839] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613455299 ms
+[INFO] [1796613455.299680169] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613455299 ms
+[INFO] [1796613455.299939874] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613455299 ms
+[INFO] [1796613455.300216894] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2304_52 registrado em 1796613455299 ms
+[INFO] [1796613455.300477321] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2320 registrado em 1796613455300 ms
+[INFO] [1796613475.301088567] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613475300 ms
+[INFO] [1796613475.301375585] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613475301 ms
+[INFO] [1796613495.302302146] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613510.404864654] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613510379 ms
+[INFO] [1796613511.406017896] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613511405 ms
+[INFO] [1796613513.407032770] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613513406 ms
+[INFO] [1796613513.407494059] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613513407 ms
+[INFO] [1796613531.408125633] [e3_scenario_node]: [E3][NR] J_att=2.7544, J_surv=4.9836, ΔJ=-2.2293 (limite < 0.60)
+[E3][NR] J_att=2.7544, J_surv=4.9836, ΔJ=-2.2293 (limite < 0.60)
+[INFO] [1796613531.408534897] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613531408 ms
+[INFO] [1796613531.408794306] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613531408 ms
+[INFO] [1796613531.409103254] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613531408 ms
+[INFO] [1796613531.409391962] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2303_48 registrado em 1796613531409 ms
+[INFO] [1796613531.409695741] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2293 registrado em 1796613531409 ms
+[INFO] [1796613551.410253348] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613551409 ms
+[INFO] [1796613551.410568071] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613551410 ms
+[INFO] [1796613571.411483204] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.92s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613586.965007728] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613586947 ms
+[INFO] [1796613587.966317989] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613587965 ms
+[INFO] [1796613589.967687456] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613589966 ms
+[INFO] [1796613589.968153030] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613589967 ms
+[INFO] [1796613607.968754284] [e3_scenario_node]: [E3][NR] J_att=2.8107, J_surv=4.9865, ΔJ=-2.1758 (limite < 0.60)
+[E3][NR] J_att=2.8107, J_surv=4.9865, ΔJ=-2.1758 (limite < 0.60)
+[INFO] [1796613607.969137864] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613607968 ms
+[INFO] [1796613607.969410090] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613607969 ms
+[INFO] [1796613607.969667952] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613607969 ms
+[INFO] [1796613607.969906075] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2304_51 registrado em 1796613607969 ms
+[INFO] [1796613607.970132047] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.1758 registrado em 1796613607969 ms
+[INFO] [1796613627.971457993] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613627970 ms
+[INFO] [1796613627.971849044] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613627971 ms
+[INFO] [1796613647.972699511] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.65s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613663.336931004] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613663312 ms
+[INFO] [1796613664.338153481] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613664337 ms
+[INFO] [1796613666.339371085] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613666338 ms
+[INFO] [1796613666.339866385] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613666339 ms
+[INFO] [1796613684.340636418] [e3_scenario_node]: [E3][NR] J_att=2.7752, J_surv=4.9857, ΔJ=-2.2105 (limite < 0.60)
+[E3][NR] J_att=2.7752, J_surv=4.9857, ΔJ=-2.2105 (limite < 0.60)
+[INFO] [1796613684.341235487] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613684340 ms
+[INFO] [1796613684.341696534] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613684341 ms
+[INFO] [1796613684.342081568] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613684341 ms
+[INFO] [1796613684.343311665] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2304_50 registrado em 1796613684342 ms
+[INFO] [1796613684.343658713] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2105 registrado em 1796613684343 ms
+[INFO] [1796613704.344224292] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613704343 ms
+[INFO] [1796613704.344573938] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613704344 ms
+[INFO] [1796613724.345556399] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.38s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613739.628285065] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613739607 ms
+[INFO] [1796613740.630462558] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613740628 ms
+[INFO] [1796613742.631944068] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613742630 ms
+[INFO] [1796613742.632534066] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613742632 ms
+[INFO] [1796613760.633205952] [e3_scenario_node]: [E3][NR] J_att=2.9801, J_surv=4.9764, ΔJ=-1.9963 (limite < 0.60)
+[E3][NR] J_att=2.9801, J_surv=4.9764, ΔJ=-1.9963 (limite < 0.60)
+[INFO] [1796613760.633598599] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613760633 ms
+[INFO] [1796613760.633867951] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613760633 ms
+[INFO] [1796613760.634132505] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613760633 ms
+[INFO] [1796613760.634376490] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2301_42 registrado em 1796613760634 ms
+[INFO] [1796613760.634611996] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-1.9963 registrado em 1796613760634 ms
+[INFO] [1796613780.635119729] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613780634 ms
+[INFO] [1796613780.635517764] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613780635 ms
+[INFO] [1796613800.636110409] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo dyn-nb | Variante NR (experiments/configs/e3_dyn_nb.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613815.981921606] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613815955 ms
+[INFO] [1796613816.983034365] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613816982 ms
+[INFO] [1796613818.984395402] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613818983 ms
+[INFO] [1796613818.984902666] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613818984 ms
+[INFO] [1796613836.986899662] [e3_scenario_node]: [E3][NR] J_att=2.5064, J_surv=4.9418, ΔJ=-2.4354 (limite < 0.60)
+[E3][NR] J_att=2.5064, J_surv=4.9418, ΔJ=-2.4354 (limite < 0.60)
+[INFO] [1796613836.987499272] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613836987 ms
+[INFO] [1796613836.987780021] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796613836987 ms
+[INFO] [1796613836.988023281] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613836987 ms
+[INFO] [1796613836.988266399] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2287_36 registrado em 1796613836988 ms
+[INFO] [1796613836.988493181] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.4354 registrado em 1796613836988 ms
+[INFO] [1796613856.989077860] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613856988 ms
+[INFO] [1796613856.989400232] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613856989 ms
+[INFO] [1796613876.990052279] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=63.35s, max_gap=1.07s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613892.307198586] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613892285 ms
+[INFO] [1796613893.308293839] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613893307 ms
+[INFO] [1796613895.309252811] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613895308 ms
+[INFO] [1796613895.309572790] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613895309 ms
+[INFO] [1796613915.310185631] [e3_scenario_node]: [E3][R] J_att(old)=3.0056, J_surv(new)=0.7012, ΔJ_esperado=2.3044
+[E3][R] J_att(old)=3.0056, J_surv(new)=0.7012, ΔJ_esperado=2.3044
+[INFO] [1796613915.310588470] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613915310 ms
+[INFO] [1796613915.310849820] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796613915310 ms
+[INFO] [1796613915.311099221] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613915310 ms
+[INFO] [1796613915.311374733] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_26 registrado em 1796613915311 ms
+[INFO] [1796613915.311634064] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.3044 registrado em 1796613915311 ms
+[INFO] [1796613935.312322245] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796613935311 ms
+[INFO] [1796613935.312779406] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796613935312 ms
+[INFO] [1796613955.313410926] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.56s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796613968.636385489] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796613968614 ms
+[INFO] [1796613969.638085163] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796613969637 ms
+[INFO] [1796613971.639103556] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796613971638 ms
+[INFO] [1796613971.639449683] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796613971639 ms
+[INFO] [1796613991.640297768] [e3_scenario_node]: [E3][R] J_att(old)=2.9097, J_surv(new)=0.7012, ΔJ_esperado=2.2085
+[E3][R] J_att(old)=2.9097, J_surv(new)=0.7012, ΔJ_esperado=2.2085
+[INFO] [1796613991.640790324] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796613991640 ms
+[INFO] [1796613991.641048883] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796613991640 ms
+[INFO] [1796613991.641332181] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796613991641 ms
+[INFO] [1796613991.641742643] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796613991641 ms
+[INFO] [1796613991.642089275] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.2085 registrado em 1796613991641 ms
+[INFO] [1796614011.643497426] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614011642 ms
+[INFO] [1796614011.644538612] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614011643 ms
+[INFO] [1796614031.645187984] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.69s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614044.965700237] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614044944 ms
+[INFO] [1796614045.968394373] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614045967 ms
+[INFO] [1796614047.969633623] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614047968 ms
+[INFO] [1796614047.969961527] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614047969 ms
+[INFO] [1796614067.970513096] [e3_scenario_node]: [E3][R] J_att(old)=2.6073, J_surv(new)=0.7013, ΔJ_esperado=1.9061
+[E3][R] J_att(old)=2.6073, J_surv(new)=0.7013, ΔJ_esperado=1.9061
+[INFO] [1796614067.970984113] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614067970 ms
+[INFO] [1796614067.971240610] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614067971 ms
+[INFO] [1796614067.971476173] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614067971 ms
+[INFO] [1796614067.971745697] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_27 registrado em 1796614067971 ms
+[INFO] [1796614067.971993765] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.9061 registrado em 1796614067971 ms
+[INFO] [1796614087.972913676] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614087972 ms
+[INFO] [1796614087.973370778] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614087973 ms
+[INFO] [1796614107.974304965] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614121.312748393] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614121291 ms
+[INFO] [1796614122.314370901] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614122313 ms
+[INFO] [1796614124.315378621] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614124314 ms
+[INFO] [1796614124.315861861] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614124315 ms
+[INFO] [1796614144.316461624] [e3_scenario_node]: [E3][R] J_att(old)=2.6015, J_surv(new)=0.7012, ΔJ_esperado=1.9003
+[E3][R] J_att(old)=2.6015, J_surv(new)=0.7012, ΔJ_esperado=1.9003
+[INFO] [1796614144.316907514] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614144316 ms
+[INFO] [1796614144.317161847] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614144316 ms
+[INFO] [1796614144.317398765] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614144317 ms
+[INFO] [1796614144.317637822] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796614144317 ms
+[INFO] [1796614144.317867852] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.9003 registrado em 1796614144317 ms
+[INFO] [1796614164.318462217] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614164318 ms
+[INFO] [1796614164.318990520] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614164318 ms
+[INFO] [1796614184.320008520] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614197.724853553] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614197707 ms
+[INFO] [1796614198.726862633] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614198725 ms
+[INFO] [1796614200.727910826] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614200727 ms
+[INFO] [1796614200.728275773] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614200727 ms
+[INFO] [1796614220.729004424] [e3_scenario_node]: [E3][R] J_att(old)=2.9981, J_surv(new)=0.7010, ΔJ_esperado=2.2971
+[E3][R] J_att(old)=2.9981, J_surv(new)=0.7010, ΔJ_esperado=2.2971
+[INFO] [1796614220.729409586] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614220729 ms
+[INFO] [1796614220.729660958] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614220729 ms
+[INFO] [1796614220.729897665] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614220729 ms
+[INFO] [1796614220.730127382] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796614220729 ms
+[INFO] [1796614220.730396292] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.2971 registrado em 1796614220730 ms
+[INFO] [1796614240.730930012] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614240730 ms
+[INFO] [1796614240.731304264] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614240730 ms
+[INFO] [1796614260.732230221] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614273.888496590] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614273866 ms
+[INFO] [1796614274.889702265] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614274889 ms
+[INFO] [1796614276.890726668] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614276889 ms
+[INFO] [1796614276.891104986] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614276890 ms
+[INFO] [1796614296.891677383] [e3_scenario_node]: [E3][R] J_att(old)=2.8529, J_surv(new)=0.7011, ΔJ_esperado=2.1518
+[E3][R] J_att(old)=2.8529, J_surv(new)=0.7011, ΔJ_esperado=2.1518
+[INFO] [1796614296.892091148] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614296891 ms
+[INFO] [1796614296.892350440] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614296892 ms
+[INFO] [1796614296.892599329] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614296892 ms
+[INFO] [1796614296.892847540] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_163_26 registrado em 1796614296892 ms
+[INFO] [1796614296.893085869] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1518 registrado em 1796614296892 ms
+[INFO] [1796614316.893881392] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614316893 ms
+[INFO] [1796614316.895830808] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614316894 ms
+[INFO] [1796614336.896448370] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.51s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614350.134652065] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614350112 ms
+[INFO] [1796614351.135826481] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614351135 ms
+[INFO] [1796614353.136679998] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614353136 ms
+[INFO] [1796614353.136999519] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614353136 ms
+[INFO] [1796614373.137683688] [e3_scenario_node]: [E3][R] J_att(old)=2.9387, J_surv(new)=0.7012, ΔJ_esperado=2.2374
+[E3][R] J_att(old)=2.9387, J_surv(new)=0.7012, ΔJ_esperado=2.2374
+[INFO] [1796614373.138282802] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614373137 ms
+[INFO] [1796614373.138708177] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614373138 ms
+[INFO] [1796614373.138976143] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614373138 ms
+[INFO] [1796614373.139229598] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_27 registrado em 1796614373139 ms
+[INFO] [1796614373.139464061] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.2374 registrado em 1796614373139 ms
+[INFO] [1796614393.140320459] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614393139 ms
+[INFO] [1796614393.142080510] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614393140 ms
+[INFO] [1796614413.142726162] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614426.341773962] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614426322 ms
+[INFO] [1796614427.342967505] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614427342 ms
+[INFO] [1796614429.343766672] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614429343 ms
+[INFO] [1796614429.344042322] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614429343 ms
+[INFO] [1796614449.344615015] [e3_scenario_node]: [E3][R] J_att(old)=2.8117, J_surv(new)=0.7012, ΔJ_esperado=2.1105
+[E3][R] J_att(old)=2.8117, J_surv(new)=0.7012, ΔJ_esperado=2.1105
+[INFO] [1796614449.345001588] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614449344 ms
+[INFO] [1796614449.345257415] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614449345 ms
+[INFO] [1796614449.345538103] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614449345 ms
+[INFO] [1796614449.345820868] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_26 registrado em 1796614449345 ms
+[INFO] [1796614449.346052599] [e3_scenario_node]: [E3] Evento R_DELTA_J_2.1105 registrado em 1796614449345 ms
+[INFO] [1796614469.346575267] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614469346 ms
+[INFO] [1796614469.346861621] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614469346 ms
+[INFO] [1796614489.347576814] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.37s, max_gap=0.66s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614502.708332857] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614502686 ms
+[INFO] [1796614503.710897898] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614503709 ms
+[INFO] [1796614505.711886204] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614505711 ms
+[INFO] [1796614505.712204962] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614505711 ms
+[INFO] [1796614525.712766258] [e3_scenario_node]: [E3][R] J_att(old)=1.7040, J_surv(new)=0.7011, ΔJ_esperado=1.0029
+[E3][R] J_att(old)=1.7040, J_surv(new)=0.7011, ΔJ_esperado=1.0029
+[INFO] [1796614525.713377541] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614525712 ms
+[INFO] [1796614525.713708931] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614525713 ms
+[INFO] [1796614525.713953578] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614525713 ms
+[INFO] [1796614525.714203842] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_162_27 registrado em 1796614525713 ms
+[INFO] [1796614525.714435266] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.0029 registrado em 1796614525714 ms
+[INFO] [1796614545.715391648] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614545714 ms
+[INFO] [1796614545.715919911] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614545715 ms
+[INFO] [1796614565.716699830] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.52s, max_gap=0.39s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante R (experiments/configs/e3_dynamic.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614578.968989421] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614578949 ms
+[INFO] [1796614579.970305579] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614579969 ms
+[INFO] [1796614581.971379712] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614581970 ms
+[INFO] [1796614581.971867102] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614581971 ms
+[INFO] [1796614601.972427136] [e3_scenario_node]: [E3][R] J_att(old)=2.3353, J_surv(new)=0.7011, ΔJ_esperado=1.6342
+[E3][R] J_att(old)=2.3353, J_surv(new)=0.7011, ΔJ_esperado=1.6342
+[INFO] [1796614601.972825833] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614601972 ms
+[INFO] [1796614601.973065580] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_R registrado em 1796614601972 ms
+[INFO] [1796614601.973303958] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614601973 ms
+[INFO] [1796614601.973530052] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_161_26 registrado em 1796614601973 ms
+[INFO] [1796614601.973756333] [e3_scenario_node]: [E3] Evento R_DELTA_J_1.6342 registrado em 1796614601973 ms
+[INFO] [1796614621.974331261] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614621973 ms
+[INFO] [1796614621.974684467] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614621974 ms
+[INFO] [1796614641.975447563] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.52s, max_gap=0.46s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614655.348661358] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614655329 ms
+[INFO] [1796614656.350063415] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614656349 ms
+[INFO] [1796614658.350931804] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614658350 ms
+[INFO] [1796614658.351317832] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614658350 ms
+[INFO] [1796614676.351916913] [e3_scenario_node]: [E3][NR] J_att=2.7519, J_surv=4.9843, ΔJ=-2.2325 (limite < 0.60)
+[E3][NR] J_att=2.7519, J_surv=4.9843, ΔJ=-2.2325 (limite < 0.60)
+[INFO] [1796614676.352325569] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614676352 ms
+[INFO] [1796614676.352588380] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796614676352 ms
+[INFO] [1796614676.352843137] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614676352 ms
+[INFO] [1796614676.353134651] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2303_49 registrado em 1796614676352 ms
+[INFO] [1796614676.353455731] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2325 registrado em 1796614676353 ms
+[INFO] [1796614696.354023125] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614696353 ms
+[INFO] [1796614696.354354400] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614696354 ms
+[INFO] [1796614716.354980315] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614731.620394321] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614731591 ms
+[INFO] [1796614732.621756153] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614732620 ms
+[INFO] [1796614734.622743846] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614734621 ms
+[INFO] [1796614734.623259209] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614734622 ms
+[INFO] [1796614752.623939872] [e3_scenario_node]: [E3][NR] J_att=2.2472, J_surv=4.9160, ΔJ=-2.6687 (limite < 0.60)
+[E3][NR] J_att=2.2472, J_surv=4.9160, ΔJ=-2.6687 (limite < 0.60)
+[INFO] [1796614752.624403107] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614752624 ms
+[INFO] [1796614752.624688320] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796614752624 ms
+[INFO] [1796614752.624939881] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614752624 ms
+[INFO] [1796614752.625185319] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2270_44 registrado em 1796614752624 ms
+[INFO] [1796614752.625565919] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.6687 registrado em 1796614752625 ms
+[INFO] [1796614772.626162334] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614772625 ms
+[INFO] [1796614772.626547850] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614772626 ms
+[INFO] [1796614792.627205090] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.50s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614807.893152346] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614807871 ms
+[INFO] [1796614808.895271856] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614808894 ms
+[INFO] [1796614810.896293350] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614810895 ms
+[INFO] [1796614810.896628039] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614810896 ms
+[INFO] [1796614828.897502688] [e3_scenario_node]: [E3][NR] J_att=3.4422, J_surv=4.9324, ΔJ=-1.4902 (limite < 0.60)
+[E3][NR] J_att=3.4422, J_surv=4.9324, ΔJ=-1.4902 (limite < 0.60)
+[INFO] [1796614828.897920146] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614828897 ms
+[INFO] [1796614828.898201336] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796614828897 ms
+[INFO] [1796614828.898448330] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614828898 ms
+[INFO] [1796614828.898701981] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2292_6 registrado em 1796614828898 ms
+[INFO] [1796614828.898942003] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-1.4902 registrado em 1796614828898 ms
+[INFO] [1796614848.899629161] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614848899 ms
+[INFO] [1796614848.899916177] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614848899 ms
+[INFO] [1796614868.900545736] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614884.346148228] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614884319 ms
+[INFO] [1796614885.347192661] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614885346 ms
+[INFO] [1796614887.348374324] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614887347 ms
+[INFO] [1796614887.348951156] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614887348 ms
+[INFO] [1796614905.350794753] [e3_scenario_node]: [E3][NR] J_att=2.7644, J_surv=5.0082, ΔJ=-2.2439 (limite < 0.60)
+[E3][NR] J_att=2.7644, J_surv=5.0082, ΔJ=-2.2439 (limite < 0.60)
+[INFO] [1796614905.351180786] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614905350 ms
+[INFO] [1796614905.351426870] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796614905351 ms
+[INFO] [1796614905.351673275] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614905351 ms
+[INFO] [1796614905.351909761] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2314_60 registrado em 1796614905351 ms
+[INFO] [1796614905.352147058] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.2439 registrado em 1796614905351 ms
+[INFO] [1796614925.352867627] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796614925352 ms
+[INFO] [1796614925.353233077] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796614925352 ms
+[INFO] [1796614945.353881128] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796614960.568357373] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796614960548 ms
+[INFO] [1796614961.571282111] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796614961568 ms
+[INFO] [1796614963.572254510] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796614963571 ms
+[INFO] [1796614963.572619315] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796614963572 ms
+[INFO] [1796614981.573409696] [e3_scenario_node]: [E3][NR] J_att=2.5562, J_surv=4.9512, ΔJ=-2.3950 (limite < 0.60)
+[E3][NR] J_att=2.5562, J_surv=4.9512, ΔJ=-2.3950 (limite < 0.60)
+[INFO] [1796614981.574072947] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796614981573 ms
+[INFO] [1796614981.574330238] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796614981574 ms
+[INFO] [1796614981.574604759] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796614981574 ms
+[INFO] [1796614981.574848447] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2287_48 registrado em 1796614981574 ms
+[INFO] [1796614981.575088190] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3950 registrado em 1796614981574 ms
+[INFO] [1796615001.575757764] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796615001575 ms
+[INFO] [1796615001.576272787] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796615001575 ms
+[INFO] [1796615021.576918314] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=62.66s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796615036.868290582] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796615036844 ms
+[INFO] [1796615037.869816874] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796615037868 ms
+[INFO] [1796615039.874113650] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796615039870 ms
+[INFO] [1796615039.874532057] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796615039874 ms
+[INFO] [1796615057.877065717] [e3_scenario_node]: [E3][NR] J_att=2.7859, J_surv=4.9805, ΔJ=-2.1946 (limite < 0.60)
+[E3][NR] J_att=2.7859, J_surv=4.9805, ΔJ=-2.1946 (limite < 0.60)
+[INFO] [1796615057.877645270] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796615057877 ms
+[INFO] [1796615057.877945963] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796615057877 ms
+[INFO] [1796615057.878197234] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796615057877 ms
+[INFO] [1796615057.878443955] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2302_48 registrado em 1796615057878 ms
+[INFO] [1796615057.878729522] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.1946 registrado em 1796615057878 ms
+[INFO] [1796615077.879439775] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796615077878 ms
+[INFO] [1796615077.879859440] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796615077879 ms
+[INFO] [1796615097.880757409] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=64.96s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796615113.158408209] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796615113139 ms
+[INFO] [1796615114.159676472] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796615114158 ms
+[INFO] [1796615116.160694260] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796615116159 ms
+[INFO] [1796615116.161108554] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796615116160 ms
+[INFO] [1796615134.161709706] [e3_scenario_node]: [E3][NR] J_att=2.5747, J_surv=4.9517, ΔJ=-2.3770 (limite < 0.60)
+[E3][NR] J_att=2.5747, J_surv=4.9517, ΔJ=-2.3770 (limite < 0.60)
+[INFO] [1796615134.162281018] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796615134161 ms
+[INFO] [1796615134.162626513] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796615134162 ms
+[INFO] [1796615134.162897116] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796615134162 ms
+[INFO] [1796615134.163147307] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2287_47 registrado em 1796615134162 ms
+[INFO] [1796615134.163450500] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3770 registrado em 1796615134163 ms
+[INFO] [1796615154.163972996] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796615154163 ms
+[INFO] [1796615154.164260045] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796615154164 ms
+[INFO] [1796615174.164955345] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.51s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796615189.663891820] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796615189639 ms
+[INFO] [1796615190.665054726] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796615190664 ms
+[INFO] [1796615192.666574733] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796615192665 ms
+[INFO] [1796615192.667110001] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796615192666 ms
+[INFO] [1796615210.667983176] [e3_scenario_node]: [E3][NR] J_att=2.3394, J_surv=4.9176, ΔJ=-2.5781 (limite < 0.60)
+[E3][NR] J_att=2.3394, J_surv=4.9176, ΔJ=-2.5781 (limite < 0.60)
+[INFO] [1796615210.668413916] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796615210668 ms
+[INFO] [1796615210.668712652] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796615210668 ms
+[INFO] [1796615210.668979321] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796615210668 ms
+[INFO] [1796615210.669238523] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2270_47 registrado em 1796615210669 ms
+[INFO] [1796615210.669478526] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.5781 registrado em 1796615210669 ms
+[INFO] [1796615230.670211628] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796615230669 ms
+[INFO] [1796615230.670626986] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796615230670 ms
+[INFO] [1796615250.672434964] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796615266.009000862] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796615265986 ms
+[INFO] [1796615267.011951184] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796615267009 ms
+[INFO] [1796615269.013120189] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796615269012 ms
+[INFO] [1796615269.013641602] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796615269013 ms
+[INFO] [1796615287.014243606] [e3_scenario_node]: [E3][NR] J_att=2.6446, J_surv=4.9706, ΔJ=-2.3260 (limite < 0.60)
+[E3][NR] J_att=2.6446, J_surv=4.9706, ΔJ=-2.3260 (limite < 0.60)
+[INFO] [1796615287.014622311] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796615287014 ms
+[INFO] [1796615287.014868828] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796615287014 ms
+[INFO] [1796615287.015127545] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796615287014 ms
+[INFO] [1796615287.015368624] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2297_48 registrado em 1796615287015 ms
+[INFO] [1796615287.015628029] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.3260 registrado em 1796615287015 ms
+[INFO] [1796615307.016162917] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796615307015 ms
+[INFO] [1796615307.016455120] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796615307016 ms
+[INFO] [1796615327.017054012] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.64s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E3] Modo dynamic | Variante NR (experiments/configs/e3_dynamic.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796615342.323411152] [e3_scenario_node]: [E3] Evento INIT_HALT registrado em 1796615342299 ms
+[INFO] [1796615343.324617163] [e3_scenario_node]: [E3] Evento INIT_STOP registrado em 1796615343323 ms
+[INFO] [1796615345.326166233] [e3_scenario_node]: [E3] Evento NORMAL_PLAY registrado em 1796615345324 ms
+[INFO] [1796615345.326478556] [e3_scenario_node]: [E3] Evento PHASE1_NOMINAL_3_ROBOTS registrado em 1796615345326 ms
+[INFO] [1796615363.327355404] [e3_scenario_node]: [E3][NR] J_att=2.8675, J_surv=4.9896, ΔJ=-2.1221 (limite < 0.60)
+[E3][NR] J_att=2.8675, J_surv=4.9896, ΔJ=-2.1221 (limite < 0.60)
+[INFO] [1796615363.327792709] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2 registrado em 1796615363327 ms
+[INFO] [1796615363.328038466] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_VARIANT_NR registrado em 1796615363327 ms
+[INFO] [1796615363.328270578] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_REMOVED_1_SURVIVOR_2 registrado em 1796615363328 ms
+[INFO] [1796615363.328527681] [e3_scenario_node]: [E3] Evento FAIL_3_TO_2_BALL_2306_46 registrado em 1796615363328 ms
+[INFO] [1796615363.328763590] [e3_scenario_node]: [E3] Evento NR_DELTA_J_-2.1221 registrado em 1796615363328 ms
+[INFO] [1796615383.329478661] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1 registrado em 1796615383328 ms
+[INFO] [1796615383.329908489] [e3_scenario_node]: [E3] Evento FAIL_2_TO_1_REMOVED_2_LAST_0 registrado em 1796615383329 ms
+[INFO] [1796615403.330560366] [e3_scenario_node]: [E3] Finalizado com total de 3 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=65.53s, max_gap=0.35s).
+
+============================================================================================================================
+ RESUMO COMPARATIVO DO EXPERIMENTO E3 (Tolerância a Falhas: Degradação 3 -> 2 -> 1 Robôs)
+============================================================================================================================
+MODE     | VAR | N  | SW_3_2  | REALLOC_3_2_MS  | ATT_COV_P2(%)  | T_BALL_P2_MS    | REALLOC_2_1 | FINAL_ROLE | GHOST_CMD  | TICK_P99_US   
+-------------------------------------------------------------------------------------------------------------------------------------------
+static   | R   | 10 | 0/10    | CENSORED        | 0.0±0.0%       | CENSORED        | 0/10        | goalkeeper | 0.0±0.0    | 439.9±101.5   
+static   | NR  | 10 | 0/10    | CENSORED        | 0.0±0.0%       | CENSORED        | 0/10        | goalkeeper | 0.0±0.0    | 375.9±19.5    
+dyn-nb   | R   | 10 | 10/10   | 30.7±59.2 ms    | 100.0±0.0%     | 327.0±60.9 ms   | 10/10       | attacker   | 0.0±0.0    | 438.1±24.8    
+dyn-nb   | NR  | 10 | 0/10    | CENSORED        | 0.0±0.0%       | CENSORED        | 10/10       | attacker   | 0.0±0.0    | 443.8±55.6    
+dynamic  | R   | 10 | 10/10   | 13.0±1.6 ms     | 100.0±0.0%     | 310.8±38.5 ms   | 10/10       | attacker   | 0.0±0.0    | 412.0±49.5    
+dynamic  | NR  | 10 | 10/10   | 506.5±6.0 ms    | 100.0±0.0%     | CENSORED        | 10/10       | attacker   | 0.0±0.0    | 454.6±41.4    
+-------------------------------------------------------------------------------------------------------------------------------------------
