@@ -106,7 +106,7 @@ Com apenas o **`grSim` aberto** (e o Game Controller **fechado**), execute a par
 
 * **Flags disponíveis em `run_e2.sh`**:
   * `[N]`: número de repetições por combinação `(sigma, política)` (padrão: `1`).
-  * `--sigmas "0 10 20"`: desvios padrão $\sigma \in \{0, 10, 20\}\text{ mm}$ de ruído gaussiano $\mathcal{N}(0, \sigma^2)$ injetado na Fase 1 em $(x, y)$ de robôs e bola pelo `game_observer_node`.
+  * `--sigmas "0 5 10"`: desvios padrão $\sigma \in \{0, 5, 10\}\text{ mm}$ de ruído gaussiano $\mathcal{N}(0, \sigma^2)$ injetado na Fase 1 em $(x, y)$ de robôs e bola pelo `game_observer_node`.
   * `--policies "greedy cost_only time_only dual_calibrated dual_legacy"`: subconjunto de políticas a executar.
   * `--output-suffix "_pilot"`: grava em `experiments/results/e2_pilot/` sem misturar com os dados oficiais.
   * `--dry-run`: valida argumentos, YAMLs e comandos sem exigir `grSim`/ROS.
@@ -118,8 +118,8 @@ Exemplos:
 # Piloto rápido (greedy, sigma=20 mm, N=5) gravando em results/e2_pilot/
 ./experiments/e2/run_e2.sh 5 --sigmas "20" --policies "greedy" --output-suffix "_pilot"
 
-# Bateria oficial apenas para sigma > 0 (N=10, todas as 5 políticas, preserva sigma_0mm)
-./experiments/e2/run_e2.sh 10 --sigmas "10 20"
+# Bateria oficial apenas para sigma=5 mm (N=10, todas as 5 políticas, preserva sigma_0mm e sigma_10mm)
+./experiments/e2/run_e2.sh 10 --sigmas "5"
 ```
 
 ### O que o Experimento E2 avalia em cada rodada (~59 s, `--duration 62` no logger)

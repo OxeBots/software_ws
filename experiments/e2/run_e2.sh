@@ -39,7 +39,7 @@ if [ "${DRY_RUN}" -eq 0 ] && [ ! -f /.dockerenv ] && command -v docker >/dev/nul
 fi
 
 REPS=1
-SIGMAS="0 10 20"
+SIGMAS="0 5 10"
 POLICIES="greedy cost_only time_only dual_calibrated dual_legacy"
 OUTPUT_SUFFIX=""
 
@@ -62,9 +62,9 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         -h|--help)
-            echo "Uso: $0 [N_REPETICOES] [--sigmas \"0 10 20\"] [--policies \"greedy cost_only time_only dual_calibrated dual_legacy\"] [--output-suffix \"_pilot\"] [--dry-run]"
+            echo "Uso: $0 [N_REPETICOES] [--sigmas \"0 5 10\"] [--policies \"greedy cost_only time_only dual_calibrated dual_legacy\"] [--output-suffix \"_pilot\"] [--dry-run]"
             echo "  N_REPETICOES     Número de rodadas por configuração (default: 1)"
-            echo "  --sigmas         Lista de desvios padrão em mm (default: \"0 10 20\")"
+            echo "  --sigmas         Lista de desvios padrão em mm (default: \"0 5 10\")"
             echo "  --policies       Políticas a executar (default: \"greedy cost_only time_only dual_calibrated dual_legacy\")"
             echo "  --output-suffix  Sufixo para gravar em experiments/results/e2<sufixo> (ex.: _pilot ou pilot -> results/e2_pilot)"
             echo "  --dry-run        Apenas valida e imprime os comandos planejados (sem grSim/ROS)"

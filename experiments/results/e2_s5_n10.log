@@ -1,0 +1,1120 @@
+==================================================================
+ Experimento E2 — Ablação da Histerese Dupla e Análise de Lock-In
+  - Repetições (N): 10
+  - Sigmas (mm):    5
+  - Políticas:      greedy cost_only time_only dual_calibrated dual_legacy
+  - Saída:          /software_ws/experiments/results/e2
+==================================================================
+[OK] Fluxo multicast do SSL-Vision/grSim confirmado (224.5.23.2:10020).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5001 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654036.730836311] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654036710 ms
+[INFO] [1796654037.733055919] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654037731 ms
+[INFO] [1796654039.733986128] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654039733 ms
+[INFO] [1796654039.765140995] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654039764 ms
+[INFO] [1796654039.765636635] [e2_scenario_node]: [E2] Evento NOISE_SEED_5001 registrado em 1796654039765 ms
+[INFO] [1796654039.766072770] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654039765 ms
+[INFO] [1796654045.777064584] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654045776 ms
+[INFO] [1796654051.787545756] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654051787 ms
+[INFO] [1796654057.800842945] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654057800 ms
+[INFO] [1796654063.814796745] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654063814 ms
+[INFO] [1796654069.860408788] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654069859 ms
+[INFO] [1796654069.860937316] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654069860 ms
+[INFO] [1796654081.891754211] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654081891 ms
+[INFO] [1796654081.892192231] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654081891 ms
+[INFO] [1796654082.723183463] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654082722 ms
+[INFO] [1796654082.723667657] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654082723 ms
+[INFO] [1796654095.939317996] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.15s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5002 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654109.336830914] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654109316 ms
+[INFO] [1796654110.339396563] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654110337 ms
+[INFO] [1796654112.340260421] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654112339 ms
+[INFO] [1796654112.371109636] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654112370 ms
+[INFO] [1796654112.371418084] [e2_scenario_node]: [E2] Evento NOISE_SEED_5002 registrado em 1796654112371 ms
+[INFO] [1796654112.371829495] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654112371 ms
+[INFO] [1796654118.382970623] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654118382 ms
+[INFO] [1796654124.393029641] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654124392 ms
+[INFO] [1796654130.403420932] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654130402 ms
+[INFO] [1796654136.413151408] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654136412 ms
+[INFO] [1796654142.455075793] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654142454 ms
+[INFO] [1796654142.455433410] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654142455 ms
+[INFO] [1796654154.471374982] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654154470 ms
+[INFO] [1796654154.473046428] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654154471 ms
+[INFO] [1796654155.321752021] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654155319 ms
+[INFO] [1796654155.322347263] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654155321 ms
+[INFO] [1796654168.553030986] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.92s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5003 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654181.708906880] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654181686 ms
+[INFO] [1796654182.710745233] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654182709 ms
+[INFO] [1796654184.711902621] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654184711 ms
+[INFO] [1796654184.743523144] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654184742 ms
+[INFO] [1796654184.744010122] [e2_scenario_node]: [E2] Evento NOISE_SEED_5003 registrado em 1796654184743 ms
+[INFO] [1796654184.744444439] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654184744 ms
+[INFO] [1796654190.755803772] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654190755 ms
+[INFO] [1796654196.766603086] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654196766 ms
+[INFO] [1796654202.775692665] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654202775 ms
+[INFO] [1796654208.789767478] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654208788 ms
+[INFO] [1796654214.844290417] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654214843 ms
+[INFO] [1796654214.844589696] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654214844 ms
+[INFO] [1796654226.860411721] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654226859 ms
+[INFO] [1796654226.860962215] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654226860 ms
+[INFO] [1796654227.691894111] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654227691 ms
+[INFO] [1796654227.692168728] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654227691 ms
+[INFO] [1796654240.922989258] [e2_scenario_node]: [E2] Finalizado com total de 17 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.97s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5004 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654254.044004126] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654254022 ms
+[INFO] [1796654255.045066027] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654255044 ms
+[INFO] [1796654257.046118191] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654257045 ms
+[INFO] [1796654257.077539908] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654257077 ms
+[INFO] [1796654257.077942593] [e2_scenario_node]: [E2] Evento NOISE_SEED_5004 registrado em 1796654257077 ms
+[INFO] [1796654257.078221298] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654257077 ms
+[INFO] [1796654263.090119905] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654263089 ms
+[INFO] [1796654269.100824060] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654269100 ms
+[INFO] [1796654275.111681770] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654275111 ms
+[INFO] [1796654281.122214140] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654281121 ms
+[INFO] [1796654287.164297512] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654287163 ms
+[INFO] [1796654287.164733904] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654287164 ms
+[INFO] [1796654299.180420821] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654299180 ms
+[INFO] [1796654299.180831843] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654299180 ms
+[INFO] [1796654300.011535583] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654300011 ms
+[INFO] [1796654300.011827008] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654300011 ms
+[INFO] [1796654313.227910877] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5005 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654326.295599786] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654326270 ms
+[INFO] [1796654327.296836360] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654327296 ms
+[INFO] [1796654329.299239987] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654329297 ms
+[INFO] [1796654329.330144022] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654329329 ms
+[INFO] [1796654329.330456666] [e2_scenario_node]: [E2] Evento NOISE_SEED_5005 registrado em 1796654329330 ms
+[INFO] [1796654329.330744031] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654329330 ms
+[INFO] [1796654335.341679935] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654335341 ms
+[INFO] [1796654341.355043334] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654341354 ms
+[INFO] [1796654347.365486075] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654347365 ms
+[INFO] [1796654353.375730039] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654353375 ms
+[INFO] [1796654359.417984651] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654359417 ms
+[INFO] [1796654359.418423057] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654359418 ms
+[INFO] [1796654371.434073667] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654371433 ms
+[INFO] [1796654371.434352339] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654371434 ms
+[INFO] [1796654372.265103130] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654372264 ms
+[INFO] [1796654372.265407732] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654372265 ms
+[INFO] [1796654385.481107145] [e2_scenario_node]: [E2] Finalizado com total de 17 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.98s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5006 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654398.982039507] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654398641 ms
+[INFO] [1796654399.984937630] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654399982 ms
+[INFO] [1796654401.985839371] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654401985 ms
+[INFO] [1796654402.016701931] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654402016 ms
+[INFO] [1796654402.017015759] [e2_scenario_node]: [E2] Evento NOISE_SEED_5006 registrado em 1796654402016 ms
+[INFO] [1796654402.017288020] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654402017 ms
+[INFO] [1796654408.028586535] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654408028 ms
+[INFO] [1796654414.038114754] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654414037 ms
+[INFO] [1796654420.048778043] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654420048 ms
+[INFO] [1796654426.059448288] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654426059 ms
+[INFO] [1796654432.099236780] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654432098 ms
+[INFO] [1796654432.099585188] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654432099 ms
+[INFO] [1796654444.130649271] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654444130 ms
+[INFO] [1796654444.131091227] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654444130 ms
+[INFO] [1796654444.976897531] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654444976 ms
+[INFO] [1796654444.977227071] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654444976 ms
+[INFO] [1796654458.192862338] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.37s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5007 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654471.216685209] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654471195 ms
+[INFO] [1796654472.217846170] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654472217 ms
+[INFO] [1796654474.218691989] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654474218 ms
+[INFO] [1796654474.249742869] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654474249 ms
+[INFO] [1796654474.250168427] [e2_scenario_node]: [E2] Evento NOISE_SEED_5007 registrado em 1796654474249 ms
+[INFO] [1796654474.250502277] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654474250 ms
+[INFO] [1796654480.261064258] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654480259 ms
+[INFO] [1796654486.270190369] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654486269 ms
+[INFO] [1796654492.279994143] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654492279 ms
+[INFO] [1796654498.290670661] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654498290 ms
+[INFO] [1796654504.331276203] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654504330 ms
+[INFO] [1796654504.331851223] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654504331 ms
+[INFO] [1796654516.362730132] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654516362 ms
+[INFO] [1796654516.363026130] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654516362 ms
+[INFO] [1796654517.193734622] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654517193 ms
+[INFO] [1796654517.194018565] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654517193 ms
+[INFO] [1796654530.409572729] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.60s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5008 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654543.538487729] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654543514 ms
+[INFO] [1796654544.540487503] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654544539 ms
+[INFO] [1796654546.541952984] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654546540 ms
+[INFO] [1796654546.573090163] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654546572 ms
+[INFO] [1796654546.573498092] [e2_scenario_node]: [E2] Evento NOISE_SEED_5008 registrado em 1796654546573 ms
+[INFO] [1796654546.573794490] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654546573 ms
+[INFO] [1796654552.588814052] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654552588 ms
+[INFO] [1796654558.602074314] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654558601 ms
+[INFO] [1796654564.618585606] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654564618 ms
+[INFO] [1796654570.633265502] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654570631 ms
+[INFO] [1796654576.674034291] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654576673 ms
+[INFO] [1796654576.674380231] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654576674 ms
+[INFO] [1796654588.690112628] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654588689 ms
+[INFO] [1796654588.690432117] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654588690 ms
+[INFO] [1796654589.521421327] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654589520 ms
+[INFO] [1796654589.521803181] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654589521 ms
+[INFO] [1796654602.752828832] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.93s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5009 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654616.309169286] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654616290 ms
+[INFO] [1796654617.310325300] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654617309 ms
+[INFO] [1796654619.311356192] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654619310 ms
+[INFO] [1796654619.342434542] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654619342 ms
+[INFO] [1796654619.342749659] [e2_scenario_node]: [E2] Evento NOISE_SEED_5009 registrado em 1796654619342 ms
+[INFO] [1796654619.343000220] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654619342 ms
+[INFO] [1796654625.356019124] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654625355 ms
+[INFO] [1796654631.365534985] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654631365 ms
+[INFO] [1796654637.375092510] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654637374 ms
+[INFO] [1796654643.385978451] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654643385 ms
+[INFO] [1796654649.427272524] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654649426 ms
+[INFO] [1796654649.427573946] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654649427 ms
+[INFO] [1796654661.444702931] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654661443 ms
+[INFO] [1796654661.445050453] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654661444 ms
+[INFO] [1796654662.290872340] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654662290 ms
+[INFO] [1796654662.291170114] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654662290 ms
+[INFO] [1796654675.506705196] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.62s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5010 | Config greedy (experiments/configs/e2_0_greedy.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654688.543446984] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654688524 ms
+[INFO] [1796654689.544386465] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654689543 ms
+[INFO] [1796654691.545258563] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654691544 ms
+[INFO] [1796654691.576100452] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654691575 ms
+[INFO] [1796654691.576401138] [e2_scenario_node]: [E2] Evento NOISE_SEED_5010 registrado em 1796654691576 ms
+[INFO] [1796654691.576857552] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654691576 ms
+[INFO] [1796654697.588585763] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654697588 ms
+[INFO] [1796654703.600078702] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654703599 ms
+[INFO] [1796654709.611185376] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654709610 ms
+[INFO] [1796654715.620563127] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654715620 ms
+[INFO] [1796654721.662030861] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654721661 ms
+[INFO] [1796654721.662316218] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654721662 ms
+[INFO] [1796654733.678896315] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654733678 ms
+[INFO] [1796654733.679255385] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654733678 ms
+[INFO] [1796654734.512319610] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654734511 ms
+[INFO] [1796654734.512615747] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654734512 ms
+[INFO] [1796654747.730211452] [e2_scenario_node]: [E2] Finalizado com total de 17 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.38s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5001 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654760.982191708] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654760960 ms
+[INFO] [1796654761.983797290] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654761982 ms
+[INFO] [1796654763.984667963] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654763984 ms
+[INFO] [1796654764.017152293] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654764016 ms
+[INFO] [1796654764.017515154] [e2_scenario_node]: [E2] Evento NOISE_SEED_5001 registrado em 1796654764017 ms
+[INFO] [1796654764.017791347] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654764017 ms
+[INFO] [1796654770.030200515] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654770029 ms
+[INFO] [1796654776.039320658] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654776038 ms
+[INFO] [1796654782.050009159] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654782049 ms
+[INFO] [1796654788.061780197] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654788061 ms
+[INFO] [1796654794.100683604] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654794100 ms
+[INFO] [1796654794.101002832] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654794100 ms
+[INFO] [1796654806.116687523] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654806116 ms
+[INFO] [1796654806.116985809] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654806116 ms
+[INFO] [1796654806.962967637] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654806962 ms
+[INFO] [1796654806.965151848] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654806963 ms
+[INFO] [1796654820.195815542] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.63s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5002 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654833.112496658] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654833092 ms
+[INFO] [1796654834.114257672] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654834112 ms
+[INFO] [1796654836.115413741] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654836114 ms
+[INFO] [1796654836.146689613] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654836146 ms
+[INFO] [1796654836.147088834] [e2_scenario_node]: [E2] Evento NOISE_SEED_5002 registrado em 1796654836146 ms
+[INFO] [1796654836.147355226] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654836147 ms
+[INFO] [1796654842.168242336] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654842167 ms
+[INFO] [1796654848.177207094] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654848176 ms
+[INFO] [1796654854.188836923] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654854188 ms
+[INFO] [1796654860.198328515] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654860197 ms
+[INFO] [1796654866.238892592] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654866238 ms
+[INFO] [1796654866.239344743] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654866238 ms
+[INFO] [1796654878.255101214] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654878254 ms
+[INFO] [1796654878.255387544] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654878255 ms
+[INFO] [1796654879.086090489] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654879085 ms
+[INFO] [1796654879.086388660] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654879086 ms
+[INFO] [1796654892.301942446] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5003 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654905.413384268] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654905393 ms
+[INFO] [1796654906.414740894] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654906414 ms
+[INFO] [1796654908.415721712] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654908414 ms
+[INFO] [1796654908.446753662] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654908446 ms
+[INFO] [1796654908.447069154] [e2_scenario_node]: [E2] Evento NOISE_SEED_5003 registrado em 1796654908446 ms
+[INFO] [1796654908.447448828] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654908447 ms
+[INFO] [1796654914.458670715] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654914458 ms
+[INFO] [1796654920.470456789] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654920470 ms
+[INFO] [1796654926.480429077] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654926480 ms
+[INFO] [1796654932.490564178] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796654932490 ms
+[INFO] [1796654938.531040679] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796654938530 ms
+[INFO] [1796654938.531325862] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796654938531 ms
+[INFO] [1796654950.547188325] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796654950546 ms
+[INFO] [1796654950.547499323] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796654950547 ms
+[INFO] [1796654951.393365907] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796654951392 ms
+[INFO] [1796654951.393825433] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796654951393 ms
+[INFO] [1796654964.624708951] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.39s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5004 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796654977.663067387] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796654977642 ms
+[INFO] [1796654978.665828479] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796654978663 ms
+[INFO] [1796654980.666905023] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796654980666 ms
+[INFO] [1796654980.698010867] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796654980697 ms
+[INFO] [1796654980.698338893] [e2_scenario_node]: [E2] Evento NOISE_SEED_5004 registrado em 1796654980698 ms
+[INFO] [1796654980.698628868] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796654980698 ms
+[INFO] [1796654986.708241382] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796654986707 ms
+[INFO] [1796654992.720365820] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796654992719 ms
+[INFO] [1796654998.732492723] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796654998732 ms
+[INFO] [1796655004.744319985] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655004743 ms
+[INFO] [1796655010.786170798] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655010785 ms
+[INFO] [1796655010.786472812] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796655010786 ms
+[INFO] [1796655022.802149520] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655022801 ms
+[INFO] [1796655022.802463061] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796655022802 ms
+[INFO] [1796655023.633205667] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655023632 ms
+[INFO] [1796655023.633504638] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796655023633 ms
+[INFO] [1796655036.850038546] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.62s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5005 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655049.947784254] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655049927 ms
+[INFO] [1796655050.949990010] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655050948 ms
+[INFO] [1796655052.950918158] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655052950 ms
+[INFO] [1796655052.981865517] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655052981 ms
+[INFO] [1796655052.982211344] [e2_scenario_node]: [E2] Evento NOISE_SEED_5005 registrado em 1796655052981 ms
+[INFO] [1796655052.982477247] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655052982 ms
+[INFO] [1796655059.009269533] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655059008 ms
+[INFO] [1796655065.019445491] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655065018 ms
+[INFO] [1796655071.028168882] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655071027 ms
+[INFO] [1796655077.039192298] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655077038 ms
+[INFO] [1796655083.080274393] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655083079 ms
+[INFO] [1796655083.080570281] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655083080 ms
+[INFO] [1796655095.111498598] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655095111 ms
+[INFO] [1796655095.111778624] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655095111 ms
+[INFO] [1796655095.957591789] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655095957 ms
+[INFO] [1796655095.957886350] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655095957 ms
+[INFO] [1796655109.173826790] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.63s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5006 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655122.257996859] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655121922 ms
+[INFO] [1796655123.259114246] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655123258 ms
+[INFO] [1796655125.260045153] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655125259 ms
+[INFO] [1796655125.292632816] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655125291 ms
+[INFO] [1796655125.293162648] [e2_scenario_node]: [E2] Evento NOISE_SEED_5006 registrado em 1796655125292 ms
+[INFO] [1796655125.293627615] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655125293 ms
+[INFO] [1796655131.302620900] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655131302 ms
+[INFO] [1796655137.311013674] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655137310 ms
+[INFO] [1796655143.324526824] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655143324 ms
+[INFO] [1796655149.332385004] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655149332 ms
+[INFO] [1796655155.373824308] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655155373 ms
+[INFO] [1796655155.374128193] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655155373 ms
+[INFO] [1796655167.389876083] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655167389 ms
+[INFO] [1796655167.390231059] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655167389 ms
+[INFO] [1796655168.221086510] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655168220 ms
+[INFO] [1796655168.221419711] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655168221 ms
+[INFO] [1796655181.437002600] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.37s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5007 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655194.571912801] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655194547 ms
+[INFO] [1796655195.573363903] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655195572 ms
+[INFO] [1796655197.575390096] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655197574 ms
+[INFO] [1796655197.606377451] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655197605 ms
+[INFO] [1796655197.606803438] [e2_scenario_node]: [E2] Evento NOISE_SEED_5007 registrado em 1796655197606 ms
+[INFO] [1796655197.607229239] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655197606 ms
+[INFO] [1796655203.618093492] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655203617 ms
+[INFO] [1796655209.630520664] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655209629 ms
+[INFO] [1796655215.641410775] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655215640 ms
+[INFO] [1796655221.651971001] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655221651 ms
+[INFO] [1796655227.691686383] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655227691 ms
+[INFO] [1796655227.691978011] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655227691 ms
+[INFO] [1796655239.707774350] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655239707 ms
+[INFO] [1796655239.708299495] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655239707 ms
+[INFO] [1796655240.539207852] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655240538 ms
+[INFO] [1796655240.539504008] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655240539 ms
+[INFO] [1796655253.755018229] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.65s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5008 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655266.825249078] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655266795 ms
+[INFO] [1796655267.826290801] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655267825 ms
+[INFO] [1796655269.827375979] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655269826 ms
+[INFO] [1796655269.859089903] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655269858 ms
+[INFO] [1796655269.859435022] [e2_scenario_node]: [E2] Evento NOISE_SEED_5008 registrado em 1796655269859 ms
+[INFO] [1796655269.859727032] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655269859 ms
+[INFO] [1796655275.870470847] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655275870 ms
+[INFO] [1796655281.880360314] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655281879 ms
+[INFO] [1796655287.891164609] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655287890 ms
+[INFO] [1796655293.902615979] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655293902 ms
+[INFO] [1796655299.946287013] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655299945 ms
+[INFO] [1796655299.946702186] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796655299946 ms
+[INFO] [1796655311.977455364] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655311977 ms
+[INFO] [1796655311.977761012] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796655311977 ms
+[INFO] [1796655312.808564323] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655312808 ms
+[INFO] [1796655312.808870328] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796655312808 ms
+[INFO] [1796655326.024592971] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.65s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5009 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655339.091196330] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655339063 ms
+[INFO] [1796655340.092571552] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655340091 ms
+[INFO] [1796655342.093484811] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655342092 ms
+[INFO] [1796655342.124819540] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655342124 ms
+[INFO] [1796655342.126294711] [e2_scenario_node]: [E2] Evento NOISE_SEED_5009 registrado em 1796655342124 ms
+[INFO] [1796655342.127861711] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655342126 ms
+[INFO] [1796655348.141053818] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655348140 ms
+[INFO] [1796655354.151531047] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655354150 ms
+[INFO] [1796655360.162039308] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655360160 ms
+[INFO] [1796655366.171722892] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655366171 ms
+[INFO] [1796655372.210586078] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655372210 ms
+[INFO] [1796655372.210913105] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655372210 ms
+[INFO] [1796655384.226647109] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655384226 ms
+[INFO] [1796655384.226946599] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655384226 ms
+[INFO] [1796655385.057740530] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655385057 ms
+[INFO] [1796655385.058032726] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655385057 ms
+[INFO] [1796655398.273656072] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.60s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5010 | Config cost_only (experiments/configs/e2_1_cost_only.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655411.349836947] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655411330 ms
+[INFO] [1796655412.351329511] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655412350 ms
+[INFO] [1796655414.352331827] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655414351 ms
+[INFO] [1796655414.383315794] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655414382 ms
+[INFO] [1796655414.383665195] [e2_scenario_node]: [E2] Evento NOISE_SEED_5010 registrado em 1796655414383 ms
+[INFO] [1796655414.383985898] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655414383 ms
+[INFO] [1796655420.395208320] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655420394 ms
+[INFO] [1796655426.406998084] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655426406 ms
+[INFO] [1796655432.422963966] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655432422 ms
+[INFO] [1796655438.433918583] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655438433 ms
+[INFO] [1796655444.475379230] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655444474 ms
+[INFO] [1796655444.475973041] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655444475 ms
+[INFO] [1796655456.491670574] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655456491 ms
+[INFO] [1796655456.491963246] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655456491 ms
+[INFO] [1796655457.322754470] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655457322 ms
+[INFO] [1796655457.323211834] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655457322 ms
+[INFO] [1796655470.538873820] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5001 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655483.650582916] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655483631 ms
+[INFO] [1796655484.652150246] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655484651 ms
+[INFO] [1796655486.653307404] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655486652 ms
+[INFO] [1796655486.684519370] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655486683 ms
+[INFO] [1796655486.684893729] [e2_scenario_node]: [E2] Evento NOISE_SEED_5001 registrado em 1796655486684 ms
+[INFO] [1796655486.685179789] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655486684 ms
+[INFO] [1796655492.697430843] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655492695 ms
+[INFO] [1796655498.707994813] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655498707 ms
+[INFO] [1796655504.718234382] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655504717 ms
+[INFO] [1796655510.735124197] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655510730 ms
+[INFO] [1796655516.777868134] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655516777 ms
+[INFO] [1796655516.778337787] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796655516777 ms
+[INFO] [1796655528.794146378] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655528793 ms
+[INFO] [1796655528.794598654] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796655528794 ms
+[INFO] [1796655529.625391654] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655529625 ms
+[INFO] [1796655529.625717173] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796655529625 ms
+[INFO] [1796655542.841241118] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.33s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5002 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655555.968837274] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655555948 ms
+[INFO] [1796655556.970040768] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655556969 ms
+[INFO] [1796655558.971260467] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655558970 ms
+[INFO] [1796655559.002410970] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655559001 ms
+[INFO] [1796655559.003000794] [e2_scenario_node]: [E2] Evento NOISE_SEED_5002 registrado em 1796655559002 ms
+[INFO] [1796655559.003351799] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655559003 ms
+[INFO] [1796655565.014043500] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655565013 ms
+[INFO] [1796655571.024030442] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655571023 ms
+[INFO] [1796655577.035838828] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655577035 ms
+[INFO] [1796655583.047514910] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655583047 ms
+[INFO] [1796655589.088900138] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655589088 ms
+[INFO] [1796655589.089264630] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655589088 ms
+[INFO] [1796655601.104956613] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655601104 ms
+[INFO] [1796655601.105277326] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655601105 ms
+[INFO] [1796655601.937489871] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655601937 ms
+[INFO] [1796655601.937838968] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655601937 ms
+[INFO] [1796655615.168500693] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.62s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5003 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655628.306723767] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655628283 ms
+[INFO] [1796655629.307915206] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655629307 ms
+[INFO] [1796655631.308888623] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655631308 ms
+[INFO] [1796655631.342301850] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655631341 ms
+[INFO] [1796655631.342709806] [e2_scenario_node]: [E2] Evento NOISE_SEED_5003 registrado em 1796655631342 ms
+[INFO] [1796655631.343188147] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655631342 ms
+[INFO] [1796655637.356045060] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655637355 ms
+[INFO] [1796655643.368025566] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655643367 ms
+[INFO] [1796655649.380120181] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655649378 ms
+[INFO] [1796655655.392189411] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655655391 ms
+[INFO] [1796655661.433803665] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655661433 ms
+[INFO] [1796655661.434134939] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796655661433 ms
+[INFO] [1796655673.465088980] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655673464 ms
+[INFO] [1796655673.465388475] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796655673465 ms
+[INFO] [1796655674.296290169] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655674295 ms
+[INFO] [1796655674.296611835] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796655674296 ms
+[INFO] [1796655687.512255700] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.37s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5004 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655700.591742053] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655700568 ms
+[INFO] [1796655701.593285065] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655701592 ms
+[INFO] [1796655703.594358253] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655703593 ms
+[INFO] [1796655703.625314182] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655703624 ms
+[INFO] [1796655703.625617709] [e2_scenario_node]: [E2] Evento NOISE_SEED_5004 registrado em 1796655703625 ms
+[INFO] [1796655703.625883065] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655703625 ms
+[INFO] [1796655709.644424431] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655709643 ms
+[INFO] [1796655715.656098959] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655715655 ms
+[INFO] [1796655721.667125879] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655721666 ms
+[INFO] [1796655727.679846190] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655727679 ms
+[INFO] [1796655733.722295595] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655733721 ms
+[INFO] [1796655733.722606958] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655733722 ms
+[INFO] [1796655745.740319988] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655745738 ms
+[INFO] [1796655745.741275313] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655745740 ms
+[INFO] [1796655746.587317615] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655746586 ms
+[INFO] [1796655746.587858592] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655746587 ms
+[INFO] [1796655759.818518454] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.41s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5005 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655772.912408205] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655772886 ms
+[INFO] [1796655773.913466300] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655773912 ms
+[INFO] [1796655775.914709608] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655775913 ms
+[INFO] [1796655775.945786925] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655775945 ms
+[INFO] [1796655775.946158636] [e2_scenario_node]: [E2] Evento NOISE_SEED_5005 registrado em 1796655775945 ms
+[INFO] [1796655775.946409827] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655775946 ms
+[INFO] [1796655781.956874608] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655781956 ms
+[INFO] [1796655787.973780981] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655787972 ms
+[INFO] [1796655793.986548971] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655793986 ms
+[INFO] [1796655799.997454200] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655799997 ms
+[INFO] [1796655806.040093603] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655806039 ms
+[INFO] [1796655806.040400804] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655806040 ms
+[INFO] [1796655818.056169715] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655818055 ms
+[INFO] [1796655818.056647137] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655818056 ms
+[INFO] [1796655818.902676909] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655818902 ms
+[INFO] [1796655818.903171832] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655818902 ms
+[INFO] [1796655832.118710371] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.53s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5006 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655845.191885712] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655845169 ms
+[INFO] [1796655846.193755746] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655846192 ms
+[INFO] [1796655848.194660818] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655848193 ms
+[INFO] [1796655848.226216804] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655848225 ms
+[INFO] [1796655848.226557381] [e2_scenario_node]: [E2] Evento NOISE_SEED_5006 registrado em 1796655848226 ms
+[INFO] [1796655848.226848858] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655848226 ms
+[INFO] [1796655854.237228710] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655854236 ms
+[INFO] [1796655860.247684174] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655860247 ms
+[INFO] [1796655866.257815546] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655866257 ms
+[INFO] [1796655872.269753289] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655872269 ms
+[INFO] [1796655878.312023923] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655878311 ms
+[INFO] [1796655878.312311910] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796655878312 ms
+[INFO] [1796655890.328221837] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655890327 ms
+[INFO] [1796655890.328521753] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796655890328 ms
+[INFO] [1796655891.159185279] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655891158 ms
+[INFO] [1796655891.159500063] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796655891159 ms
+[INFO] [1796655904.391074288] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.93s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5007 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655917.614821808] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655917590 ms
+[INFO] [1796655918.615988264] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655918615 ms
+[INFO] [1796655920.617329939] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655920616 ms
+[INFO] [1796655920.648616455] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655920647 ms
+[INFO] [1796655920.649196725] [e2_scenario_node]: [E2] Evento NOISE_SEED_5007 registrado em 1796655920648 ms
+[INFO] [1796655920.649717036] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655920649 ms
+[INFO] [1796655926.660710864] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655926660 ms
+[INFO] [1796655932.670252451] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796655932669 ms
+[INFO] [1796655938.680452197] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796655938679 ms
+[INFO] [1796655944.692373288] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796655944691 ms
+[INFO] [1796655950.733020177] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796655950732 ms
+[INFO] [1796655950.733304043] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796655950733 ms
+[INFO] [1796655962.749024179] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796655962748 ms
+[INFO] [1796655962.749351683] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796655962749 ms
+[INFO] [1796655963.580164144] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796655963579 ms
+[INFO] [1796655963.580480612] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796655963580 ms
+[INFO] [1796655976.796372472] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.63s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5008 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796655989.826293092] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796655989806 ms
+[INFO] [1796655990.827564888] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796655990826 ms
+[INFO] [1796655992.828569795] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796655992827 ms
+[INFO] [1796655992.859546278] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796655992859 ms
+[INFO] [1796655992.859890620] [e2_scenario_node]: [E2] Evento NOISE_SEED_5008 registrado em 1796655992859 ms
+[INFO] [1796655992.860184154] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796655992859 ms
+[INFO] [1796655998.872264699] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796655998871 ms
+[INFO] [1796656004.882875965] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656004882 ms
+[INFO] [1796656010.893610795] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656010892 ms
+[INFO] [1796656016.905443131] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656016904 ms
+[INFO] [1796656022.946494941] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656022946 ms
+[INFO] [1796656022.946816207] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656022946 ms
+[INFO] [1796656034.962889742] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656034962 ms
+[INFO] [1796656034.963239979] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656034962 ms
+[INFO] [1796656035.810864516] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656035810 ms
+[INFO] [1796656035.811282798] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656035810 ms
+[INFO] [1796656049.041926553] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5009 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656062.198045012] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656062175 ms
+[INFO] [1796656063.199184098] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656063198 ms
+[INFO] [1796656065.200391013] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656065199 ms
+[INFO] [1796656065.232493089] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656065231 ms
+[INFO] [1796656065.233043511] [e2_scenario_node]: [E2] Evento NOISE_SEED_5009 registrado em 1796656065232 ms
+[INFO] [1796656065.233464555] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656065233 ms
+[INFO] [1796656071.244154838] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656071243 ms
+[INFO] [1796656077.257428886] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656077256 ms
+[INFO] [1796656083.267889771] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656083267 ms
+[INFO] [1796656089.280952204] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656089280 ms
+[INFO] [1796656095.323733212] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656095323 ms
+[INFO] [1796656095.324085356] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656095323 ms
+[INFO] [1796656107.354876032] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656107354 ms
+[INFO] [1796656107.355211116] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656107354 ms
+[INFO] [1796656108.186014985] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656108185 ms
+[INFO] [1796656108.186337468] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656108186 ms
+[INFO] [1796656121.401920867] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5010 | Config time_only (experiments/configs/e2_2_time_only.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656134.173086544] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656134152 ms
+[INFO] [1796656135.447263442] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656135173 ms
+[INFO] [1796656137.448198033] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656137447 ms
+[INFO] [1796656137.479216243] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656137478 ms
+[INFO] [1796656137.479623764] [e2_scenario_node]: [E2] Evento NOISE_SEED_5010 registrado em 1796656137479 ms
+[INFO] [1796656137.479976954] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656137479 ms
+[INFO] [1796656143.490875047] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656143490 ms
+[INFO] [1796656149.502747251] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656149502 ms
+[INFO] [1796656155.513653885] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656155513 ms
+[INFO] [1796656161.523689976] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656161523 ms
+[INFO] [1796656167.563996569] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656167563 ms
+[INFO] [1796656167.564461739] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656167564 ms
+[INFO] [1796656179.580149435] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656179579 ms
+[INFO] [1796656179.580432978] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656179580 ms
+[INFO] [1796656180.426267725] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656180425 ms
+[INFO] [1796656180.426574898] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656180426 ms
+[INFO] [1796656193.657207365] [e2_scenario_node]: [E2] Finalizado com total de 19 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.60s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5001 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656206.816059528] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656206794 ms
+[INFO] [1796656207.817273294] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656207816 ms
+[INFO] [1796656209.818276479] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656209817 ms
+[INFO] [1796656209.849363874] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656209848 ms
+[INFO] [1796656209.849756025] [e2_scenario_node]: [E2] Evento NOISE_SEED_5001 registrado em 1796656209849 ms
+[INFO] [1796656209.850048191] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656209849 ms
+[INFO] [1796656215.859916888] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656215859 ms
+[INFO] [1796656221.871899675] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656221871 ms
+[INFO] [1796656227.881033936] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656227880 ms
+[INFO] [1796656233.894763430] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656233892 ms
+[INFO] [1796656239.935776854] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656239935 ms
+[INFO] [1796656239.936109339] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656239935 ms
+[INFO] [1796656251.951986726] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656251951 ms
+[INFO] [1796656251.952425002] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656251952 ms
+[INFO] [1796656252.783184043] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656252782 ms
+[INFO] [1796656252.783470702] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656252783 ms
+[INFO] [1796656266.014333454] [e2_scenario_node]: [E2] Finalizado com total de 17 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.65s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5002 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656279.062434065] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656279044 ms
+[INFO] [1796656280.063585069] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656280062 ms
+[INFO] [1796656282.064477501] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656282063 ms
+[INFO] [1796656282.095607730] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656282094 ms
+[INFO] [1796656282.095942369] [e2_scenario_node]: [E2] Evento NOISE_SEED_5002 registrado em 1796656282095 ms
+[INFO] [1796656282.096222971] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656282095 ms
+[INFO] [1796656288.107740679] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656288107 ms
+[INFO] [1796656294.118008246] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656294117 ms
+[INFO] [1796656300.127444963] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656300126 ms
+[INFO] [1796656306.136761016] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656306136 ms
+[INFO] [1796656312.177045162] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656312176 ms
+[INFO] [1796656312.177342928] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656312177 ms
+[INFO] [1796656324.208111814] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656324207 ms
+[INFO] [1796656324.208499780] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656324208 ms
+[INFO] [1796656325.039206587] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656325038 ms
+[INFO] [1796656325.039510947] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656325039 ms
+[INFO] [1796656338.255017092] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.95s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5003 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656351.044743927] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656351021 ms
+[INFO] [1796656352.292927810] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656352045 ms
+[INFO] [1796656354.293830290] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656354293 ms
+[INFO] [1796656354.326660669] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656354326 ms
+[INFO] [1796656354.327143983] [e2_scenario_node]: [E2] Evento NOISE_SEED_5003 registrado em 1796656354326 ms
+[INFO] [1796656354.327497748] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656354327 ms
+[INFO] [1796656360.341137034] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656360339 ms
+[INFO] [1796656366.351570310] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656366351 ms
+[INFO] [1796656372.362971414] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656372362 ms
+[INFO] [1796656378.372706220] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656378372 ms
+[INFO] [1796656384.413002727] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656384412 ms
+[INFO] [1796656384.413289379] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656384413 ms
+[INFO] [1796656396.429455630] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656396428 ms
+[INFO] [1796656396.431246423] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656396429 ms
+[INFO] [1796656397.277289507] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656397276 ms
+[INFO] [1796656397.277758876] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656397277 ms
+[INFO] [1796656410.508406526] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.93s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5004 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656423.599301524] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656423578 ms
+[INFO] [1796656424.601286496] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656424599 ms
+[INFO] [1796656426.602169458] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656426601 ms
+[INFO] [1796656426.633219762] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656426632 ms
+[INFO] [1796656426.633544825] [e2_scenario_node]: [E2] Evento NOISE_SEED_5004 registrado em 1796656426633 ms
+[INFO] [1796656426.633816625] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656426633 ms
+[INFO] [1796656432.689238792] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656432688 ms
+[INFO] [1796656438.699102000] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656438698 ms
+[INFO] [1796656444.707103086] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656444706 ms
+[INFO] [1796656450.717836766] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656450717 ms
+[INFO] [1796656456.759123618] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656456758 ms
+[INFO] [1796656456.759447741] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656456759 ms
+[INFO] [1796656468.775142978] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656468774 ms
+[INFO] [1796656468.775419635] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656468775 ms
+[INFO] [1796656469.606266870] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656469605 ms
+[INFO] [1796656469.606596784] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656469606 ms
+[INFO] [1796656482.822356202] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.65s, max_gap=0.06s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5005 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656495.866215485] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656495523 ms
+[INFO] [1796656496.867791177] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656496866 ms
+[INFO] [1796656498.868888821] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656498868 ms
+[INFO] [1796656498.899821040] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656498899 ms
+[INFO] [1796656498.900139208] [e2_scenario_node]: [E2] Evento NOISE_SEED_5005 registrado em 1796656498899 ms
+[INFO] [1796656498.900450046] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656498900 ms
+[INFO] [1796656504.910090199] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656504909 ms
+[INFO] [1796656510.919349831] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656510918 ms
+[INFO] [1796656516.931379671] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656516930 ms
+[INFO] [1796656522.941644291] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656522941 ms
+[INFO] [1796656528.983324343] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656528982 ms
+[INFO] [1796656528.983630344] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656528983 ms
+[INFO] [1796656541.000504342] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656540999 ms
+[INFO] [1796656541.001451663] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656541000 ms
+[INFO] [1796656541.833634229] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656541833 ms
+[INFO] [1796656541.833932775] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656541833 ms
+[INFO] [1796656555.064574339] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.97s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5006 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656568.134463101] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656568112 ms
+[INFO] [1796656569.135779772] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656569135 ms
+[INFO] [1796656571.136683419] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656571136 ms
+[INFO] [1796656571.167860945] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656571167 ms
+[INFO] [1796656571.168213324] [e2_scenario_node]: [E2] Evento NOISE_SEED_5006 registrado em 1796656571167 ms
+[INFO] [1796656571.168516957] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656571168 ms
+[INFO] [1796656577.179852392] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656577179 ms
+[INFO] [1796656583.189455136] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656583188 ms
+[INFO] [1796656589.201600459] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656589201 ms
+[INFO] [1796656595.212120943] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656595211 ms
+[INFO] [1796656601.252531318] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656601252 ms
+[INFO] [1796656601.252896154] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656601252 ms
+[INFO] [1796656613.268538877] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656613268 ms
+[INFO] [1796656613.268836446] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656613268 ms
+[INFO] [1796656614.101648545] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656614099 ms
+[INFO] [1796656614.101989476] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656614101 ms
+[INFO] [1796656627.318672810] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.60s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5007 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656640.032052179] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656640006 ms
+[INFO] [1796656641.033234817] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656641032 ms
+[INFO] [1796656643.035665152] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656643034 ms
+[INFO] [1796656643.066645693] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656643066 ms
+[INFO] [1796656643.066970574] [e2_scenario_node]: [E2] Evento NOISE_SEED_5007 registrado em 1796656643066 ms
+[INFO] [1796656643.067237434] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656643066 ms
+[INFO] [1796656649.078407252] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656649077 ms
+[INFO] [1796656655.089415153] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656655089 ms
+[INFO] [1796656661.099640745] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656661099 ms
+[INFO] [1796656667.109864113] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656667109 ms
+[INFO] [1796656673.151923980] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656673151 ms
+[INFO] [1796656673.152248562] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656673151 ms
+[INFO] [1796656685.167912215] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656685167 ms
+[INFO] [1796656685.168247262] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656685167 ms
+[INFO] [1796656685.998960868] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656685998 ms
+[INFO] [1796656685.999412781] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656685999 ms
+[INFO] [1796656699.214918195] [e2_scenario_node]: [E2] Finalizado com total de 17 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5008 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656712.237451822] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656712220 ms
+[INFO] [1796656713.543763296] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656713237 ms
+[INFO] [1796656715.545116502] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656715544 ms
+[INFO] [1796656715.576385813] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656715575 ms
+[INFO] [1796656715.576725341] [e2_scenario_node]: [E2] Evento NOISE_SEED_5008 registrado em 1796656715576 ms
+[INFO] [1796656715.577003658] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656715576 ms
+[INFO] [1796656721.587304919] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656721586 ms
+[INFO] [1796656727.597178357] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656727596 ms
+[INFO] [1796656733.607667613] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656733607 ms
+[INFO] [1796656739.617872116] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656739617 ms
+[INFO] [1796656745.658050259] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656745657 ms
+[INFO] [1796656745.658326206] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656745658 ms
+[INFO] [1796656757.673972193] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656757673 ms
+[INFO] [1796656757.674257018] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656757674 ms
+[INFO] [1796656758.505042692] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656758504 ms
+[INFO] [1796656758.505372352] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656758505 ms
+[INFO] [1796656771.720952348] [e2_scenario_node]: [E2] Finalizado com total de 16 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.63s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5009 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656784.838839882] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656784811 ms
+[INFO] [1796656785.839858836] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656785839 ms
+[INFO] [1796656787.840768055] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656787840 ms
+[INFO] [1796656787.871641320] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656787871 ms
+[INFO] [1796656787.871955060] [e2_scenario_node]: [E2] Evento NOISE_SEED_5009 registrado em 1796656787871 ms
+[INFO] [1796656787.872212362] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656787871 ms
+[INFO] [1796656793.881750295] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656793881 ms
+[INFO] [1796656799.891446725] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656799890 ms
+[INFO] [1796656805.901188021] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656805900 ms
+[INFO] [1796656811.910897485] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656811910 ms
+[INFO] [1796656817.954163345] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656817953 ms
+[INFO] [1796656817.954472664] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656817954 ms
+[INFO] [1796656829.970169905] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656829969 ms
+[INFO] [1796656829.970476092] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656829970 ms
+[INFO] [1796656830.801224884] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656830800 ms
+[INFO] [1796656830.801538674] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656830801 ms
+[INFO] [1796656844.018230695] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.60s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5010 | Config dual_calibrated (experiments/configs/e2_3_dual_calibrated.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656857.032882257] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656857011 ms
+[INFO] [1796656858.033883216] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656858033 ms
+[INFO] [1796656860.034817543] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656860034 ms
+[INFO] [1796656860.066173541] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656860065 ms
+[INFO] [1796656860.066718662] [e2_scenario_node]: [E2] Evento NOISE_SEED_5010 registrado em 1796656860066 ms
+[INFO] [1796656860.067222722] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656860066 ms
+[INFO] [1796656866.087028499] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656866086 ms
+[INFO] [1796656872.096542015] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656872096 ms
+[INFO] [1796656878.109903202] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656878109 ms
+[INFO] [1796656884.123858351] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656884123 ms
+[INFO] [1796656890.164256143] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656890163 ms
+[INFO] [1796656890.164562541] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656890164 ms
+[INFO] [1796656902.196289049] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656902195 ms
+[INFO] [1796656902.196595656] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796656902196 ms
+[INFO] [1796656903.042400754] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656903042 ms
+[INFO] [1796656903.042724493] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796656903042 ms
+[INFO] [1796656916.258405610] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5001 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 01/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796656929.331364824] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796656929312 ms
+[INFO] [1796656930.332442036] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796656930331 ms
+[INFO] [1796656932.333476740] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796656932332 ms
+[INFO] [1796656932.364511268] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796656932363 ms
+[INFO] [1796656932.364893553] [e2_scenario_node]: [E2] Evento NOISE_SEED_5001 registrado em 1796656932364 ms
+[INFO] [1796656932.365160605] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796656932364 ms
+[INFO] [1796656938.374921012] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796656938374 ms
+[INFO] [1796656944.384613677] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796656944384 ms
+[INFO] [1796656950.396544488] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796656950396 ms
+[INFO] [1796656956.406751127] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796656956406 ms
+[INFO] [1796656962.448059451] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796656962445 ms
+[INFO] [1796656962.448484981] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796656962448 ms
+[INFO] [1796656974.465091047] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796656974463 ms
+[INFO] [1796656974.465454702] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796656974465 ms
+[INFO] [1796656975.311519617] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796656975310 ms
+[INFO] [1796656975.312041826] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796656975311 ms
+[INFO] [1796656988.527608601] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.65s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5002 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 02/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657001.655198077] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657001630 ms
+[INFO] [1796657002.656330073] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657002655 ms
+[INFO] [1796657004.657334468] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657004656 ms
+[INFO] [1796657004.688279153] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657004687 ms
+[INFO] [1796657004.688577226] [e2_scenario_node]: [E2] Evento NOISE_SEED_5002 registrado em 1796657004688 ms
+[INFO] [1796657004.688840135] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657004688 ms
+[INFO] [1796657010.700388742] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657010700 ms
+[INFO] [1796657016.712935987] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657016712 ms
+[INFO] [1796657022.722797826] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657022722 ms
+[INFO] [1796657028.733728653] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657028733 ms
+[INFO] [1796657034.775351059] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657034774 ms
+[INFO] [1796657034.775689087] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796657034775 ms
+[INFO] [1796657046.791335842] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657046790 ms
+[INFO] [1796657046.791622067] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796657046791 ms
+[INFO] [1796657047.622314012] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657047621 ms
+[INFO] [1796657047.622607872] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796657047622 ms
+[INFO] [1796657060.838269694] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.95s, max_gap=0.33s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5003 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 03/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657073.882265344] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657073862 ms
+[INFO] [1796657074.885119426] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657074882 ms
+[INFO] [1796657076.886083713] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657076885 ms
+[INFO] [1796657076.917084165] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657076916 ms
+[INFO] [1796657076.917374760] [e2_scenario_node]: [E2] Evento NOISE_SEED_5003 registrado em 1796657076917 ms
+[INFO] [1796657076.917631942] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657076917 ms
+[INFO] [1796657082.928891581] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657082928 ms
+[INFO] [1796657088.938890691] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657088938 ms
+[INFO] [1796657094.948799758] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657094948 ms
+[INFO] [1796657100.957441249] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657100957 ms
+[INFO] [1796657106.998109345] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657106997 ms
+[INFO] [1796657106.998422943] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796657106998 ms
+[INFO] [1796657119.014884550] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657119014 ms
+[INFO] [1796657119.015404862] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796657119014 ms
+[INFO] [1796657119.861321059] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657119860 ms
+[INFO] [1796657119.861779300] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796657119861 ms
+[INFO] [1796657133.077311259] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.60s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5004 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 04/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657146.114426927] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657146095 ms
+[INFO] [1796657147.115863466] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657147114 ms
+[INFO] [1796657149.116808754] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657149116 ms
+[INFO] [1796657149.147817788] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657149147 ms
+[INFO] [1796657149.148126750] [e2_scenario_node]: [E2] Evento NOISE_SEED_5004 registrado em 1796657149147 ms
+[INFO] [1796657149.148396906] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657149148 ms
+[INFO] [1796657155.160053459] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657155159 ms
+[INFO] [1796657161.168458789] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657161168 ms
+[INFO] [1796657167.179779589] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657167179 ms
+[INFO] [1796657173.190257698] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657173189 ms
+[INFO] [1796657179.230292263] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657179229 ms
+[INFO] [1796657179.230643991] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796657179230 ms
+[INFO] [1796657191.261430654] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657191261 ms
+[INFO] [1796657191.261724399] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796657191261 ms
+[INFO] [1796657192.092497623] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657192092 ms
+[INFO] [1796657192.092799464] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796657192092 ms
+[INFO] [1796657205.311418972] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.48s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5005 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 05/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657218.671985425] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657218652 ms
+[INFO] [1796657219.673234236] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657219672 ms
+[INFO] [1796657221.674528564] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657221673 ms
+[INFO] [1796657221.706017447] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657221705 ms
+[INFO] [1796657221.706568200] [e2_scenario_node]: [E2] Evento NOISE_SEED_5005 registrado em 1796657221706 ms
+[INFO] [1796657221.706967005] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657221706 ms
+[INFO] [1796657227.717460248] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657227717 ms
+[INFO] [1796657233.727964127] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657233727 ms
+[INFO] [1796657239.737816718] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657239737 ms
+[INFO] [1796657245.749797879] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657245749 ms
+[INFO] [1796657251.793133983] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657251792 ms
+[INFO] [1796657251.793523896] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796657251793 ms
+[INFO] [1796657263.809450312] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657263808 ms
+[INFO] [1796657263.809929843] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796657263809 ms
+[INFO] [1796657264.640925228] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657264640 ms
+[INFO] [1796657264.641298796] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796657264641 ms
+[INFO] [1796657277.857788357] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.63s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5006 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 06/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657290.940358453] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657290919 ms
+[INFO] [1796657291.942455033] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657291941 ms
+[INFO] [1796657293.943643456] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657293942 ms
+[INFO] [1796657293.974895189] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657293974 ms
+[INFO] [1796657293.975251441] [e2_scenario_node]: [E2] Evento NOISE_SEED_5006 registrado em 1796657293974 ms
+[INFO] [1796657293.975532997] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657293975 ms
+[INFO] [1796657299.984340259] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657299983 ms
+[INFO] [1796657305.994572985] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657305994 ms
+[INFO] [1796657312.005677446] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657312005 ms
+[INFO] [1796657318.015988919] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657318015 ms
+[INFO] [1796657324.055916337] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657324055 ms
+[INFO] [1796657324.056322264] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796657324055 ms
+[INFO] [1796657336.087681533] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657336087 ms
+[INFO] [1796657336.088016074] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796657336087 ms
+[INFO] [1796657336.933847276] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657336933 ms
+[INFO] [1796657336.934152357] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796657336933 ms
+[INFO] [1796657350.149894225] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=60.85s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5007 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 07/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657363.095485246] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657363066 ms
+[INFO] [1796657364.096801535] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657364096 ms
+[INFO] [1796657366.097863750] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657366097 ms
+[INFO] [1796657366.130288097] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657366128 ms
+[INFO] [1796657366.131535835] [e2_scenario_node]: [E2] Evento NOISE_SEED_5007 registrado em 1796657366130 ms
+[INFO] [1796657366.131926113] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657366131 ms
+[INFO] [1796657372.145522950] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657372144 ms
+[INFO] [1796657378.156098714] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657378155 ms
+[INFO] [1796657384.168768066] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657384167 ms
+[INFO] [1796657390.178986259] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657390178 ms
+[INFO] [1796657396.220759512] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657396219 ms
+[INFO] [1796657396.221066674] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_2_DEF_1 registrado em 1796657396220 ms
+[INFO] [1796657408.238329618] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657408236 ms
+[INFO] [1796657408.238794964] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_2_DEF_1 registrado em 1796657408238 ms
+[INFO] [1796657409.085106233] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657409084 ms
+[INFO] [1796657409.085411795] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_1_DEF_2 registrado em 1796657409085 ms
+[INFO] [1796657422.316053264] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=59.40s, max_gap=0.02s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5008 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 08/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657435.715944839] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657435690 ms
+[INFO] [1796657436.717047381] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657436716 ms
+[INFO] [1796657438.719941141] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657438717 ms
+[INFO] [1796657438.751021430] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657438750 ms
+[INFO] [1796657438.751339991] [e2_scenario_node]: [E2] Evento NOISE_SEED_5008 registrado em 1796657438751 ms
+[INFO] [1796657438.751610579] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657438751 ms
+[INFO] [1796657444.760855675] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657444760 ms
+[INFO] [1796657450.770451539] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657450770 ms
+[INFO] [1796657456.783345592] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657456782 ms
+[INFO] [1796657462.795697172] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657462795 ms
+[INFO] [1796657468.837322822] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657468836 ms
+[INFO] [1796657468.837865925] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796657468837 ms
+[INFO] [1796657480.853618191] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657480853 ms
+[INFO] [1796657480.853917775] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796657480853 ms
+[INFO] [1796657481.684935845] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657481684 ms
+[INFO] [1796657481.685353899] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796657481684 ms
+[INFO] [1796657494.900941491] [e2_scenario_node]: [E2] Finalizado com total de 15 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.35s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5009 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 09/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657508.083038839] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657508059 ms
+[INFO] [1796657509.084047186] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657509083 ms
+[INFO] [1796657511.084988918] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657511084 ms
+[INFO] [1796657511.116224601] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657511115 ms
+[INFO] [1796657511.116593892] [e2_scenario_node]: [E2] Evento NOISE_SEED_5009 registrado em 1796657511116 ms
+[INFO] [1796657511.116919162] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657511116 ms
+[INFO] [1796657517.129160571] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657517128 ms
+[INFO] [1796657523.140171285] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657523139 ms
+[INFO] [1796657529.149766100] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657529149 ms
+[INFO] [1796657535.160927481] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657535160 ms
+[INFO] [1796657541.201832066] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657541201 ms
+[INFO] [1796657541.202135623] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796657541201 ms
+[INFO] [1796657553.217831710] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657553217 ms
+[INFO] [1796657553.218199234] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796657553217 ms
+[INFO] [1796657554.049141733] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657554048 ms
+[INFO] [1796657554.049460186] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796657554049 ms
+[INFO] [1796657567.280445629] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.64s, max_gap=0.34s).
+
+------------------------------------------------------------------
+ [E2] sigma=5mm | seed=5010 | Config dual_legacy (experiments/configs/e2_4_dual_legacy.yaml) — Execução 10/10 (tentativa 1/3)
+------------------------------------------------------------------
+[INFO] [1796657580.198045895] [e2_scenario_node]: [E2] Evento INIT_HALT registrado em 1796657580173 ms
+[INFO] [1796657581.200344963] [e2_scenario_node]: [E2] Evento INIT_STOP registrado em 1796657581199 ms
+[INFO] [1796657583.203713903] [e2_scenario_node]: [E2] Evento NORMAL_PLAY registrado em 1796657583200 ms
+[INFO] [1796657583.234937471] [e2_scenario_node]: [E2] Evento NOISE_SIGMA_5MM registrado em 1796657583234 ms
+[INFO] [1796657583.235349106] [e2_scenario_node]: [E2] Evento NOISE_SEED_5010 registrado em 1796657583235 ms
+[INFO] [1796657583.235769204] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_1 registrado em 1796657583235 ms
+[INFO] [1796657589.248736379] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_2 registrado em 1796657589248 ms
+[INFO] [1796657595.258099568] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_3 registrado em 1796657595257 ms
+[INFO] [1796657601.268545212] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_4 registrado em 1796657601268 ms
+[INFO] [1796657607.278157859] [e2_scenario_node]: [E2] Evento PHASE1_EPISODE_5 registrado em 1796657607277 ms
+[INFO] [1796657613.318853133] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE registrado em 1796657613318 ms
+[INFO] [1796657613.319218291] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_MODERATE_ATT_1_DEF_2 registrado em 1796657613318 ms
+[INFO] [1796657625.335177281] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE registrado em 1796657625334 ms
+[INFO] [1796657625.335562711] [e2_scenario_node]: [E2] Evento LEGIT_SWITCH_LARGE_ATT_1_DEF_2 registrado em 1796657625335 ms
+[INFO] [1796657626.166280805] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S registrado em 1796657626165 ms
+[INFO] [1796657626.166600392] [e2_scenario_node]: [E2] Evento LEGIT_REVERSAL_08S_ATT_2_DEF_1 registrado em 1796657626166 ms
+[INFO] [1796657639.382335372] [e2_scenario_node]: [E2] Finalizado com total de 14 pacotes grSim_Replacement enviados.
+[OK] Integridade de visão validada (cobertura=61.94s, max_gap=0.02s).
+
+=====================================================================================================================
+ RESUMO COMPARATIVO DO EXPERIMENTO E2 (Histerese Dupla: Custo vs. Tempo e Lock-In)
+=====================================================================================================================
+SIGMA    | CONFIG           | N  | SW_P1      | SW/MIN     | MOD_OK | MOD_LAT_MS     | MOD_T_BALL_MS    | LRG_LAT_MS     | REV_OK | REV_LAT_MS    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+5mm      | greedy           | 10 | 105.2±30.5 | 209.8±60.8 | YES    | 20.0±11.9 ms   | 979.9±200.0 ms   | 17.3±12.0 ms   | YES    | 15.2±8.5 ms   
+5mm      | cost_only        | 10 | 11.0±7.7   | 21.9±15.4  | YES    | 18.4±11.1 ms   | 850.8±62.9 ms    | 19.9±8.2 ms    | YES    | 13.9±5.1 ms   
+5mm      | time_only        | 10 | 44.2±4.3   | 88.1±8.5   | YES    | 181.6±323.4 ms | 1132.4±297.1 ms  | 19.7±8.8 ms    | YES    | 18.4±7.5 ms   
+5mm      | dual_calibrated  | 10 | 10.3±8.7   | 20.5±17.3  | YES    | 17.9±10.8 ms   | 887.5±68.6 ms    | 20.8±8.0 ms    | YES    | 16.0±6.2 ms   
+5mm      | dual_legacy      | 10 | 0.7±0.5    | 1.4±1.0    | NO     | LOCK-IN        | 1456.2±112.3 ms  | 31.7±5.5 ms    | NO     | TIMEOUT       
+--------------------------------------------------------------------------------------------------------------------------------------------------

@@ -191,7 +191,7 @@ def analyze_e2(base_dir: Path):
         ('dual_calibrated', 'dual_cal'),
         ('dual_legacy', 'dual_rigid'),
     ]
-    sigmas = [0, 10, 20]
+    sigmas = [0, 5, 10]
     out = {}
     mw_tests = []
 
