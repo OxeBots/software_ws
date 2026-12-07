@@ -23,9 +23,40 @@ def fmt_stat(st, dec=2, unit=''):
         return 'N/A'
     return (
         f"med={st['median']:.{dec}f}{unit} "
-        f"[Q1-Q3: {st['q1']:.{dec}f}-{st['q3']:.{dec}f}] "
+        f"[IQR={st['iqr']:.{dec}f}; Q1-Q3: {st['q1']:.{dec}f}-{st['q3']:.{dec}f}] "
         f"(mean={st['mean']:.{dec}f}±{st['sd']:.{dec}f}{unit})"
     )
+
+
+def cliffs_delta(a, b):
+    """Delta de Cliff exato em [-1, 1]: >0 indica policy_a > policy_b; <0 indica policy_a < policy_b."""
+    na, nb = len(a), len(b)
+    if na == 0 or nb == 0:
+        return float('nan')
+    gt = 0
+    lt = 0
+    for xa in a:
+        for xb in b:
+            if xa > xb:
+                gt += 1
+            elif xa < xb:
+                lt += 1
+    return (gt - lt) / float(na * nb)
+
+
+def holm_bonferroni(p_values):
+    """Correção step-down de Holm-Bonferroni para múltiplos testes."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    indexed = sorted(enumerate(p_values), key=lambda kv: kv[1])
+    adjusted = [0.0] * m
+    running_max = 0.0
+    for rank, (orig_idx, pval) in enumerate(indexed):
+        adj = min(1.0, float(pval) * (m - rank))
+        running_max = max(running_max, adj)
+        adjusted[orig_idx] = running_max
+    return adjusted
 
 
 def percentile(sorted_vals, pct):
@@ -182,13 +213,13 @@ def analyze_e2(base_dir: Path):
 
             sw_p1_list = []
             sw_rate_list = []
-            dist_p1_list = []
             mod_ok = 0
             mod_lat_list = []
             mod_t_ball_list = []
             lrg_lat_list = []
             rev_ok = 0
             rev_lat_list = []
+            seeds_by_run = {}
 
             for rf in run_files:
                 rf_path = Path(rf)
@@ -197,12 +228,18 @@ def analyze_e2(base_dir: Path):
                 mod_def_id = '2'
                 lrg_def_id = '2'
                 rev_def_id = None
+                run_seed = None
                 if ev_path.is_file():
                     with open(ev_path, newline='', encoding='utf-8') as ef:
                         for row in csv.DictReader(ef):
                             ename = row.get('event_name', '')
                             ev_map[ename] = int(row['timestamp_ms'])
-                            if ename.startswith('LEGIT_SWITCH_MODERATE_ATT_') and '_DEF_' in ename:
+                            if ename.startswith('NOISE_SEED_'):
+                                try:
+                                    run_seed = int(ename.split('NOISE_SEED_')[-1])
+                                except ValueError:
+                                    pass
+                            elif ename.startswith('LEGIT_SWITCH_MODERATE_ATT_') and '_DEF_' in ename:
                                 mod_def_id = ename.split('_DEF_')[-1]
                             elif ename.startswith('LEGIT_SWITCH_LARGE_ATT_') and '_DEF_' in ename:
                                 lrg_def_id = ename.split('_DEF_')[-1]
@@ -212,6 +249,7 @@ def analyze_e2(base_dir: Path):
                                 rev_def_id = ename.split('_DEF_')[-1]
                 if rev_def_id is None:
                     rev_def_id = '1' if lrg_def_id == '2' else '2'
+                seeds_by_run[rf_path.stem] = run_seed
 
                 rows = list(csv.DictReader(open(rf_path, newline='', encoding='utf-8')))
                 if not rows:
@@ -224,8 +262,6 @@ def analyze_e2(base_dir: Path):
 
                 p1_att_prev = None
                 sw_p1 = 0
-                prev_pos_p1 = {}
-                dist_p1_m = 0.0
                 mod_switch_lat = None
                 mod_t_ball = None
                 lrg_switch_lat = None
@@ -250,12 +286,6 @@ def analyze_e2(base_dir: Path):
                             if p1_att_prev is not None and rid != p1_att_prev:
                                 sw_p1 += 1
                             p1_att_prev = rid
-                        if rid in ('1', '2') and not (math.isnan(x_mm) or math.isnan(y_mm)):
-                            if rid in prev_pos_p1:
-                                step_m = math.hypot(x_mm - prev_pos_p1[rid][0], y_mm - prev_pos_p1[rid][1]) / 1000.0
-                                if step_m < 0.25:
-                                    dist_p1_m += step_m
-                            prev_pos_p1[rid] = (x_mm, y_mm)
 
                     if t_mod <= ts < t_lrg:
                         dist_mod = (
@@ -298,7 +328,6 @@ def analyze_e2(base_dir: Path):
                 dur_min = max(1e-3, (t_mod - t_p1) / 60000.0)
                 sw_p1_list.append(float(sw_p1))
                 sw_rate_list.append(float(sw_p1) / dur_min)
-                dist_p1_list.append(dist_p1_m)
                 if mod_switch_lat is not None:
                     mod_ok += 1
                     mod_lat_list.append(mod_switch_lat)
@@ -314,9 +343,9 @@ def analyze_e2(base_dir: Path):
             raw_mod_t_ball[alias] = mod_t_ball_list
             sigma_res[alias] = {
                 'n_runs': len(run_files),
+                'noise_seeds_by_run': seeds_by_run,
                 'sw_p1': stats_summary(sw_p1_list),
                 'sw_per_min': stats_summary(sw_rate_list),
-                'dist_p1_m': stats_summary(dist_p1_list),
                 'mod_ok': mod_ok,
                 'mod_lat_ms': stats_summary(mod_lat_list),
                 'mod_t_ball_ms': stats_summary(mod_t_ball_list),
@@ -325,7 +354,7 @@ def analyze_e2(base_dir: Path):
                 'rev_lat_ms': stats_summary(rev_lat_list),
             }
 
-        # Mann-Whitney U (dual_cal vs demais políticas, alpha = 0.05)
+        # Mann-Whitney U (dual_cal vs demais políticas, alpha = 0.05) + delta de Cliff
         if 'dual_cal' in raw_sw_rate:
             for other in ('greedy', 'cost_only', 'time_only', 'dual_rigid'):
                 if other not in raw_sw_rate:
@@ -338,6 +367,7 @@ def analyze_e2(base_dir: Path):
                     b = data_map.get(other, [])
                     if a and b:
                         res = mannwhitneyu(a, b, alternative='two-sided')
+                        delta = cliffs_delta(a, b)
                         mw_tests.append({
                             'sigma_mm': sigma,
                             'metric': metric_name,
@@ -347,37 +377,93 @@ def analyze_e2(base_dir: Path):
                             'n_b': len(b),
                             'u_stat': float(res.statistic),
                             'p_value': float(res.pvalue),
-                            'significant_005': bool(res.pvalue < 0.05),
+                            'p_ajustado': float(res.pvalue),  # preenchido via Holm abaixo
+                            'cliff_delta': float(delta),
+                            'significant_005_raw': bool(res.pvalue < 0.05),
+                            'significant_005_holm': False,    # preenchido via Holm abaixo
                         })
 
         if sigma_res:
             out[sigma_key] = sigma_res
 
-    return out, mw_tests
+    # Correção de Holm-Bonferroni sobre todos os testes Mann-Whitney U do E2 (24 testes completos)
+    if mw_tests:
+        p_adj_list = holm_bonferroni([row['p_value'] for row in mw_tests])
+        for row, p_adj in zip(mw_tests, p_adj_list):
+            row['p_ajustado'] = float(p_adj)
+            row['significant_005_holm'] = bool(p_adj < 0.05)
+
+    # Comparação explícita dual_cal vs cost_only em todos os sigma
+    dual_vs_cost = {}
+    for sigma in sigmas:
+        skey = f'sigma_{sigma}mm'
+        sdict = out.get(skey, {})
+        if 'dual_cal' in sdict and 'cost_only' in sdict:
+            mw_by_metric = {
+                row['metric']: {
+                    'u_stat': row['u_stat'],
+                    'p_value': row['p_value'],
+                    'p_ajustado': row['p_ajustado'],
+                    'cliff_delta': row['cliff_delta'],
+                    'significant_005_holm': row['significant_005_holm'],
+                }
+                for row in mw_tests
+                if row['sigma_mm'] == sigma and row['policy_b'] == 'cost_only'
+            }
+            dual_vs_cost[skey] = {
+                'dual_cal': {
+                    'sw_per_min': sdict['dual_cal']['sw_per_min'],
+                    'mod_t_ball_ms': sdict['dual_cal']['mod_t_ball_ms'],
+                    'rev_ok': sdict['dual_cal']['rev_ok'],
+                    'rev_lat_ms': sdict['dual_cal']['rev_lat_ms'],
+                },
+                'cost_only': {
+                    'sw_per_min': sdict['cost_only']['sw_per_min'],
+                    'mod_t_ball_ms': sdict['cost_only']['mod_t_ball_ms'],
+                    'rev_ok': sdict['cost_only']['rev_ok'],
+                    'rev_lat_ms': sdict['cost_only']['rev_lat_ms'],
+                },
+                'mann_whitney': mw_by_metric,
+            }
+
+    return out, mw_tests, dual_vs_cost
 
 
 def analyze_e3(base_dir: Path):
+    modes = ['static', 'dyn-nb', 'dynamic']
     variants = ['R', 'NR']
-    configs = ['static', 'dyn_nb', 'dynamic']
     out = {}
     timelines_rows = []
 
-    for variant in variants:
-        v_dir = base_dir / variant
-        if not v_dir.is_dir():
-            continue
-        v_res = {}
-        for cfg in configs:
-            run_files = sorted(glob.glob(str(v_dir / cfg / 'run_[0-9][0-9].csv')))
+    for mode in modes:
+        mode_res = {}
+        for variant in variants:
+            # Layout padrão: experiments/results/e3/<modo>/<R|NR>/run_XX.csv
+            # Fallback para layouts legados (<R|NR>/<modo> ou dyn_nb)
+            candidate_dirs = [
+                base_dir / mode / variant,
+                base_dir / mode.replace('-', '_') / variant,
+                base_dir / variant / mode,
+                base_dir / variant / mode.replace('-', '_'),
+            ]
+            run_files = []
+            for cdir in candidate_dirs:
+                found = sorted(glob.glob(str(cdir / 'run_[0-9][0-9].csv')))
+                if found:
+                    run_files = found
+                    break
             if not run_files:
                 continue
 
             realloc_32 = []
+            realloc_32_censored = 0
             att_cov_p2 = []
             t_ball_p2 = []
+            t_ball_p2_censored = 0
             realloc_21_ok = 0
             ghost_cmds = []
             tick_p99s = []
+            delta_js = []
             final_roles = []
 
             for rf in run_files:
@@ -389,6 +475,7 @@ def analyze_e3(base_dir: Path):
                 removed_p3 = '2'
                 last_survivor = '0'
                 p2_bx_mm, p2_by_mm = 400.0, 0.0
+                run_delta_j = None
                 if ev_path.is_file():
                     with open(ev_path, newline='', encoding='utf-8') as ef:
                         for row in csv.DictReader(ef):
@@ -404,6 +491,16 @@ def analyze_e3(base_dir: Path):
                                 parts = ename.split('FAIL_3_TO_2_BALL_')[-1].split('_')
                                 if len(parts) == 2:
                                     p2_bx_mm, p2_by_mm = float(parts[0]), float(parts[1])
+                            elif ename.startswith('NR_DELTA_J_') and not ename.startswith('NR_DELTA_J_ABORT_'):
+                                try:
+                                    run_delta_j = float(ename.split('NR_DELTA_J_')[-1])
+                                except ValueError:
+                                    pass
+                            elif ename.startswith('R_DELTA_J_'):
+                                try:
+                                    run_delta_j = float(ename.split('R_DELTA_J_')[-1])
+                                except ValueError:
+                                    pass
 
                 rows = list(csv.DictReader(open(rf_path, newline='', encoding='utf-8')))
                 if not rows:
@@ -428,23 +525,32 @@ def analyze_e3(base_dir: Path):
                     ts = int(row['timestamp_ms'])
                     rid = row['robot_id']
                     role = row['role']
-                    t_us = int(row['tick_duration_us'])
-                    if t_us > 0:
-                        ticks_us.append(t_us)
+                    try:
+                        t_us = int(row['tick_duration_us'])
+                        if t_us > 0:
+                            ticks_us.append(t_us)
+                    except (ValueError, KeyError):
+                        pass
                     try:
                         x_mm, y_mm = float(row['x']), float(row['y'])
                     except ValueError:
                         x_mm = y_mm = float('nan')
-                    v_cmd = float(row['v_cmd'])
-                    g_flag = int(row['ghost_cmd'])
+                    try:
+                        v_cmd = float(row['v_cmd'])
+                    except ValueError:
+                        v_cmd = 0.0
+                    try:
+                        g_flag = int(row['ghost_cmd'])
+                    except ValueError:
+                        g_flag = 0
                     is_vis = not (math.isnan(x_mm) or math.isnan(y_mm))
 
                     # Linha do tempo de papéis (apenas transições para manter compacto)
                     if is_vis and last_role_by_robot.get(rid) != role:
                         last_role_by_robot[rid] = role
                         timelines_rows.append({
+                            'mode': mode,
                             'variant': variant,
-                            'config': cfg,
                             'run': rf_path.stem,
                             'rel_ms': ts - t0,
                             'robot_id': rid,
@@ -475,11 +581,23 @@ def analyze_e3(base_dir: Path):
                     if rid == removed_p3 and ts > t_f21 + 600 and (v_cmd > 0.01 or g_flag == 1):
                         ghost_total += 1
 
+                # Dado censurado: quando o sobrevivente nunca trocou para attacker na janela 3->2,
+                # contabiliza em realloc_32_censored (NÃO entra como 0 ms na estatística).
                 if realloc_lat is not None:
                     realloc_32.append(realloc_lat)
+                else:
+                    realloc_32_censored += 1
+
                 att_cov_p2.append((100.0 * len(p2_att_ts) / len(p2_ts)) if p2_ts else 0.0)
+
                 if t_ball is not None:
                     t_ball_p2.append(t_ball)
+                else:
+                    t_ball_p2_censored += 1
+
+                if run_delta_j is not None:
+                    delta_js.append(run_delta_j)
+
                 dom_role = max(p3_role_counts.items(), key=lambda kv: kv[1])[0] if p3_role_counts else 'NONE'
                 final_roles.append(dom_role)
                 if dom_role == 'attacker' and p3_left_area:
@@ -487,19 +605,27 @@ def analyze_e3(base_dir: Path):
                 ghost_cmds.append(float(ghost_total))
                 tick_p99s.append(percentile(sorted(ticks_us), 99.0))
 
-            v_res[cfg] = {
-                'n_runs': len(run_files),
+            n_runs = len(run_files)
+            n_switched = len(realloc_32)
+            mode_res[variant] = {
+                'n_runs': n_runs,
+                'realloc_3_2_switched': n_switched,
+                'realloc_3_2_censored': realloc_32_censored,
+                'realloc_3_2_switched_pct': 100.0 * n_switched / n_runs,
                 'realloc_3_2_ms': stats_summary(realloc_32),
                 'att_cov_p2_pct': stats_summary(att_cov_p2),
+                't_ball_p2_reached': len(t_ball_p2),
+                't_ball_p2_censored': t_ball_p2_censored,
                 't_ball_p2_ms': stats_summary(t_ball_p2),
                 'realloc_2_1_ok': realloc_21_ok,
-                'realloc_2_1_pct': 100.0 * realloc_21_ok / len(run_files),
+                'realloc_2_1_pct': 100.0 * realloc_21_ok / n_runs,
                 'final_role': final_roles[-1] if final_roles else 'NONE',
                 'ghost_cmd': stats_summary(ghost_cmds),
                 'tick_p99_us': stats_summary(tick_p99s),
+                'delta_j_3_2': stats_summary(delta_js),
             }
-        if v_res:
-            out[variant] = v_res
+        if mode_res:
+            out[mode] = mode_res
 
     return out, timelines_rows
 
@@ -510,7 +636,7 @@ def main():
 
     e1a = audit_e1a(Path('experiments/results/e1'))
     e1b = analyze_e1b(Path('experiments/results/e1b'))
-    e2, e2_mw = analyze_e2(Path('experiments/results/e2'))
+    e2, e2_mw, e2_dual_vs_cost = analyze_e2(Path('experiments/results/e2'))
     e3, e3_timelines = analyze_e3(Path('experiments/results/e3'))
     e2_domain = audit_e2_domain_rules(Path('experiments/results/e2'))
 
@@ -532,6 +658,7 @@ def main():
         'e1b': e1b,
         'e2': e2,
         'e2_mann_whitney': e2_mw,
+        'e2_dual_cal_vs_cost_only': e2_dual_vs_cost,
         'e3': e3,
     }
     with open(summary_dir / 'summary_all.json', 'w', encoding='utf-8') as f:
@@ -580,32 +707,84 @@ def main():
     for skey, sdict in e2.items():
         print(f'  {skey}:')
         for pol, d in sdict.items():
+            seeds = [v for v in d.get('noise_seeds_by_run', {}).values() if v is not None]
+            seed_info = f'seeds={min(seeds)}..{max(seeds)} ({len(set(seeds))} únicas)' if seeds else 'seeds=default(42)'
             print(
-                f"    {pol:<10} (N={d['n_runs']}): SW/MIN={fmt_stat(d['sw_per_min'], 2)} | "
+                f"    {pol:<10} (N={d['n_runs']}, {seed_info}): SW/MIN={fmt_stat(d['sw_per_min'], 2)} | "
                 f"MOD_OK={d['mod_ok']}/{d['n_runs']} | MOD_T_BALL={fmt_stat(d['mod_t_ball_ms'], 1, 'ms')}"
             )
+    if e2_dual_vs_cost:
+        print('\n  Comparação explícita dual_cal vs cost_only (todos os sigma):')
+        for skey, cmp_d in e2_dual_vs_cost.items():
+            mw_sw = cmp_d['mann_whitney'].get('sw_per_min', {})
+            mw_tb = cmp_d['mann_whitney'].get('mod_t_ball_ms', {})
+            print(
+                f"    {skey}: SW/MIN dual_cal={fmt_stat(cmp_d['dual_cal']['sw_per_min'], 2)} vs "
+                f"cost_only={fmt_stat(cmp_d['cost_only']['sw_per_min'], 2)} "
+                f"(p={mw_sw.get('p_value', float('nan')):.4g}, p_holm={mw_sw.get('p_ajustado', float('nan')):.4g}, "
+                f"delta={mw_sw.get('cliff_delta', float('nan')):+.3f})"
+            )
+            print(
+                f"    {skey}: T_BALL dual_cal={fmt_stat(cmp_d['dual_cal']['mod_t_ball_ms'], 1, 'ms')} vs "
+                f"cost_only={fmt_stat(cmp_d['cost_only']['mod_t_ball_ms'], 1, 'ms')} "
+                f"(p={mw_tb.get('p_value', float('nan')):.4g}, p_holm={mw_tb.get('p_ajustado', float('nan')):.4g}, "
+                f"delta={mw_tb.get('cliff_delta', float('nan')):+.3f})"
+            )
     if e2_mw:
-        print('\n  Mann-Whitney U (dual_cal vs. demais, alpha=0.05):')
+        print(f'\n  Mann-Whitney U com correção de Holm ({len(e2_mw)} testes, alpha=0.05) + Delta de Cliff:')
         for row in e2_mw:
-            sig = 'SIG' if row['significant_005'] else 'ns'
+            sig = 'SIG-Holm' if row['significant_005_holm'] else ('sig-raw' if row['significant_005_raw'] else 'ns')
             print(
                 f"    sigma={row['sigma_mm']:>2}mm | {row['metric']:<13} | "
-                f"dual_cal vs {row['policy_b']:<10} | U={row['u_stat']:6.1f} | p={row['p_value']:.4g} ({sig})"
+                f"dual_cal vs {row['policy_b']:<10} | U={row['u_stat']:6.1f} | "
+                f"p={row['p_value']:.4g} | p_holm={row['p_ajustado']:.4g} | "
+                f"cliff_d={row['cliff_delta']:+.3f} ({sig})"
             )
 
-    print('\n[4] E3 — TOLERÂNCIA A FALHAS (3 -> 2 -> 1) — VARIANTES R e NR')
+    print('\n[4] E3 — TOLERÂNCIA A FALHAS (3 -> 2 -> 1) — MODOS static / dyn-nb / dynamic × VARIANTES R / NR')
     if not e3:
         print('  (sem dados coletados ainda)')
-    for var, vdict in e3.items():
-        print(f'  Variante {var}:')
-        for cfg, d in vdict.items():
-            print(
-                f"    {cfg:<8} (N={d['n_runs']}): REALLOC_3_2={fmt_stat(d['realloc_3_2_ms'], 1, 'ms')} | "
-                f"COV={fmt_stat(d['att_cov_p2_pct'], 1, '%')} | "
-                f"T_BALL={fmt_stat(d['t_ball_p2_ms'], 1, 'ms')} | "
-                f"2->1={d['realloc_2_1_ok']}/{d['n_runs']} | "
-                f"GHOST={fmt_stat(d['ghost_cmd'], 1)} | P99={fmt_stat(d['tick_p99_us'], 1, 'us')}"
-            )
+    else:
+        hdr = (
+            f"  {'MODO':<8} | {'VAR':<3} | {'N':<2} | {'SW_3_2':<7} | {'CENS':<4} | "
+            f"{'REALLOC_3_2_MS (med/mean)':<28} | {'ATT_COV_P2(%)':<18} | "
+            f"{'T_BALL_P2_MS':<18} | {'2->1':<5} | {'GHOST':<10} | {'TICK_P99_US':<14}"
+        )
+        print(hdr)
+        print('  ' + '-' * (len(hdr) - 2))
+        for mode, mdict in e3.items():
+            for var, d in mdict.items():
+                r_st = d['realloc_3_2_ms']
+                r_str = (
+                    f"{r_st['median']:.1f} / {r_st['mean']:.1f}±{r_st['sd']:.1f}"
+                    if r_st is not None else 'CENSORED'
+                )
+                c_st = d['att_cov_p2_pct']
+                c_str = f"{c_st['median']:.1f} ({c_st['mean']:.1f}±{c_st['sd']:.1f})" if c_st else 'N/A'
+                tb_st = d['t_ball_p2_ms']
+                tb_str = (
+                    f"{tb_st['median']:.1f} ({d['t_ball_p2_reached']}/{d['n_runs']})"
+                    if tb_st is not None else f"CENS({d['t_ball_p2_censored']}/{d['n_runs']})"
+                )
+                g_st = d['ghost_cmd']
+                g_str = f"{g_st['median']:.1f}/{g_st['mean']:.1f}" if g_st else '0.0'
+                p_st = d['tick_p99_us']
+                p_str = f"{p_st['median']:.0f} ({p_st['iqr']:.0f})" if p_st else 'N/A'
+                print(
+                    f"  {mode:<8} | {var:<3} | {d['n_runs']:<2} | "
+                    f"{d['realloc_3_2_switched']}/{d['n_runs']:<5} | {d['realloc_3_2_censored']:<4} | "
+                    f"{r_str:<28} | {c_str:<18} | {tb_str:<18} | "
+                    f"{d['realloc_2_1_ok']}/{d['n_runs']:<3} | {g_str:<10} | {p_str:<14}"
+                )
+            for var, d in mdict.items():
+                print(
+                    f"    [{mode}/{var}] REALLOC_3_2={fmt_stat(d['realloc_3_2_ms'], 1, 'ms')} "
+                    f"(switched={d['realloc_3_2_switched']}/{d['n_runs']}, censored={d['realloc_3_2_censored']}) | "
+                    f"COV={fmt_stat(d['att_cov_p2_pct'], 1, '%')} | "
+                    f"T_BALL={fmt_stat(d['t_ball_p2_ms'], 1, 'ms')} | "
+                    f"2->1={d['realloc_2_1_ok']}/{d['n_runs']} | "
+                    f"GHOST={fmt_stat(d['ghost_cmd'], 1)} | P99={fmt_stat(d['tick_p99_us'], 1, 'us')}"
+                )
 
     print(f'\nArquivos salvos em: {summary_dir}')
 

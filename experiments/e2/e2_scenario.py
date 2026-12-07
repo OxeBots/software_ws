@@ -264,10 +264,11 @@ def teleport_sim(sock, target_ips, bx_m, by_m, blue_robots=None, yellow_robots=N
 class E2ScenarioNode(Node):
     """Injeta o árbitro, observa /game_data e /role_assignment e grava os eventos do E2."""
 
-    def __init__(self, events_output: Path, sigma_mm: float = 0.0):
+    def __init__(self, events_output: Path, sigma_mm: float = 0.0, noise_seed: int = 42):
         super().__init__('e2_scenario_node')
         self.events_output = events_output
         self.sigma_mm = float(sigma_mm)
+        self.noise_seed = int(noise_seed)
         self.events_output.parent.mkdir(parents=True, exist_ok=True)
         self.events_file = open(self.events_output, 'w', newline='', encoding='utf-8')
         self.events_writer = csv.writer(self.events_file)
@@ -634,6 +635,7 @@ def run_sequence(node: E2ScenarioNode):
     # Fase 1: 5 episódios livres de 6 s = 30 s (com ruído gaussiano N(0, sigma^2) na percepção)
     node.set_perception_noise(node.sigma_mm)
     node.record_event(f'NOISE_SIGMA_{int(round(node.sigma_mm))}MM')
+    node.record_event(f'NOISE_SEED_{node.noise_seed}')
     for idx in range(1, 6):
         run_phase1_episode(node, sock, ips, idx, PARKED_YELLOW)
 
@@ -659,13 +661,19 @@ def parse_args(argv=None):
                         help='Caminho do arquivo CSV de eventos (timestamp_ms,event_name)')
     parser.add_argument('--sigma-mm', type=float, default=0.0,
                         help='Desvio padrão do ruído gaussiano de percepção na Fase 1 (mm)')
+    parser.add_argument('--noise-seed', type=int, default=42,
+                        help='Semente do RNG de ruído de percepção (registrada como evento NOISE_SEED_<n>)')
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     args = parse_args(argv)
     rclpy.init(args=argv)
-    node = E2ScenarioNode(events_output=args.events_output, sigma_mm=args.sigma_mm)
+    node = E2ScenarioNode(
+        events_output=args.events_output,
+        sigma_mm=args.sigma_mm,
+        noise_seed=args.noise_seed,
+    )
     stop_event = threading.Event()
 
     def spin_worker():

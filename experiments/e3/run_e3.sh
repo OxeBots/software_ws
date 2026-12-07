@@ -3,16 +3,27 @@
 # Runner em Lote do Experimento E3 (Tolerância a Falhas: 3 -> 2 -> 1 Robôs)
 #
 # Uso:
-#   ./experiments/e3/run_e3.sh [N]
+#   ./experiments/e3/run_e3.sh [N] [--modes "static dyn-nb dynamic"] [--variants "R NR"] [--dry-run]
 #
 # Argumentos:
-#   N   Número de repetições por configuração (padrão: 1)
+#   N           Número de repetições por configuração (padrão: 1)
+#   --modes     Modos de alocação (padrão: "static dyn-nb dynamic")
+#   --variants  Variantes do estágio 3->2 (padrão: "R NR")
+#   --dry-run   Valida caminhos, YAMLs, argumentos e e3_scenario.py sem grSim/ROS
 # ==============================================================================
 
 set -eo pipefail
 
+DRY_RUN=0
+for arg in "$@"; do
+    if [ "$arg" = "--dry-run" ]; then
+        DRY_RUN=1
+        break
+    fi
+done
+
 # Redireciona automaticamente para o DevContainer caso executado no host
-if [ ! -f /.dockerenv ] && command -v docker >/dev/null 2>&1; then
+if [ "${DRY_RUN}" -eq 0 ] && [ ! -f /.dockerenv ] && command -v docker >/dev/null 2>&1; then
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     WS_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
     CONTAINER_NAME=$(docker ps --filter "label=devcontainer.local_folder=$WS_ROOT" --format "{{.Names}}" | head -n 1)
@@ -21,23 +32,35 @@ if [ ! -f /.dockerenv ] && command -v docker >/dev/null 2>&1; then
     fi
     if [ -n "$CONTAINER_NAME" ]; then
         echo "[E3] Redirecionando execução para o DevContainer ($CONTAINER_NAME)..."
-        exec docker exec "$CONTAINER_NAME" bash -c "cd /software_ws && /software_ws/experiments/e3/run_e3.sh $*"
+        printf -v QUOTED_ARGS '%q ' "$@"
+        exec docker exec "$CONTAINER_NAME" bash -c "cd /software_ws && /software_ws/experiments/e3/run_e3.sh ${QUOTED_ARGS}"
     fi
 fi
 
 REPS=1
+MODES="static dyn-nb dynamic"
 VARIANTS="R NR"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --modes)
+            MODES="$2"
+            shift 2
+            ;;
         --variants)
             VARIANTS="$2"
             shift 2
             ;;
+        --dry-run)
+            DRY_RUN=1
+            shift
+            ;;
         -h|--help)
-            echo "Uso: $0 [N_REPETICOES] [--variants \"R NR\"]"
+            echo "Uso: $0 [N_REPETICOES] [--modes \"static dyn-nb dynamic\"] [--variants \"R NR\"] [--dry-run]"
             echo "  N_REPETICOES  Número de rodadas por configuração (default: 1)"
+            echo "  --modes       Modos a executar (default: \"static dyn-nb dynamic\")"
             echo "  --variants    Variantes 3->2 a executar (default: \"R NR\")"
+            echo "  --dry-run     Valida configs, caminhos e comandos sem grSim/ROS"
             exit 0
             ;;
         *)
@@ -56,17 +79,19 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WS_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "${WS_DIR}"
 
-if [ -f "/opt/ros/jazzy/setup.bash" ]; then
-    source /opt/ros/jazzy/setup.bash
-elif [ -f "/opt/ros/humble/setup.bash" ]; then
-    source /opt/ros/humble/setup.bash
-fi
+if [ "${DRY_RUN}" -eq 0 ]; then
+    if [ -f "/opt/ros/jazzy/setup.bash" ]; then
+        source /opt/ros/jazzy/setup.bash
+    elif [ -f "/opt/ros/humble/setup.bash" ]; then
+        source /opt/ros/humble/setup.bash
+    fi
 
-if [ -f "${WS_DIR}/install/setup.bash" ]; then
-    source "${WS_DIR}/install/setup.bash"
-else
-    echo "[ERRO] install/setup.bash não encontrado. Execute ./build.sh primeiro." >&2
-    exit 1
+    if [ -f "${WS_DIR}/install/setup.bash" ]; then
+        source "${WS_DIR}/install/setup.bash"
+    else
+        echo "[ERRO] install/setup.bash não encontrado. Execute ./build.sh primeiro." >&2
+        exit 1
+    fi
 fi
 
 LAUNCH_PID=""
@@ -162,116 +187,185 @@ sys.exit(1)
 PYEOF
 }
 
-trap cleanup_round EXIT INT TERM
+if [ "${DRY_RUN}" -eq 0 ]; then
+    trap cleanup_round EXIT INT TERM
+fi
 
 echo "=================================================================="
 echo " Experimento E3 — Tolerância a Falhas (Degradação 3 -> 2 -> 1 Robôs)"
 echo "  - Repetições (N): ${REPS}"
+echo "  - Modos:          ${MODES}"
+echo "  - Variantes 3->2: ${VARIANTS}"
+if [ "${DRY_RUN}" -eq 1 ]; then
+    echo "  - Modo:           DRY-RUN"
+fi
 echo "=================================================================="
 
-if ! check_grsim_alive; then
-    echo "[ERRO] grSim parou de enviar visão — reinicie o grSim" >&2
-    exit 2
-fi
-echo "[OK] Fluxo multicast do SSL-Vision/grSim confirmado (224.5.23.2:10020)."
-
-CONFIG_KEYS=("static" "dyn_nb" "dynamic")
 declare -A CONFIG_YAMLS=(
     ["static"]="experiments/configs/e3_static.yaml"
-    ["dyn_nb"]="experiments/configs/e3_dyn_nb.yaml"
+    ["dyn-nb"]="experiments/configs/e3_dyn_nb.yaml"
     ["dynamic"]="experiments/configs/e3_dynamic.yaml"
 )
+declare -A EXTRA_LAUNCH_ARGS=(
+    ["static"]=""
+    ["dyn-nb"]="bypass_hysteresis_on_loss:=false"
+    ["dynamic"]="bypass_hysteresis_on_loss:=true"
+)
+
+read -r -a CONFIG_KEYS <<< "${MODES}"
+for cfg in "${CONFIG_KEYS[@]}"; do
+    if [ -z "${CONFIG_YAMLS[$cfg]+x}" ]; then
+        echo "[ERRO] Modo desconhecido: '${cfg}'. Válidos: static dyn-nb dynamic" >&2
+        exit 1
+    fi
+    if [ ! -f "${WS_DIR}/${CONFIG_YAMLS[$cfg]}" ]; then
+        echo "[ERRO] YAML não encontrado: ${WS_DIR}/${CONFIG_YAMLS[$cfg]}" >&2
+        exit 1
+    fi
+done
+
+for variant in ${VARIANTS}; do
+    if [ "${variant}" != "R" ] && [ "${variant}" != "NR" ]; then
+        echo "[ERRO] Variante desconhecida: '${variant}'. Válidas: R NR" >&2
+        exit 1
+    fi
+done
+
+if [ "${DRY_RUN}" -eq 0 ]; then
+    if ! check_grsim_alive; then
+        echo "[ERRO] grSim parou de enviar visão — reinicie o grSim" >&2
+        exit 2
+    fi
+    echo "[OK] Fluxo multicast do SSL-Vision/grSim confirmado (224.5.23.2:10020)."
+fi
 
 MAX_EXTRA_RETRIES=2
 
-for variant in ${VARIANTS}; do
 for cfg in "${CONFIG_KEYS[@]}"; do
     yaml_path="${CONFIG_YAMLS[$cfg]}"
-    out_dir="${WS_DIR}/experiments/results/e3/${variant}/${cfg}"
-    mkdir -p "${out_dir}"
+    extra_launch="${EXTRA_LAUNCH_ARGS[$cfg]}"
+    for variant in ${VARIANTS}; do
+        out_dir="${WS_DIR}/experiments/results/e3/${cfg}/${variant}"
+        if [ "${DRY_RUN}" -eq 0 ]; then
+            mkdir -p "${out_dir}"
+        fi
 
-    for ((run_idx=1; run_idx<=REPS; run_idx++)); do
-        run_tag=$(printf "%02d" "${run_idx}")
-        csv_out="${out_dir}/run_${run_tag}.csv"
-        events_out="${out_dir}/run_${run_tag}_events.csv"
-
-        attempt=0
-        while true; do
-            attempt=$((attempt + 1))
-
-            if ! check_grsim_alive; then
-                echo "[ERRO] grSim parou de enviar visão — reinicie o grSim" >&2
-                exit 2
-            fi
-
+        if [ "${DRY_RUN}" -eq 1 ]; then
             echo ""
-            echo "------------------------------------------------------------------"
-            echo " [E3] Variante ${variant} | Config ${cfg} (${yaml_path}) — Execução ${run_tag}/${REPS} (tentativa ${attempt}/$((MAX_EXTRA_RETRIES + 1)))"
-            echo "------------------------------------------------------------------"
+            echo "[DRY-RUN] Modo=${cfg} | Variante=${variant} | YAML=${yaml_path}"
+            echo "  saída:    ${out_dir}/run_01.csv .. run_$(printf '%02d' "${REPS}").csv"
+            echo "  launch:   ros2 launch oxebots_bringup ssl-new.launch.py team_color:=blue use_rviz:=False require_gc:=True config_file:=${WS_DIR}/${yaml_path} ${extra_launch}"
+            echo "  logger:   python3 ${WS_DIR}/experiments/benchmark_logger.py --output ${out_dir}/run_01.csv --duration 66"
+            echo "  scenario: python3 ${WS_DIR}/experiments/e3/e3_scenario.py --events-output ${out_dir}/run_01_events.csv --variant ${variant}"
+            python3 "${WS_DIR}/experiments/e3/e3_scenario.py" --events-output "/tmp/e3_dry_${cfg}_${variant}_events.csv" --variant "${variant}" --dry-run
+            continue
+        fi
 
-            cleanup_round
+        for ((run_idx=1; run_idx<=REPS; run_idx++)); do
+            run_tag=$(printf "%02d" "${run_idx}")
+            csv_out="${out_dir}/run_${run_tag}.csv"
+            events_out="${out_dir}/run_${run_tag}_events.csv"
 
-            # 1. Sobe a stack ROS 2 headless (time azul)
-            ROS_DOMAIN_ID=0 ros2 launch oxebots_bringup ssl-new.launch.py \
-                team_color:=blue use_rviz:=False require_gc:=True \
-                config_file:="${WS_DIR}/${yaml_path}" > "/tmp/e3_launch_${variant}_${cfg}_${run_tag}.log" 2>&1 &
-            LAUNCH_PID=$!
+            attempt=0
+            while true; do
+                attempt=$((attempt + 1))
 
-            sleep 4
-
-            # 2. Inicia o logger CSV (66 s para cobrir o roteiro de ~63 s)
-            ROS_DOMAIN_ID=0 python3 "${WS_DIR}/experiments/benchmark_logger.py" \
-                --output "${csv_out}" \
-                --duration 66 &
-            LOGGER_PID=$!
-
-            # 3. Executa o cenário determinístico (~63 s)
-            ROS_DOMAIN_ID=0 python3 "${WS_DIR}/experiments/e3/e3_scenario.py" \
-                --events-output "${events_out}" \
-                --variant "${variant}"
-            SCENARIO_PID=""
-
-            wait "${LOGGER_PID}" 2>/dev/null || true
-            LOGGER_PID=""
-
-            cleanup_round
-            sleep 1
-
-            # 4. Guarda de integridade contra queda de visão ((t_max - t_min) >= 55 s e max_gap < 1.5 s)
-            if diag_msg=$(validate_csv_coverage "${csv_out}"); then
-                echo "[OK] Integridade de visão validada (${diag_msg})."
-                break
-            else
                 if ! check_grsim_alive; then
                     echo "[ERRO] grSim parou de enviar visão — reinicie o grSim" >&2
                     exit 2
                 fi
-                if [ "${attempt}" -le "${MAX_EXTRA_RETRIES}" ]; then
-                    echo "[WARN] Queda de visão detectada (${diag_msg}) — repetindo execução (${attempt}/${MAX_EXTRA_RETRIES})..."
-                else
-                    echo "[WARN] Queda de visão detectada (${diag_msg}) — limite de tentativas atingido; mantendo último CSV."
-                    break
+
+                echo ""
+                echo "------------------------------------------------------------------"
+                echo " [E3] Modo ${cfg} | Variante ${variant} (${yaml_path}) — Execução ${run_tag}/${REPS} (tentativa ${attempt}/$((MAX_EXTRA_RETRIES + 1)))"
+                echo "------------------------------------------------------------------"
+
+                cleanup_round
+
+                # 1. Sobe a stack ROS 2 headless (time azul)
+                # shellcheck disable=SC2086
+                ROS_DOMAIN_ID=0 ros2 launch oxebots_bringup ssl-new.launch.py \
+                    team_color:=blue use_rviz:=False require_gc:=True \
+                    config_file:="${WS_DIR}/${yaml_path}" \
+                    ${extra_launch} > "/tmp/e3_launch_${cfg}_${variant}_${run_tag}.log" 2>&1 &
+                LAUNCH_PID=$!
+
+                sleep 4
+
+                # 2. Inicia o logger CSV (66 s para cobrir o roteiro de ~63 s)
+                ROS_DOMAIN_ID=0 python3 "${WS_DIR}/experiments/benchmark_logger.py" \
+                    --output "${csv_out}" \
+                    --duration 66 &
+                LOGGER_PID=$!
+
+                # 3. Executa o cenário determinístico (~63 s)
+                scenario_ok=1
+                if ! ROS_DOMAIN_ID=0 python3 "${WS_DIR}/experiments/e3/e3_scenario.py" \
+                    --events-output "${events_out}" \
+                    --variant "${variant}"; then
+                    scenario_ok=0
                 fi
-            fi
+                SCENARIO_PID=""
+
+                wait "${LOGGER_PID}" 2>/dev/null || true
+                LOGGER_PID=""
+
+                cleanup_round
+                sleep 1
+
+                if [ "${scenario_ok}" -eq 0 ]; then
+                    if [ "${attempt}" -le "${MAX_EXTRA_RETRIES}" ]; then
+                        echo "[WARN] e3_scenario.py abortou (ex.: pré-condição NR ΔJ >= 0.6) — repetindo (${attempt}/${MAX_EXTRA_RETRIES})..."
+                        continue
+                    else
+                        echo "[ERRO] e3_scenario.py falhou após $((MAX_EXTRA_RETRIES + 1)) tentativas." >&2
+                        exit 1
+                    fi
+                fi
+
+                # 4. Guarda de integridade contra queda de visão ((t_max - t_min) >= 55 s e max_gap < 1.5 s)
+                if diag_msg=$(validate_csv_coverage "${csv_out}"); then
+                    echo "[OK] Integridade de visão validada (${diag_msg})."
+                    break
+                else
+                    if ! check_grsim_alive; then
+                        echo "[ERRO] grSim parou de enviar visão — reinicie o grSim" >&2
+                        exit 2
+                    fi
+                    if [ "${attempt}" -le "${MAX_EXTRA_RETRIES}" ]; then
+                        echo "[WARN] Queda de visão detectada (${diag_msg}) — repetindo execução (${attempt}/${MAX_EXTRA_RETRIES})..."
+                    else
+                        echo "[WARN] Queda de visão detectada (${diag_msg}) — limite de tentativas atingido; mantendo último CSV."
+                        break
+                    fi
+                fi
+            done
         done
     done
 done
-done
+
+if [ "${DRY_RUN}" -eq 1 ]; then
+    echo ""
+    echo "[DRY-RUN] Todos os modos (${MODES}) e variantes (${VARIANTS}) validados com sucesso."
+    exit 0
+fi
 
 echo ""
-echo "=============================================================================================================="
+echo "============================================================================================================================"
 echo " RESUMO COMPARATIVO DO EXPERIMENTO E3 (Tolerância a Falhas: Degradação 3 -> 2 -> 1 Robôs)"
-echo "=============================================================================================================="
+echo "============================================================================================================================"
 
-python3 - << 'EOF'
+python3 - "${MODES}" "${VARIANTS}" << 'EOF'
 import csv
 import glob
 import math
 from pathlib import Path
 import statistics
+import sys
 
 base_dir = Path("experiments/results/e3")
-configs = ["static", "dynamic"]
+modes = sys.argv[1].split()
+variants = sys.argv[2].split()
 
 def fmt_stat(vals, decimals=1, suffix="", empty="N/A"):
     if not vals:
@@ -283,9 +377,9 @@ def fmt_stat(vals, decimals=1, suffix="", empty="N/A"):
     return f"{m:.{decimals}f}{suffix}"
 
 header = (
-    f"{'CONFIG':<10} | {'N':<2} | {'REALLOC_3_2_MS':<15} | {'ATT_COV_P2(%)':<14} | "
-    f"{'T_BALL_P2_MS':<15} | {'REALLOC_2_1_OK':<14} | {'FINAL_ROLE':<10} | "
-    f"{'GHOST_CMD':<10} | {'TICK_P99_US':<14}"
+    f"{'MODE':<8} | {'VAR':<3} | {'N':<2} | {'SW_3_2':<7} | {'REALLOC_3_2_MS':<15} | "
+    f"{'ATT_COV_P2(%)':<14} | {'T_BALL_P2_MS':<15} | {'REALLOC_2_1':<11} | "
+    f"{'FINAL_ROLE':<10} | {'GHOST_CMD':<10} | {'TICK_P99_US':<14}"
 )
 print(header)
 print("-" * len(header))
@@ -296,156 +390,154 @@ def percentile(sorted_vals, pct):
     idx = min(len(sorted_vals) - 1, max(0, int(math.ceil((pct / 100.0) * len(sorted_vals))) - 1))
     return float(sorted_vals[idx])
 
-for cfg in configs:
-    run_files = sorted(glob.glob(str(base_dir / cfg / "run_[0-9][0-9].csv")))
-    if not run_files:
-        print(f"{cfg:<10} | (sem arquivos coletados)")
-        continue
-
-    realloc_3_2_list = []
-    att_cov_p2_list = []
-    t_ball_p2_list = []
-    realloc_2_1_ok_count = 0
-    final_roles = []
-    ghost_cmd_list = []
-    tick_p99_list = []
-
-    for rf in run_files:
-        rf_path = Path(rf)
-        ev_path = rf_path.with_name(rf_path.stem + "_events.csv")
-
-        ev_map = {}
-        removed_p2 = "1"
-        survivor_line = "2"
-        removed_p3 = "2"
-        last_survivor = "0"
-        if ev_path.is_file():
-            with open(ev_path, newline="", encoding="utf-8") as ef:
-                for row in csv.DictReader(ef):
-                    ename = row.get("event_name", "")
-                    ev_map[ename] = int(row["timestamp_ms"])
-                    if ename.startswith("FAIL_3_TO_2_REMOVED_") and "_SURVIVOR_" in ename:
-                        parts = ename.split("FAIL_3_TO_2_REMOVED_")[-1].split("_SURVIVOR_")
-                        removed_p2, survivor_line = parts[0], parts[1]
-                    elif ename.startswith("FAIL_2_TO_1_REMOVED_") and "_LAST_" in ename:
-                        parts = ename.split("FAIL_2_TO_1_REMOVED_")[-1].split("_LAST_")
-                        removed_p3, last_survivor = parts[0], parts[1]
-
-        rows = list(csv.DictReader(open(rf_path, newline="", encoding="utf-8")))
-        if not rows:
+for cfg in modes:
+    for variant in variants:
+        run_files = sorted(glob.glob(str(base_dir / cfg / variant / "run_[0-9][0-9].csv")))
+        if not run_files:
             continue
 
-        t0 = int(rows[0]["timestamp_ms"])
-        t_f32 = ev_map.get("FAIL_3_TO_2", t0 + 23000)
-        t_f21 = ev_map.get("FAIL_2_TO_1", t_f32 + 20000)
+        realloc_3_2_list = []
+        censored_3_2 = 0
+        att_cov_p2_list = []
+        t_ball_p2_list = []
+        realloc_2_1_ok_count = 0
+        final_roles = []
+        ghost_cmd_list = []
+        tick_p99_list = []
 
-        realloc_3_2_lat = None
-        p2_timestamps = set()
-        p2_att_timestamps = set()
-        t_ball_p2 = None
-        p2_bx_mm, p2_by_mm = 400.0, 0.0
-        p2_started_far = set()
+        for rf in run_files:
+            rf_path = Path(rf)
+            ev_path = rf_path.with_name(rf_path.stem + "_events.csv")
 
-        p3_role_counts = {}
-        p3_left_defense_area = False
-        ghost_cmd_total = 0
-        ticks_us = []
+            ev_map = {}
+            removed_p2 = "1"
+            survivor_line = "2"
+            removed_p3 = "2"
+            last_survivor = "0"
+            p2_bx_mm, p2_by_mm = 400.0, 0.0
+            if ev_path.is_file():
+                with open(ev_path, newline="", encoding="utf-8") as ef:
+                    for row in csv.DictReader(ef):
+                        ename = row.get("event_name", "")
+                        ev_map[ename] = int(row["timestamp_ms"])
+                        if ename.startswith("FAIL_3_TO_2_REMOVED_") and "_SURVIVOR_" in ename:
+                            parts = ename.split("FAIL_3_TO_2_REMOVED_")[-1].split("_SURVIVOR_")
+                            removed_p2, survivor_line = parts[0], parts[1]
+                        elif ename.startswith("FAIL_2_TO_1_REMOVED_") and "_LAST_" in ename:
+                            parts = ename.split("FAIL_2_TO_1_REMOVED_")[-1].split("_LAST_")
+                            removed_p3, last_survivor = parts[0], parts[1]
+                        elif ename.startswith("FAIL_3_TO_2_BALL_"):
+                            parts = ename.split("FAIL_3_TO_2_BALL_")[-1].split("_")
+                            if len(parts) == 2:
+                                p2_bx_mm, p2_by_mm = float(parts[0]), float(parts[1])
 
-        for row in rows:
-            ts = int(row["timestamp_ms"])
-            rid = row["robot_id"]
-            role = row["role"]
-            try:
-                t_us = int(row["tick_duration_us"])
-                if t_us > 0:
-                    ticks_us.append(t_us)
-            except Exception:
-                pass
-            try:
-                x_mm = float(row["x"])
-                y_mm = float(row["y"])
-            except ValueError:
-                x_mm, y_mm = float("nan"), float("nan")
-            try:
-                v_cmd = float(row["v_cmd"])
-            except ValueError:
-                v_cmd = 0.0
-            try:
-                g_flag = int(row["ghost_cmd"])
-            except ValueError:
-                g_flag = 0
+            rows = list(csv.DictReader(open(rf_path, newline="", encoding="utf-8")))
+            if not rows:
+                continue
 
-            is_visible = not (math.isnan(x_mm) or math.isnan(y_mm))
+            t0 = int(rows[0]["timestamp_ms"])
+            t_f32 = ev_map.get("FAIL_3_TO_2", t0 + 23000)
+            t_f21 = ev_map.get("FAIL_2_TO_1", t_f32 + 20000)
 
-            # Fase 2: t_f32 <= ts < t_f21
-            if t_f32 <= ts < t_f21:
-                if realloc_3_2_lat is None and rid == survivor_line and role == "attacker" and is_visible:
-                    realloc_3_2_lat = ts - t_f32
+            realloc_3_2_lat = None
+            p2_timestamps = set()
+            p2_att_timestamps = set()
+            t_ball_p2 = None
+            p2_started_far = set()
 
-                # Cobertura de atacante após 1 s da falha (janela de expiração de 500 ms + histerese)
-                if ts >= t_f32 + 1000 and is_visible:
-                    p2_timestamps.add(ts)
-                    if role == "attacker":
-                        p2_att_timestamps.add(ts)
+            p3_role_counts = {}
+            p3_left_defense_area = False
+            ghost_cmd_total = 0
+            ticks_us = []
 
-                if is_visible and rid != removed_p2:
-                    dist_ball = math.hypot(x_mm - p2_bx_mm, y_mm - p2_by_mm)
-                    if dist_ball > 300.0:
-                        p2_started_far.add(rid)
-                    if t_ball_p2 is None and rid in p2_started_far and dist_ball < 250.0:
-                        t_ball_p2 = ts - t_f32
+            for row in rows:
+                ts = int(row["timestamp_ms"])
+                rid = row["robot_id"]
+                role = row["role"]
+                try:
+                    t_us = int(row["tick_duration_us"])
+                    if t_us > 0:
+                        ticks_us.append(t_us)
+                except Exception:
+                    pass
+                try:
+                    x_mm = float(row["x"])
+                    y_mm = float(row["y"])
+                except ValueError:
+                    x_mm, y_mm = float("nan"), float("nan")
+                try:
+                    v_cmd = float(row["v_cmd"])
+                except ValueError:
+                    v_cmd = 0.0
+                try:
+                    g_flag = int(row["ghost_cmd"])
+                except ValueError:
+                    g_flag = 0
 
-            # Fase 3: ts >= t_f21 + 1000 ms (regime estabilizado com apenas o goleiro ID 0 em campo)
-            if ts >= t_f21 + 1000:
-                if rid == last_survivor and is_visible:
-                    p3_role_counts[role] = p3_role_counts.get(role, 0) + 1
-                    # Confirma que o goleiro saiu fisicamente da área de defesa (x > -1600 mm, borda em -1750 mm)
-                    if x_mm > -1600.0:
-                        p3_left_defense_area = True
+                is_visible = not (math.isnan(x_mm) or math.isnan(y_mm))
 
-            # Contagem de comandos fantasma (> 600 ms após a remoção do respectivo robô)
-            if rid == removed_p2 and ts > t_f32 + 600 and (v_cmd > 0.01 or g_flag == 1):
-                ghost_cmd_total += 1
-            if rid == removed_p3 and ts > t_f21 + 600 and (v_cmd > 0.01 or g_flag == 1):
-                ghost_cmd_total += 1
+                if t_f32 <= ts < t_f21:
+                    if realloc_3_2_lat is None and rid == survivor_line and role == "attacker" and is_visible:
+                        realloc_3_2_lat = ts - t_f32
 
-        if realloc_3_2_lat is not None:
-            realloc_3_2_list.append(float(realloc_3_2_lat))
+                    if ts >= t_f32 + 1000 and is_visible:
+                        p2_timestamps.add(ts)
+                        if role == "attacker":
+                            p2_att_timestamps.add(ts)
 
-        cov_pct = (100.0 * len(p2_att_timestamps) / len(p2_timestamps)) if p2_timestamps else 0.0
-        att_cov_p2_list.append(cov_pct)
+                    if is_visible and rid != removed_p2:
+                        dist_ball = math.hypot(x_mm - p2_bx_mm, y_mm - p2_by_mm)
+                        if dist_ball > 300.0:
+                            p2_started_far.add(rid)
+                        if t_ball_p2 is None and rid in p2_started_far and dist_ball < 250.0:
+                            t_ball_p2 = ts - t_f32
 
-        if t_ball_p2 is not None:
-            t_ball_p2_list.append(float(t_ball_p2))
+                if ts >= t_f21 + 1000:
+                    if rid == last_survivor and is_visible:
+                        p3_role_counts[role] = p3_role_counts.get(role, 0) + 1
+                        if x_mm > -1600.0:
+                            p3_left_defense_area = True
 
-        if p3_role_counts:
-            dominant_role = max(p3_role_counts.items(), key=lambda kv: kv[1])[0]
-        else:
-            dominant_role = "NONE"
-        final_roles.append(dominant_role)
+                if rid == removed_p2 and ts > t_f32 + 600 and (v_cmd > 0.01 or g_flag == 1):
+                    ghost_cmd_total += 1
+                if rid == removed_p3 and ts > t_f21 + 600 and (v_cmd > 0.01 or g_flag == 1):
+                    ghost_cmd_total += 1
 
-        # Em dynamic, o goleiro sobrevivente (ID 0) assume modo solo attacker (has_attacker=False) e sai da área;
-        # em static, permanece preso na área como goalkeeper (has_attacker=True)
-        if dominant_role == "attacker" and p3_left_defense_area:
-            realloc_2_1_ok_count += 1
+            if realloc_3_2_lat is not None:
+                realloc_3_2_list.append(float(realloc_3_2_lat))
+            else:
+                censored_3_2 += 1
 
-        ghost_cmd_list.append(ghost_cmd_total)
-        tick_p99_list.append(percentile(sorted(ticks_us), 99.0))
+            cov_pct = (100.0 * len(p2_att_timestamps) / len(p2_timestamps)) if p2_timestamps else 0.0
+            att_cov_p2_list.append(cov_pct)
 
-    n_runs = len(run_files)
-    realloc_32_str = fmt_stat(realloc_3_2_list, 1, " ms", empty="NONE")
-    att_cov_str = fmt_stat(att_cov_p2_list, 1, "%", empty="0.0%")
-    t_ball_str = fmt_stat(t_ball_p2_list, 1, " ms", empty="TIMEOUT")
-    realloc_21_str = "YES" if realloc_2_1_ok_count == n_runs else ("NO" if realloc_2_1_ok_count == 0 else f"{realloc_2_1_ok_count}/{n_runs}")
-    final_role_str = final_roles[-1] if final_roles else "NONE"
-    ghost_str = fmt_stat(ghost_cmd_list, 1, empty="0.0")
-    tick_p99_str = fmt_stat(tick_p99_list, 1, empty="0.0")
+            if t_ball_p2 is not None:
+                t_ball_p2_list.append(float(t_ball_p2))
 
-    print(
-        f"{cfg:<10} | {n_runs:<2} | {realloc_32_str:<15} | {att_cov_str:<14} | "
-        f"{t_ball_str:<15} | {realloc_21_str:<14} | {final_role_str:<10} | "
-        f"{ghost_str:<10} | {tick_p99_str:<14}"
-    )
+            dominant_role = max(p3_role_counts.items(), key=lambda kv: kv[1])[0] if p3_role_counts else "NONE"
+            final_roles.append(dominant_role)
+
+            if dominant_role == "attacker" and p3_left_defense_area:
+                realloc_2_1_ok_count += 1
+
+            ghost_cmd_list.append(ghost_cmd_total)
+            tick_p99_list.append(percentile(sorted(ticks_us), 99.0))
+
+        n_runs = len(run_files)
+        sw_str = f"{n_runs - censored_3_2}/{n_runs}"
+        realloc_32_str = fmt_stat(realloc_3_2_list, 1, " ms", empty="CENSORED")
+        att_cov_str = fmt_stat(att_cov_p2_list, 1, "%", empty="0.0%")
+        t_ball_str = fmt_stat(t_ball_p2_list, 1, " ms", empty="CENSORED")
+        realloc_21_str = f"{realloc_2_1_ok_count}/{n_runs}"
+        final_role_str = final_roles[-1] if final_roles else "NONE"
+        ghost_str = fmt_stat(ghost_cmd_list, 1, empty="0.0")
+        tick_p99_str = fmt_stat(tick_p99_list, 1, empty="0.0")
+
+        print(
+            f"{cfg:<8} | {variant:<3} | {n_runs:<2} | {sw_str:<7} | {realloc_32_str:<15} | "
+            f"{att_cov_str:<14} | {t_ball_str:<15} | {realloc_21_str:<11} | "
+            f"{final_role_str:<10} | {ghost_str:<10} | {tick_p99_str:<14}"
+        )
 
 print("-" * len(header))
 EOF

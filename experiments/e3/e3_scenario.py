@@ -32,15 +32,22 @@ import sys
 import threading
 import time
 
-from oxebots_interfaces.msg import GameData, RoleAssignment
-import rclpy
-from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
-from ssl_league_msgs.msg import Referee
+try:
+    from oxebots_interfaces.msg import GameData, RoleAssignment
+    import rclpy
+    from rclpy.node import Node
+    from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+    from ssl_league_msgs.msg import Referee
+    _HAS_ROS = True
+except ImportError:
+    _HAS_ROS = False
+    Node = object
+    GameData = RoleAssignment = Referee = None
 
 PHASE1_S = 20.0
 PHASE2_S = 20.0
 PHASE3_S = 20.0
+NR_DELTA_J_MAX = 0.6
 
 # Posições de estacionamento fora da zona de visão/jogo (com turnon=False) para robôs removidos,
 # espaçadas para nunca haver superposição geométrica no ODE
@@ -281,7 +288,8 @@ class E3ScenarioNode(Node):
         self._attacker_id = 1
         self._defender_id = 2
         self._goalkeeper_id = 0
-        self._blue_pos_m = {}  # id -> (x_m, y_m)
+        self._blue_pos_m = {}   # id -> (x_m, y_m)
+        self._blue_pose_m = {}  # id -> (x_m, y_m, orientation_rad)
         self._ball_pos_m = (0.30, 0.20)
 
         self._referee_pub = self.create_publisher(
@@ -312,11 +320,17 @@ class E3ScenarioNode(Node):
             if math.isfinite(bx) and math.isfinite(by):
                 self._ball_pos_m = (bx, by)
             blues = {}
+            blue_poses = {}
             for r in msg.robots.allies:
                 rx, ry = float(r.x) / 1000.0, float(r.y) / 1000.0
+                ori = float(getattr(r, 'orientation', 0.0))
+                if not math.isfinite(ori):
+                    ori = 0.0
                 if math.isfinite(rx) and math.isfinite(ry):
                     blues[int(r.id)] = (rx, ry)
+                    blue_poses[int(r.id)] = (rx, ry, ori)
             self._blue_pos_m = blues
+            self._blue_pose_m = blue_poses
 
     def get_current_roles(self):
         with self._lock:
@@ -325,6 +339,10 @@ class E3ScenarioNode(Node):
     def get_blue_positions_m(self):
         with self._lock:
             return dict(self._blue_pos_m)
+
+    def get_blue_poses_m(self):
+        with self._lock:
+            return dict(self._blue_pose_m)
 
     def get_ball_pos_m(self):
         with self._lock:
@@ -398,6 +416,21 @@ class E3ScenarioNode(Node):
             self.events_file.close()
 
 
+def compute_role_cost(robot_pose_m, ball_pos_m) -> float:
+    """Calcula J = 2*r + 1*(1 - cos(phi)), com r em metros e phi entre orientação do robô e vetor até a bola."""
+    rx, ry, ori = robot_pose_m
+    bx, by = ball_pos_m
+    dx = bx - rx
+    dy = by - ry
+    r = math.hypot(dx, dy)
+    if r > 1e-3:
+        cos_phi = (math.cos(ori) * dx + math.sin(ori) * dy) / r
+        cos_phi = max(-1.0, min(1.0, cos_phi))
+    else:
+        cos_phi = 1.0
+    return 2.0 * r + 1.0 * (1.0 - cos_phi)
+
+
 def ensure_safe_ball_position(bx: float, by: float, robot_positions_m, min_clearance_m: float = 0.30):
     """Garante que a bola não seja reposicionada em cima de nenhum robô sobrevivente."""
     bx = _sanitize_finite(bx, 0.0, -1.60, 1.60)
@@ -439,19 +472,19 @@ def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
     node.record_event('PHASE1_NOMINAL_3_ROBOTS')
     if variant == 'NR':
         time.sleep(PHASE1_S - 2.0)
-        # Aguarda instante natural (até 2 s) em que o sobrevivente está em desvantagem de custo
-        # menor que ΔJ_min (ou pior que o atacante), sem tocar na bola
+        # Aguarda instante natural (até 2 s) em que ΔJ = J_att - J_surv < 0.6
+        # (sobrevivente NÃO vence a histerese de custo sem bypass), sem tocar na bola.
         deadline = time.monotonic() + 2.0
         while time.monotonic() < deadline:
             _, cur_att, _ = node.get_current_roles()
             att_id = cur_att if cur_att in (1, 2) else 1
             surv_id = 2 if att_id == 1 else 1
-            pos = node.get_blue_positions_m()
-            bx, by = node.get_ball_pos_m()
-            if att_id in pos and surv_id in pos:
-                d_att = math.hypot(pos[att_id][0] - bx, pos[att_id][1] - by)
-                d_surv = math.hypot(pos[surv_id][0] - bx, pos[surv_id][1] - by)
-                if (d_att - d_surv) < 0.20:
+            poses = node.get_blue_poses_m()
+            ball_pos = node.get_ball_pos_m()
+            if att_id in poses and surv_id in poses:
+                j_att = compute_role_cost(poses[att_id], ball_pos)
+                j_surv = compute_role_cost(poses[surv_id], ball_pos)
+                if (j_att - j_surv) < NR_DELTA_J_MAX - 0.05:
                     break
             time.sleep(0.05)
     else:
@@ -464,6 +497,9 @@ def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
 
     off_x2, off_y2, off_deg2 = OFF_FIELD_SLOTS[removed_p2_id]
     blue_pos = node.get_blue_positions_m()
+    blue_poses = node.get_blue_poses_m()
+    old_ball = node.get_ball_pos_m()
+
     if variant == 'R':
         # Variante R: reposiciona a bola favorecendo o sobrevivente (0.35 m à frente dele)
         if surviving_line_id in blue_pos:
@@ -471,6 +507,22 @@ def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
             p2_bx, p2_by = ensure_safe_ball_position(sx + 0.35, sy, blue_pos)
         else:
             p2_bx, p2_by = ensure_safe_ball_position(0.40, 0.00, blue_pos)
+
+        att_pose = blue_poses.get(removed_p2_id, (-0.80, 0.45, 0.0))
+        surv_pose = blue_poses.get(surviving_line_id, (-0.80, -0.45, 0.0))
+        j_att_r = compute_role_cost(att_pose, old_ball)
+        j_surv_r = compute_role_cost(surv_pose, (p2_bx, p2_by))
+        delta_j_r = j_att_r - j_surv_r
+        node.get_logger().info(
+            f'[E3][R] J_att(old)={j_att_r:.4f}, J_surv(new)={j_surv_r:.4f}, '
+            f'ΔJ_esperado={delta_j_r:.4f}'
+        )
+        print(
+            f'[E3][R] J_att(old)={j_att_r:.4f}, J_surv(new)={j_surv_r:.4f}, '
+            f'ΔJ_esperado={delta_j_r:.4f}',
+            flush=True,
+        )
+
         send_single_replacement(
             sock,
             ips,
@@ -480,9 +532,34 @@ def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
             bvx=0.0,
             bvy=0.0,
         )
+        delta_j_event = f'R_DELTA_J_{delta_j_r:.4f}'
     else:
         # Variante NR: SEM reposicionamento da bola (bx=None, by=None)
-        p2_bx, p2_by = node.get_ball_pos_m()
+        p2_bx, p2_by = old_ball
+        if removed_p2_id not in blue_poses or surviving_line_id not in blue_poses:
+            raise AssertionError(
+                f'[E3][NR] Poses ausentes em /game_data antes de FAIL_3_TO_2 '
+                f'(att={removed_p2_id}, surv={surviving_line_id}, visíveis={sorted(blue_poses.keys())})'
+            )
+        j_att_nr = compute_role_cost(blue_poses[removed_p2_id], (p2_bx, p2_by))
+        j_surv_nr = compute_role_cost(blue_poses[surviving_line_id], (p2_bx, p2_by))
+        delta_j_nr = j_att_nr - j_surv_nr
+        node.get_logger().info(
+            f'[E3][NR] J_att={j_att_nr:.4f}, J_surv={j_surv_nr:.4f}, '
+            f'ΔJ={delta_j_nr:.4f} (limite < {NR_DELTA_J_MAX:.2f})'
+        )
+        print(
+            f'[E3][NR] J_att={j_att_nr:.4f}, J_surv={j_surv_nr:.4f}, '
+            f'ΔJ={delta_j_nr:.4f} (limite < {NR_DELTA_J_MAX:.2f})',
+            flush=True,
+        )
+        if delta_j_nr >= NR_DELTA_J_MAX:
+            node.record_event(f'NR_DELTA_J_ABORT_{delta_j_nr:.4f}')
+            raise AssertionError(
+                f'[E3][NR] Precondição violada: ΔJ={delta_j_nr:.4f} >= {NR_DELTA_J_MAX:.2f} '
+                f'(J_att={j_att_nr:.4f}, J_surv={j_surv_nr:.4f}). Abortando rodada.'
+            )
+
         send_single_replacement(
             sock,
             ips,
@@ -492,11 +569,13 @@ def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
             bvx=0.0,
             bvy=0.0,
         )
+        delta_j_event = f'NR_DELTA_J_{delta_j_nr:.4f}'
 
     node.record_event('FAIL_3_TO_2')
     node.record_event(f'FAIL_3_TO_2_VARIANT_{variant}')
     node.record_event(f'FAIL_3_TO_2_REMOVED_{removed_p2_id}_SURVIVOR_{surviving_line_id}')
     node.record_event(f'FAIL_3_TO_2_BALL_{int(round(p2_bx * 1000))}_{int(round(p2_by * 1000))}')
+    node.record_event(delta_j_event)
     time.sleep(PHASE2_S)
 
     # Fase 3 — Segunda Falha: Degradação 2 -> 1 robô (40 s a 60 s)
@@ -533,17 +612,59 @@ def run_sequence(node: E3ScenarioNode, variant: str = 'R'):
     sock.close()
 
 
+def run_dry_run_self_check(variant: str):
+    """Valida cálculo de custo J, pré-condição NR (ΔJ < 0.6), ΔJ em R e codificação de pacotes sem grSim."""
+    ball_init = (0.30, 0.20)
+    att_pose = (-0.80, 0.45, 0.0)
+    surv_pose = (-0.80, -0.45, 0.0)
+    j_att = compute_role_cost(att_pose, ball_init)
+    j_surv = compute_role_cost(surv_pose, ball_init)
+    if variant == 'NR':
+        delta_j = j_att - j_surv
+        assert delta_j < NR_DELTA_J_MAX, f'Esperado ΔJ < 0.6 na pose nominal, obtido {delta_j:.4f}'
+        print(
+            f'[DRY-RUN][E3][NR] Pose nominal: J_att={j_att:.4f}, J_surv={j_surv:.4f}, '
+            f'ΔJ={delta_j:.4f} < {NR_DELTA_J_MAX:.2f} (evento: NR_DELTA_J_{delta_j:.4f})'
+        )
+        # Confirma que uma configuração com ΔJ >= 0.6 dispara violação
+        j_att_far = compute_role_cost((-1.50, 0.45, math.pi), ball_init)
+        j_surv_near = compute_role_cost((0.10, 0.20, 0.0), ball_init)
+        assert (j_att_far - j_surv_near) >= NR_DELTA_J_MAX
+    else:
+        p2_bx, p2_by = ensure_safe_ball_position(surv_pose[0] + 0.35, surv_pose[1], {2: (surv_pose[0], surv_pose[1])})
+        j_surv_new = compute_role_cost(surv_pose, (p2_bx, p2_by))
+        delta_j_r = j_att - j_surv_new
+        print(
+            f'[DRY-RUN][E3][R] Pose nominal: J_att(old)={j_att:.4f}, J_surv(new)={j_surv_new:.4f}, '
+            f'ΔJ_esperado={delta_j_r:.4f} (evento: R_DELTA_J_{delta_j_r:.4f})'
+        )
+    pkt = build_grsim_packet(
+        None if variant == 'NR' else 0.40,
+        None if variant == 'NR' else 0.00,
+        [(1, *OFF_FIELD_SLOTS[1], False, False)],
+    )
+    assert len(pkt) > 0
+    print(f'[DRY-RUN][E3][{variant}] Pacote grSim_Replacement codificado com {len(pkt)} bytes. OK.')
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description='Cenário determinístico E3 (~63 s)')
     parser.add_argument('--events-output', type=Path, required=True,
                         help='Caminho do arquivo CSV de eventos (timestamp_ms,event_name)')
     parser.add_argument('--variant', choices=['R', 'NR'], default='R',
                         help='Variante da transição 3->2: R (reposiciona bola) ou NR (sem reposicionamento)')
+    parser.add_argument('--dry-run', action='store_true',
+                        help='Valida argumentos, custo J e pacotes sem conectar ao ROS 2 / grSim')
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     args = parse_args(argv)
+    if args.dry_run:
+        run_dry_run_self_check(args.variant)
+        return
+    if not _HAS_ROS:
+        raise RuntimeError('rclpy / mensagens ROS 2 indisponíveis neste ambiente (execute no DevContainer).')
     rclpy.init(args=argv)
     node = E3ScenarioNode(events_output=args.events_output)
     stop_event = threading.Event()
