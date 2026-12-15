@@ -1,0 +1,346 @@
+==================================================================
+ Experimento E1 — Ablação do Safety Gate e Preempção Reativa
+  - Repetições (N): 10
+  - Modo Partida (match:=True): false
+==================================================================
+[OK] Visão detectada de 192.168.15.13 (azuis=3, amarelos=3, bola=(0.0, 0.0))
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 01/10
+------------------------------------------------------------------
+[INFO] [1797292595.542870554] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292595523 ms
+[INFO] [1797292596.545121784] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292596544 ms
+[INFO] [1797292598.546408477] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292598545 ms
+[INFO] [1797292608.581818478] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292608580 ms
+[INFO] [1797292618.583642687] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292618582 ms
+[INFO] [1797292628.585763206] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292628584 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.972, max=0.988, n=2303)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 02/10
+------------------------------------------------------------------
+[INFO] [1797292646.230553565] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292646217 ms
+[INFO] [1797292647.232426637] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292647231 ms
+[INFO] [1797292649.233704050] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292649232 ms
+[INFO] [1797292659.258624331] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292659257 ms
+[INFO] [1797292669.260089853] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292669259 ms
+[INFO] [1797292679.261859369] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292679261 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.969, max=1.598, n=2284)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 03/10
+------------------------------------------------------------------
+[INFO] [1797292695.981112548] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292695960 ms
+[INFO] [1797292696.985888898] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292696984 ms
+[INFO] [1797292698.987503351] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292698986 ms
+[INFO] [1797292709.017410620] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292709016 ms
+[INFO] [1797292719.018721264] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292719017 ms
+[INFO] [1797292729.020885376] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292729019 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.966, max=0.987, n=2319)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 04/10
+------------------------------------------------------------------
+[INFO] [1797292747.124891785] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292747101 ms
+[INFO] [1797292748.127096421] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292748126 ms
+[INFO] [1797292750.128520390] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292750127 ms
+[INFO] [1797292760.159240422] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292760158 ms
+[INFO] [1797292770.160970128] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292770159 ms
+[INFO] [1797292780.162785657] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292780161 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.970, max=0.988, n=2173)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 05/10
+------------------------------------------------------------------
+[INFO] [1797292796.970092269] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292796956 ms
+[INFO] [1797292797.972021659] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292797971 ms
+[INFO] [1797292799.973460267] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292799972 ms
+[INFO] [1797292809.994944544] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292809994 ms
+[INFO] [1797292819.996324683] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292819995 ms
+[INFO] [1797292829.998323418] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292829997 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.604, max=1.174, n=2303)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 06/10
+------------------------------------------------------------------
+[INFO] [1797292847.923954283] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292847903 ms
+[INFO] [1797292848.926126714] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292848925 ms
+[INFO] [1797292850.927510705] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292850926 ms
+[INFO] [1797292860.961079152] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292860960 ms
+[INFO] [1797292870.962818656] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292870961 ms
+[INFO] [1797292880.965096635] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292880964 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.660, max=1.170, n=2286)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 07/10
+------------------------------------------------------------------
+[INFO] [1797292897.987118414] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292897951 ms
+[INFO] [1797292898.988813199] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292898988 ms
+[INFO] [1797292900.989967525] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292900989 ms
+[INFO] [1797292911.025063385] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292911023 ms
+[INFO] [1797292921.026835146] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292921025 ms
+[INFO] [1797292931.029125714] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292931028 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.970, max=0.987, n=2319)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 08/10
+------------------------------------------------------------------
+[INFO] [1797292948.302342019] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292948278 ms
+[INFO] [1797292949.304504219] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292949303 ms
+[INFO] [1797292951.305657421] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797292951304 ms
+[INFO] [1797292961.336339364] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797292961335 ms
+[INFO] [1797292971.337555756] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797292971336 ms
+[INFO] [1797292981.339549174] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797292981338 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.953, max=0.996, n=2266)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 09/10
+------------------------------------------------------------------
+[INFO] [1797292998.446699634] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797292998431 ms
+[INFO] [1797292999.448687505] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797292999447 ms
+[INFO] [1797293001.449959981] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293001448 ms
+[INFO] [1797293011.472124366] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293011471 ms
+[INFO] [1797293021.473850962] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293021472 ms
+[INFO] [1797293031.476107127] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293031475 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.977, max=0.983, n=2197)
+
+------------------------------------------------------------------
+ [E1] Configuração A (experiments/configs/e1_a_unprotected.yaml) — Execução 10/10
+------------------------------------------------------------------
+[INFO] [1797293049.665161050] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293049639 ms
+[INFO] [1797293050.667373054] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293050666 ms
+[INFO] [1797293052.668810166] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293052667 ms
+[INFO] [1797293062.696462339] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293062695 ms
+[INFO] [1797293072.698189411] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293072697 ms
+[INFO] [1797293082.700414687] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293082699 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.968, max=0.988, n=2003)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 01/10
+------------------------------------------------------------------
+[INFO] [1797293099.844904092] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293099823 ms
+[INFO] [1797293100.848165978] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293100846 ms
+[INFO] [1797293102.849667182] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293102848 ms
+[INFO] [1797293112.882074684] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293112881 ms
+[INFO] [1797293122.883825616] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293122882 ms
+[INFO] [1797293132.886024198] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293132884 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.966, max=0.986, n=2173)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 02/10
+------------------------------------------------------------------
+[INFO] [1797293150.232767127] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293150215 ms
+[INFO] [1797293151.235394594] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293151233 ms
+[INFO] [1797293153.236448834] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293153235 ms
+[INFO] [1797293163.257085255] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293163256 ms
+[INFO] [1797293173.258918097] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293173257 ms
+[INFO] [1797293183.261251151] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293183260 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.968, max=0.987, n=2301)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 03/10
+------------------------------------------------------------------
+[INFO] [1797293200.051295871] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293200029 ms
+[INFO] [1797293201.054552313] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293201052 ms
+[INFO] [1797293203.055987404] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293203054 ms
+[INFO] [1797293213.088293825] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293213087 ms
+[INFO] [1797293223.090058954] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293223089 ms
+[INFO] [1797293233.092302919] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293233091 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.973, max=0.988, n=2270)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 04/10
+------------------------------------------------------------------
+[INFO] [1797293250.487213721] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293250469 ms
+[INFO] [1797293251.489396748] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293251488 ms
+[INFO] [1797293253.490907337] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293253489 ms
+[INFO] [1797293263.518893539] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293263517 ms
+[INFO] [1797293273.520761339] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293273519 ms
+[INFO] [1797293283.522522979] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293283521 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.972, max=0.988, n=2175)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 05/10
+------------------------------------------------------------------
+[INFO] [1797293301.070818294] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293301052 ms
+[INFO] [1797293302.073365878] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293302072 ms
+[INFO] [1797293304.074815369] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293304073 ms
+[INFO] [1797293314.110363299] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293314109 ms
+[INFO] [1797293324.112167312] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293324111 ms
+[INFO] [1797293334.114439950] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293334113 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.969, max=0.983, n=2161)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 06/10
+------------------------------------------------------------------
+[INFO] [1797293351.031475285] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293351003 ms
+[INFO] [1797293352.033855697] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293352032 ms
+[INFO] [1797293354.035304951] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293354034 ms
+[INFO] [1797293364.058128958] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293364057 ms
+[INFO] [1797293374.059651752] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293374058 ms
+[INFO] [1797293384.062049916] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293384061 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.972, max=0.993, n=2320)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 07/10
+------------------------------------------------------------------
+[INFO] [1797293401.306477809] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293401286 ms
+[INFO] [1797293402.308551683] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293402307 ms
+[INFO] [1797293404.310257386] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293404308 ms
+[INFO] [1797293414.345006601] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293414343 ms
+[INFO] [1797293424.346809207] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293424345 ms
+[INFO] [1797293434.348800144] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293434347 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.973, max=0.988, n=2170)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 08/10
+------------------------------------------------------------------
+[INFO] [1797293451.915761835] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293451889 ms
+[INFO] [1797293452.918086750] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293452917 ms
+[INFO] [1797293454.919962057] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293454918 ms
+[INFO] [1797293464.946361237] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293464945 ms
+[INFO] [1797293474.948141982] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293474947 ms
+[INFO] [1797293484.950564963] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293484949 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.963, max=0.986, n=2160)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 09/10
+------------------------------------------------------------------
+[INFO] [1797293502.056717021] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293502032 ms
+[INFO] [1797293503.059163424] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293503058 ms
+[INFO] [1797293505.060637825] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293505059 ms
+[INFO] [1797293515.089465261] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293515088 ms
+[INFO] [1797293525.091333619] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293525090 ms
+[INFO] [1797293535.093740604] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293535092 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.970, max=0.989, n=2164)
+
+------------------------------------------------------------------
+ [E1] Configuração B (experiments/configs/e1_b_preemption_only.yaml) — Execução 10/10
+------------------------------------------------------------------
+[INFO] [1797293552.604644676] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293552586 ms
+[INFO] [1797293553.606484703] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293553605 ms
+[INFO] [1797293555.607731571] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293555606 ms
+[INFO] [1797293565.642907954] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293565641 ms
+[INFO] [1797293575.644675368] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293575643 ms
+[INFO] [1797293585.646751011] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293585645 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.963, max=0.986, n=2255)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 01/10
+------------------------------------------------------------------
+[INFO] [1797293602.897338993] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293602870 ms
+[INFO] [1797293603.899742429] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293603898 ms
+[INFO] [1797293605.901057824] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293605900 ms
+[INFO] [1797293615.928008159] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293615927 ms
+[INFO] [1797293625.929430198] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293625928 ms
+[INFO] [1797293635.932085908] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293635931 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.973, max=0.988, n=2197)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 02/10
+------------------------------------------------------------------
+[INFO] [1797293653.930255464] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293653906 ms
+[INFO] [1797293654.932470639] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293654931 ms
+[INFO] [1797293656.934117086] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293656932 ms
+[INFO] [1797293666.963203411] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293666962 ms
+[INFO] [1797293676.964594570] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293676963 ms
+[INFO] [1797293686.966691216] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293686965 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.653, max=1.170, n=2269)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 03/10
+------------------------------------------------------------------
+[INFO] [1797293703.905491119] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293703884 ms
+[INFO] [1797293704.908422948] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293704906 ms
+[INFO] [1797293706.910162898] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293706908 ms
+[INFO] [1797293716.943252869] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293716942 ms
+[INFO] [1797293726.944989017] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293726943 ms
+[INFO] [1797293736.947299343] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293736946 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.974, max=1.173, n=2320)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 04/10
+------------------------------------------------------------------
+[INFO] [1797293754.258697352] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293754240 ms
+[INFO] [1797293755.261038110] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293755259 ms
+[INFO] [1797293757.262520406] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293757261 ms
+[INFO] [1797293767.298052200] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293767296 ms
+[INFO] [1797293777.299776177] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293777298 ms
+[INFO] [1797293787.301980671] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293787300 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.971, max=0.988, n=2198)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 05/10
+------------------------------------------------------------------
+[INFO] [1797293805.143408215] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293805120 ms
+[INFO] [1797293806.145613957] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293806144 ms
+[INFO] [1797293808.147168930] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293808145 ms
+[INFO] [1797293818.181137166] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293818180 ms
+[INFO] [1797293828.182433450] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293828181 ms
+[INFO] [1797293838.184394557] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293838183 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.949, max=0.987, n=2187)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 06/10
+------------------------------------------------------------------
+[INFO] [1797293856.079675119] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293856048 ms
+[INFO] [1797293857.081878083] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293857080 ms
+[INFO] [1797293859.083279555] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293859082 ms
+[INFO] [1797293869.106242980] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293869105 ms
+[INFO] [1797293879.107641935] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293879106 ms
+[INFO] [1797293889.109628195] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293889108 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.945, max=0.999, n=2223)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 07/10
+------------------------------------------------------------------
+[INFO] [1797293906.543160521] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293906516 ms
+[INFO] [1797293907.767593215] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293907764 ms
+[INFO] [1797293909.769042246] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293909767 ms
+[INFO] [1797293919.794512316] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293919793 ms
+[INFO] [1797293929.796063061] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293929795 ms
+[INFO] [1797293939.798316660] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293939797 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.970, max=0.985, n=2178)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 08/10
+------------------------------------------------------------------
+[INFO] [1797293956.938102449] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797293956911 ms
+[INFO] [1797293957.940580678] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797293957939 ms
+[INFO] [1797293959.942243448] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797293959941 ms
+[INFO] [1797293969.972299644] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797293969971 ms
+[INFO] [1797293979.973810743] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797293979972 ms
+[INFO] [1797293989.975673579] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797293989974 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.968, max=0.987, n=2171)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 09/10
+------------------------------------------------------------------
+[INFO] [1797294007.053008908] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797294007038 ms
+[INFO] [1797294008.054926216] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797294008053 ms
+[INFO] [1797294010.056151094] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797294010055 ms
+[INFO] [1797294020.075878834] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797294020074 ms
+[INFO] [1797294030.078018601] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797294030076 ms
+[INFO] [1797294040.080121146] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797294040079 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.948, max=0.994, n=2166)
+
+------------------------------------------------------------------
+ [E1] Configuração C (experiments/configs/e1_c_full.yaml) — Execução 10/10
+------------------------------------------------------------------
+[INFO] [1797294057.348480070] [e1_scenario_node]: [E1] Transição INIT_HALT (cmd=0, counter=1) em 1797294057327 ms
+[INFO] [1797294058.350654685] [e1_scenario_node]: [E1] Transição INIT_STOP (cmd=1, counter=2) em 1797294058349 ms
+[INFO] [1797294060.352335384] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_1 (cmd=3, counter=3) em 1797294060351 ms
+[INFO] [1797294070.383975608] [e1_scenario_node]: [E1] Transição STOP (cmd=1, counter=4) em 1797294070382 ms
+[INFO] [1797294080.385823327] [e1_scenario_node]: [E1] Transição NORMAL_PLAY_2 (cmd=3, counter=5) em 1797294080384 ms
+[INFO] [1797294090.387821960] [e1_scenario_node]: [E1] Transição HALT (cmd=0, counter=6) em 1797294090386 ms
+[benchmark_logger] k=sim/parede mediana=0.980 (min=0.609, max=1.178, n=2284)
+
+==================================================================
+ RESUMO COMPARATIVO DO EXPERIMENTO E1 (A vs. B vs. C)
+==================================================================
+CFG  | N  | TICKS       | VIOL_STOP   | STOP(>1s)   | CMD>0.75    | MEAS>0.75   | MAX_V_STOP    | VIOL_AREA   | VIOL_BALL   | BALL(>2s)   | HALT_LAT_MS    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+A    | 10 | 12023±557   | 224.9±101.3 | 71.9±81.7   | 199.8±91.3  | 159.4±37.9  | 1.000±0.002   | 9.4±29.7    | 802.8±482.1 | 581.7±466.0 | 1917.0±2085.9 ms
+B    | 10 | 12678±939   | 173.7±16.4  | 1.8±3.3     | 157.4±13.0  | 95.6±23.4   | 1.003±0.005   | 20.2±42.8   | 105.5±11.8  | 0.0±0.0     | 60.7±36.0 ms   
+C    | 10 | 13578±369   | 0.8±1.9     | 0.2±0.6     | 0.0±0.0     | 0.8±1.9     | 0.751±0.002   | 0.0±0.0     | 83.8±2.4    | 0.0±0.0     | 16.9±8.1 ms    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
