@@ -1,0 +1,165 @@
+{
+  "seed": 1010,
+  "faults": [
+    {
+      "fault": "F1",
+      "index": 1,
+      "robot_id": 1,
+      "start_ms": 1796516673639,
+      "end_ms": 1796516676160,
+      "jitter_s": 0.7697
+    },
+    {
+      "fault": "F1",
+      "index": 2,
+      "robot_id": 1,
+      "start_ms": 1796516679560,
+      "end_ms": 1796516682080,
+      "jitter_s": 0.8996
+    },
+    {
+      "fault": "F1",
+      "index": 3,
+      "robot_id": 1,
+      "start_ms": 1796516685054,
+      "end_ms": 1796516687573,
+      "jitter_s": 0.4729
+    },
+    {
+      "fault": "F1",
+      "index": 4,
+      "robot_id": 1,
+      "start_ms": 1796516690433,
+      "end_ms": 1796516692953,
+      "jitter_s": 0.3582
+    },
+    {
+      "fault": "F1",
+      "index": 5,
+      "robot_id": 1,
+      "start_ms": 1796516696058,
+      "end_ms": 1796516698580,
+      "jitter_s": 0.604
+    },
+    {
+      "fault": "F2",
+      "index": 1,
+      "robot_id": 1,
+      "start_ms": 1796516701680,
+      "end_ms": 1796516704681,
+      "jitter_s": 0.3986
+    },
+    {
+      "fault": "F2",
+      "index": 2,
+      "robot_id": 1,
+      "start_ms": 1796516707944,
+      "end_ms": 1796516710945,
+      "jitter_s": 0.5621
+    },
+    {
+      "fault": "F2",
+      "index": 3,
+      "robot_id": 1,
+      "start_ms": 1796516714383,
+      "end_ms": 1796516717384,
+      "jitter_s": 0.7373
+    },
+    {
+      "fault": "F2",
+      "index": 4,
+      "robot_id": 1,
+      "start_ms": 1796516720508,
+      "end_ms": 1796516723508,
+      "jitter_s": 0.4226
+    },
+    {
+      "fault": "F2",
+      "index": 5,
+      "robot_id": 1,
+      "start_ms": 1796516727010,
+      "end_ms": 1796516730010,
+      "jitter_s": 0.8004
+    },
+    {
+      "fault": "F3",
+      "index": 1,
+      "robot_id": 1,
+      "start_ms": 1796516733319,
+      "end_ms": 1796516736319,
+      "jitter_s": 0.6059
+    },
+    {
+      "fault": "F3",
+      "index": 2,
+      "robot_id": 1,
+      "start_ms": 1796516739624,
+      "end_ms": 1796516742625,
+      "jitter_s": 0.6032
+    },
+    {
+      "fault": "F3",
+      "index": 3,
+      "robot_id": 1,
+      "start_ms": 1796516746225,
+      "end_ms": 1796516749225,
+      "jitter_s": 0.898
+    },
+    {
+      "fault": "F3",
+      "index": 4,
+      "robot_id": 1,
+      "start_ms": 1796516752572,
+      "end_ms": 1796516755573,
+      "jitter_s": 0.6453
+    },
+    {
+      "fault": "F3",
+      "index": 5,
+      "robot_id": 1,
+      "start_ms": 1796516758662,
+      "end_ms": 1796516761663,
+      "jitter_s": 0.3877
+    },
+    {
+      "fault": "F4",
+      "index": 1,
+      "robot_id": 1,
+      "start_ms": 1796516765152,
+      "end_ms": 1796516766181,
+      "jitter_s": 0.4865
+    },
+    {
+      "fault": "F4",
+      "index": 2,
+      "robot_id": 1,
+      "start_ms": 1796516768544,
+      "end_ms": 1796516769572,
+      "jitter_s": 0.6623
+    },
+    {
+      "fault": "F4",
+      "index": 3,
+      "robot_id": 1,
+      "start_ms": 1796516771694,
+      "end_ms": 1796516772722,
+      "jitter_s": 0.421
+    },
+    {
+      "fault": "F4",
+      "index": 4,
+      "robot_id": 1,
+      "start_ms": 1796516774669,
+      "end_ms": 1796516775698,
+      "jitter_s": 0.2458
+    },
+    {
+      "fault": "F4",
+      "index": 5,
+      "robot_id": 1,
+      "start_ms": 1796516777915,
+      "end_ms": 1796516778944,
+      "jitter_s": 0.5165
+    }
+  ]
+}

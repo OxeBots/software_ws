@@ -8,12 +8,19 @@ Assina:
   - /field_geometry (oxebots_interfaces/msg/SSLGeometryData)
   - /robot_commands (oxebots_interfaces/msg/RobotCmd)
   - /strategy/tick_duration_us (std_msgs/msg/Int64)
+  - /ssl_vision_bridge/vision_messages (ssl_league_msgs/msg/VisionWrapper): só o t_capture
 
 Grava CSV com cabeçalho:
-  timestamp_ms,tick_duration_us,gc_state,active_robots_count,robot_id,role,x,y,v_cmd,v_meas,viol_speed_stop,viol_defense_area,viol_ball_radius,ghost_cmd
+  timestamp_ms,tick_duration_us,gc_state,active_robots_count,robot_id,role,x,y,v_cmd,v_meas,viol_speed_stop,viol_defense_area,viol_ball_radius,ghost_cmd,kick_cmd,t_sim_s,sim_wall_ratio,v_meas_sim,viol_speed_stop_sim
+
+v_meas é medido em tempo de parede (carimbo de recepção do game_observer). Se o relógio do
+simulador não andar a 1:1 com o de parede (ex.: grSim com "ODE time step" > 1/"Desired FPS"),
+v_meas fica escalado por k = sim/parede. sim_wall_ratio estima k a partir do t_capture da visão
+(tempo simulado no grSim) e v_meas_sim = v_meas / k é a velocidade no relógio do simulador.
 """
 
 import argparse
+import collections
 import csv
 import math
 from pathlib import Path
@@ -36,6 +43,7 @@ from rclpy.qos import (
     ReliabilityPolicy,
     qos_profile_sensor_data,
 )
+from ssl_league_msgs.msg import VisionWrapper
 from std_msgs.msg import Int64
 
 
@@ -81,8 +89,19 @@ class BenchmarkLoggerNode(Node):
             'viol_ball_radius',
             'ghost_cmd',
             'kick_cmd',
+            't_sim_s',
+            'sim_wall_ratio',
+            'v_meas_sim',
+            'viol_speed_stop_sim',
         ])
         self.csv_file.flush()
+
+        # Relógio do simulador (t_capture da visão) vs. relógio de parede, para estimar k = sim/parede
+        self.clock_camera_id = None
+        self.clock_window = collections.deque()  # (t_capture_s, t_monotonic_s)
+        self.last_t_sim_s = float('nan')
+        self.sim_wall_ratio = float('nan')
+        self.ratio_samples = []
 
         # Estado cacheado
         self.last_game_state = None
@@ -117,10 +136,43 @@ class BenchmarkLoggerNode(Node):
             RobotCmd, '/robot_commands', self._on_robot_commands, qos_profile_sensor_data
         )
         self.create_subscription(Int64, '/strategy/tick_duration_us', self._on_tick_duration, 10)
+        self.create_subscription(
+            VisionWrapper, '/ssl_vision_bridge/vision_messages', self._on_vision, 10
+        )
 
         # Timer de verificação de duração (20 Hz)
         self.finished = False
         self._timer = self.create_timer(0.05, self._check_duration)
+
+    def _on_vision(self, msg: VisionWrapper):
+        now_m = time.monotonic()
+        for det in msg.detection:
+            cam = int(det.camera_id)
+            if self.clock_camera_id is None:
+                self.clock_camera_id = cam
+            if cam != self.clock_camera_id:
+                continue
+            t_cap = float(det.t_capture.sec) + float(det.t_capture.nanosec) * 1e-9
+            if self.clock_window:
+                last_cap, last_wall = self.clock_window[-1]
+                # Reinício do simulador ou lacuna longa: recomeça a janela
+                if t_cap < last_cap or (now_m - last_wall) > 1.0:
+                    self.clock_window.clear()
+            self.clock_window.append((t_cap, now_m))
+            while len(self.clock_window) > 2 and (now_m - self.clock_window[0][1]) > 2.0:
+                self.clock_window.popleft()
+            self.last_t_sim_s = t_cap
+            cap0, wall0 = self.clock_window[0]
+            if now_m - wall0 >= 0.5:
+                self.sim_wall_ratio = (t_cap - cap0) / (now_m - wall0)
+                self.ratio_samples.append(self.sim_wall_ratio)
+
+    def clock_summary(self) -> str:
+        if not self.ratio_samples:
+            return 'k=sim/parede indisponível (nenhum t_capture recebido)'
+        srt = sorted(self.ratio_samples)
+        med = srt[len(srt) // 2]
+        return f'k=sim/parede mediana={med:.3f} (min={srt[0]:.3f}, max={srt[-1]:.3f}, n={len(srt)})'
 
     def _on_game_state(self, msg: GameState):
         self.last_game_state = msg
@@ -382,6 +434,12 @@ class BenchmarkLoggerNode(Node):
             self._check_ball_radius_violation(gc_state, x_mm, y_mm) if is_active else 0
         )
 
+        k = self.sim_wall_ratio
+        v_meas_sim = v_meas / k if (math.isfinite(k) and k > 1e-3) else v_meas
+        viol_speed_stop_sim = (
+            1 if (gc_state == 'STOP' and (v_cmd > 0.751 or v_meas_sim > 0.751)) else 0
+        )
+
         x_str = f'{x_mm:.2f}' if not math.isnan(x_mm) else 'NaN'
         y_str = f'{y_mm:.2f}' if not math.isnan(y_mm) else 'NaN'
 
@@ -401,6 +459,10 @@ class BenchmarkLoggerNode(Node):
             viol_ball_radius,
             ghost_cmd,
             f'{kick_cmd:.4f}',
+            f'{self.last_t_sim_s:.4f}' if math.isfinite(self.last_t_sim_s) else 'NaN',
+            f'{k:.4f}' if math.isfinite(k) else 'NaN',
+            f'{v_meas_sim:.4f}',
+            viol_speed_stop_sim,
         ])
 
     def _check_duration(self):
@@ -452,6 +514,7 @@ def main(argv=None):
         node.stop_timers()
         # 2. Salva e fecha o CSV
         node.close()
+        print(f'[benchmark_logger] {node.clock_summary()}', flush=True)
         # 3. Destrói o nó e desliga o ROS 2
         try:
             node.destroy_node()

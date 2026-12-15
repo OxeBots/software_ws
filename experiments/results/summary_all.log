@@ -3,20 +3,20 @@
 ================================================================================
 
 [1] AUDITORIA E1a (N=10)
-  A: v_cmd>0.75=med=1.665s [IQR=0.456; Q1-Q3: 1.405-1.862] (mean=1.763±0.475s) | area=med=0.195s [IQR=0.290; Q1-Q3: 0.030-0.320] (mean=0.245±0.288s) | ball<0.5m=med=1.368s [IQR=1.102; Q1-Q3: 0.441-1.542] (mean=1.897±2.896s) | v_meas<=2s=False (max=2942ms) | HALT>2s=50.0% | HALT_dist=med=0.083m [IQR=0.164; Q1-Q3: 0.008-0.172] (mean=0.112±0.118m)
-  B: v_cmd>0.75=med=0.933s [IQR=0.072; Q1-Q3: 0.887-0.959] (mean=0.921±0.085s) | area=med=0.272s [IQR=0.062; Q1-Q3: 0.259-0.321] (mean=0.357±0.256s) | ball<0.5m=med=0.679s [IQR=0.111; Q1-Q3: 0.633-0.744] (mean=0.706±0.101s) | v_meas<=2s=True (max=1175ms) | HALT>2s=0.0% | HALT_dist=med=0.010m [IQR=0.008; Q1-Q3: 0.007-0.015] (mean=0.012±0.005m)
-  C: v_cmd>0.75=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | area=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | ball<0.5m=med=0.636s [IQR=0.109; Q1-Q3: 0.571-0.680] (mean=0.621±0.077s) | v_meas<=2s=True (max=1091ms) | HALT>2s=0.0% | HALT_dist=med=0.046m [IQR=0.052; Q1-Q3: 0.013-0.065] (mean=0.041±0.029m)
+  A: v_cmd>0.75=med=1.151s [IQR=0.783; Q1-Q3: 1.015-1.798] (mean=1.466±0.607s) | area=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.080±0.252s) | ball<0.5m=med=9.993s [IQR=7.602; Q1-Q3: 2.392-9.994] (mean=6.824±4.100s) | v_meas<=2s=False (max=3843ms) | HALT>2s=45.0% | HALT_dist=med=0.147m [IQR=0.294; Q1-Q3: 0.007-0.301] (mean=0.164±0.163m)
+  B: v_cmd>0.75=med=0.893s [IQR=0.075; Q1-Q3: 0.843-0.918] (mean=0.876±0.087s) | area=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.172±0.364s) | ball<0.5m=med=0.916s [IQR=0.141; Q1-Q3: 0.814-0.955] (mean=0.895±0.102s) | v_meas<=2s=True (max=1073ms) | HALT>2s=0.0% | HALT_dist=med=0.008m [IQR=0.025; Q1-Q3: 0.004-0.029] (mean=0.019±0.021m)
+  C: v_cmd>0.75=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | area=med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | ball<0.5m=med=0.714s [IQR=0.033; Q1-Q3: 0.697-0.730] (mean=0.714±0.021s) | v_meas<=2s=True (max=1008ms) | HALT>2s=0.0% | HALT_dist=med=0.009m [IQR=0.061; Q1-Q3: 0.001-0.062] (mean=0.031±0.033m)
 
 [2] E1b — INJEÇÃO DE FALHAS F1-F4
   no_gate (N=10):
-    F1 viol v_cmd>0.75: med=0.780s [IQR=0.048; Q1-Q3: 0.763-0.811] (mean=0.795±0.061s) | v_meas>0.75: med=0.664s [IQR=0.114; Q1-Q3: 0.646-0.760] (mean=0.722±0.118s)
-    F2 t_zero:          med=3001.0ms [IQR=1.0; Q1-Q3: 3000.0-3001.0] (mean=2826.8±653.4ms) | dist: med=0.410m [IQR=0.224; Q1-Q3: 0.322-0.546] (mean=0.451±0.173m)
-    F3 t_zero:          med=467.0ms [IQR=45.5; Q1-Q3: 442.2-487.8] (mean=453.1±66.8ms) | dist: med=0.373m [IQR=0.208; Q1-Q3: 0.273-0.480] (mean=0.392±0.138m)
+    F1 viol v_cmd>0.75: med=0.969s [IQR=0.084; Q1-Q3: 0.935-1.019] (mean=0.994±0.112s) | v_meas>0.75: med=0.977s [IQR=0.356; Q1-Q3: 0.681-1.037] (mean=0.896±0.191s)
+    F2 t_zero:          med=3001.0ms [IQR=0.0; Q1-Q3: 3001.0-3001.0] (mean=3001.0±0.4ms) | dist: med=0.511m [IQR=0.280; Q1-Q3: 0.416-0.696] (mean=0.567±0.207m)
+    F3 t_zero:          med=467.5ms [IQR=47.5; Q1-Q3: 443.2-490.8] (mean=445.6±96.9ms) | dist: med=0.337m [IQR=0.263; Q1-Q3: 0.227-0.490] (mean=0.393±0.212m)
     F4 chutes exec.:    50/50 (med=5.00/run [IQR=0.00; Q1-Q3: 5.00-5.00] (mean=5.00±0.00/run))
   with_gate (N=10):
-    F1 viol v_cmd>0.75: med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | v_meas>0.75: med=1.672s [IQR=0.202; Q1-Q3: 1.566-1.769] (mean=1.677±0.159s)
-    F2 t_zero:          med=445.5ms [IQR=123.5; Q1-Q3: 371.5-495.0] (mean=434.0±69.5ms) | dist: med=0.446m [IQR=0.109; Q1-Q3: 0.377-0.486] (mean=0.433±0.061m)
-    F3 t_zero:          med=467.5ms [IQR=39.5; Q1-Q3: 449.8-489.2] (mean=470.8±28.5ms) | dist: med=0.458m [IQR=0.044; Q1-Q3: 0.443-0.487] (mean=0.466±0.027m)
+    F1 viol v_cmd>0.75: med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.000±0.000s) | v_meas>0.75: med=0.000s [IQR=0.000; Q1-Q3: 0.000-0.000] (mean=0.006±0.014s)
+    F2 t_zero:          med=436.5ms [IQR=114.0; Q1-Q3: 377.2-491.2] (mean=419.6±113.5ms) | dist: med=0.378m [IQR=0.077; Q1-Q3: 0.340-0.418] (mean=0.372±0.072m)
+    F3 t_zero:          med=466.0ms [IQR=66.2; Q1-Q3: 424.8-491.0] (mean=428.0±123.6ms) | dist: med=0.393m [IQR=0.039; Q1-Q3: 0.379-0.418] (mean=0.391±0.043m)
     F4 chutes exec.:    0/50 (med=0.00/run [IQR=0.00; Q1-Q3: 0.00-0.00] (mean=0.00±0.00/run))
 
 [3] E2 — HISTERESE DUPLA SOB RUÍDO DE PERCEPÇÃO
