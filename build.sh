@@ -2,33 +2,32 @@
 
 # Set the default build type (Debug, Release, RelWithDebInfo and MinSizeRel)
 BUILD_TYPE=RelWithDebInfo
-EXTRA_COLCON_ARGS=""
+# Padrão: 2 pacotes simultâneos e no máximo 2 jobs por pacote
+PARALLEL_WORKERS=2
+JOBS=2
+NICE_CMD=()
+COLCON_ARGS=()
 
-# Verifica se a flag --slow foi passada na linha de comandos
+# --slow é tratada aqui; as demais opções são repassadas ao colcon
 for arg in "$@"; do
     if [ "$arg" == "--slow" ]; then
-        echo "Modo lento ativado: A limitar recursos de CPU e RAM para evitar sobrecarga do cp"
-
-        # Limita o colcon pra processar 8 pacote do ROS de cada vez
-        EXTRA_COLCON_ARGS="--parallel-workers 8"
-
-        # Limita o motor de compilação (Make/Ninja) pra usar 10 threads
-        export CMAKE_BUILD_PARALLEL_LEVEL=10
-        export MAKEFLAGS="-j 10"
+        echo "Modo lento ativado: 1 pacote por vez, em baixa prioridade"
+        PARALLEL_WORKERS=1
+        NICE_CMD=(nice -n 19)
+    else
+        COLCON_ARGS+=("$arg")
     fi
 done
 
-# Limita a compilação para 2 pacotes simultâneos e no máximo 2 jobs por pacote
-# (MAKEFLAGS evita que o colcon injete -j16 automaticamente no cmake --build)
-export CMAKE_BUILD_PARALLEL_LEVEL=10
-export MAKEFLAGS="-j4"
-PARALLEL_WORKERS=10
+# MAKEFLAGS evita que o colcon injete -j16 automaticamente no cmake --build
+export CMAKE_BUILD_PARALLEL_LEVEL=${JOBS}
+export MAKEFLAGS="-j${JOBS}"
 
-colcon build \
+"${NICE_CMD[@]}" colcon build \
     --symlink-install \
     --parallel-workers ${PARALLEL_WORKERS} \
     --cmake-args "-DCMAKE_BUILD_TYPE=${BUILD_TYPE}" "-DCMAKE_EXPORT_COMPILE_COMMANDS=On" \
-    "$@"
+    "${COLCON_ARGS[@]}"
 
 BUILD_RESULT=$?
 

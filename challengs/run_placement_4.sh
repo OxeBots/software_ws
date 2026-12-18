@@ -46,6 +46,14 @@ else
 fi
 cd "${WS_DIR}"
 
+# Interrompe antes de posicionar os robôs se a árvore do desafio não existir
+BT_XML="placement_challenge_4.xml"
+if [ ! -f "${WS_DIR}/src/oxebots_strategy/behavior_trees/challengs/${BT_XML}" ] && \
+   [ ! -f "${WS_DIR}/install/oxebots_strategy/share/oxebots_strategy/behavior_trees/${BT_XML}" ]; then
+    echo "[ERRO] Árvore ${BT_XML} não encontrada em src/oxebots_strategy/behavior_trees/challengs/." >&2
+    exit 1
+fi
+
 # 1. Carrega o ambiente base do ROS 2 Jazzy
 if [ -f "/opt/ros/jazzy/setup.bash" ]; then
     source /opt/ros/jazzy/setup.bash
@@ -74,12 +82,12 @@ fi
 
 echo "=========================================================="
 echo " SSL Robot Placement Technical Challenge - Cenário 4"
-echo "  - Árvore: placement_challenge_4.xml"
+echo "  - Árvore: ${BT_XML}"
 echo "  - Time: yellow"
 echo "  - Modo: ${MODE}"
 echo "  - Comando de Início (GC): Prepare Penalty Yellow (6)"
 echo "=========================================================="
 
 exec ros2 launch oxebots_bringup ssl-new.launch.py \
-    bt_xml:=placement_challenge_4.xml \
+    bt_xml:="${BT_XML}" \
     team_color:=yellow "${LAUNCH_ARGS[@]}"
