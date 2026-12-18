@@ -1,0 +1,1 @@
+timestamp_ms,tick_duration_us,gc_state,active_robots_count,robot_id,role,x,y,v_cmd,v_meas,viol_speed_stop,viol_defense_area,viol_ball_radius,ghost_cmd
